@@ -1,6 +1,7 @@
 # Design — App Android quản lý chi tiêu (QLCT)
 
-> Bản nháp v0.2, ngày 2026-10-19 — đổi app sang Java (D1, D11). Người đọc: người code, người review, và phần "Thiết kế" của báo cáo.
+> Bản v0.3, ngày 2026-10-20 — cập nhật theo hệ thống đã cài đặt (Phase 1–8). Chỗ nào code làm khác thiết kế
+> ban đầu đều ghi rõ lý do ngay tại mục đó. Người đọc: người code, người review, và phần "Thiết kế" của báo cáo.
 > Tài liệu này nói **làm thế nào**. Requirement (mã `F…`, `BR-…`, `NFR-…`) ở
 > [`REQUIREMENTS.md`](REQUIREMENTS.md); thứ tự làm ở [`PLAN.md`](PLAN.md). Glossary ở đầu REQUIREMENTS.
 
@@ -34,7 +35,7 @@ flowchart LR
   Repo -->|"extract-receipt, monthly-insight"| EF
 
   EF -->|vision + text| AI[(OpenAI API)]
-  DB -->|"webhook khi có notification mới"| EF
+  DB -->|"pg_net khi có notification mới"| EF
   EF -->|push| FCM[(Firebase Cloud Messaging)]
   EF -->|email| Mail[(Dịch vụ email)]
   FCM --> Phone
@@ -133,19 +134,33 @@ Sổ cá nhân và quỹ chung dùng **cùng một bảng** `ledgers`, phân bi�
   intent.
 - **Đánh đổi:** khoảng cách là đường chim bay × hệ số đường đi (⚠️ 1,3), không phải đường thật. Nâng
   cấp được bằng OSRM `table` API nếu còn thời gian — chỉ thay hàm `distance()`.
+- **Điểm xuất phát (F2.4 AC1):** vị trí GPS, một cửa hàng trong danh sách, hoặc toạ độ / link Google Maps dán
+  vào (`GeoParser`). Thay cho "chọn trên bản đồ" vì app không nhúng Maps SDK — nhúng bản đồ cần API key
+  có tài khoản thanh toán.
+- **Cửa hàng người dùng tự thêm** chỉ vào được lộ trình khi có toạ độ. Ở form giao dịch, người dùng tự tick
+  "Ghi vị trí hiện tại làm vị trí cửa hàng mới" (không lấy vị trí ngầm).
 
 ### D8. Lịch sử bằng trigger + xoá mềm + version ⚠️ (BR-5, F3.4 AC2)
 
 - Không ai `DELETE` được giao dịch (revoke quyền). "Xoá" là `UPDATE … SET deleted_at = now()`.
-- Trigger `AFTER UPDATE` ghi giá trị cũ / mới vào `transaction_revisions`.
+- Trigger `tx_validate` (BEFORE INSERT / UPDATE) tăng `version`, đặt `updated_by`, chặn đổi sổ / người tạo,
+  kiểm danh mục đúng loại và khoản đóng góp chỉ ở quỹ chung. Trigger `tx_audit` (AFTER UPDATE) ghi giá trị
+  cũ / mới vào `transaction_revisions`.
+- Người dùng xoá tài khoản: khoá ngoại đặt `created_by` / `updated_by` thành null, giao dịch trong quỹ chung
+  vẫn còn (F3.4 AC3). Hai trigger trên nhận ra trường hợp này và bỏ qua, không tính là một lần "sửa".
 - Cột `version int`: app gửi `UPDATE … WHERE id = ? AND version = ?`. 0 dòng bị ảnh hưởng → người khác
   vừa sửa → app báo "Giao dịch đã được người khác cập nhật" và tải lại (F3.3 AC2).
 - **Thay vì:** ghi lịch sử từ app. **Vì:** app có thể quên ghi, hoặc bị gọi API thẳng bỏ qua app.
 
 ### D9. Thông báo qua bảng outbox `notifications` ⚠️
 
-- Trigger hoặc Edge Function chỉ **ghi một dòng** vào `notifications`. Database webhook trên bảng này gọi
-  Edge Function `dispatch-notification` để gửi FCM và / hoặc email theo cài đặt người dùng.
+- Trigger hoặc SQL function chỉ **ghi một dòng** vào `notifications`. Trigger `notification_dispatch` trên
+  bảng này gọi Edge Function `dispatch-notification` qua `pg_net` (bất đồng bộ) để gửi FCM và / hoặc email.
+- URL project và secret nội bộ lấy từ **Vault** (`project_url`, `internal_secret`), nên migration không phụ
+  thuộc môi trường; thiếu secret thì bỏ qua, không làm hỏng việc ghi dữ liệu. Function kiểm header
+  `x-internal-secret` thay cho JWT (`verify_jwt = false`).
+- **Thay vì:** Database Webhook cấu hình trên dashboard — không nằm trong migration nên không tái tạo được
+  bằng `supabase db reset` / `db push`.
 - `dedupe_key` unique đảm bảo mỗi ngưỡng ngân sách chỉ báo một lần mỗi tháng (F5.1a AC2).
 - Bảng này cũng là danh sách "Thông báo" trong app.
 - **Thay vì:** gửi push ngay trong trigger. **Vì:** trigger không gọi HTTP ổn định được; tách ra thì
@@ -180,6 +195,18 @@ Hệ quả trực tiếp của D1. Supabase là các HTTP API chuẩn, nên app 
 
 ---
 
+### D12. Ảnh: dùng ứng dụng camera của hệ thống, không dùng CameraX
+
+- `ActivityResultContracts.TakePicture` + Photo Picker (máy cũ không có Photo Picker thì `GetContent`).
+- **Thay vì:** CameraX (bản thiết kế đầu). **Vì:** ít code hơn nhiều, không cần quyền `CAMERA`, ảnh chụp
+  bằng app camera của máy thường tốt hơn. **Đánh đổi:** không vẽ được khung căn hóa đơn trên màn chụp.
+
+### D13. Khoá màn hình dọc
+
+- Hai Activity khai báo `screenOrientation="portrait"`. **Vì:** chạy trên máy thật thấy ở chiều ngang các
+  nút nổi che số dư và màn "Khác" bị cắt; app quản lý chi tiêu dùng một tay, chiều dọc là đủ.
+  **Đánh đổi:** không hỗ trợ máy tính bảng nằm ngang.
+
 ## 3. App Android
 
 ### 3.1 Thư viện
@@ -196,7 +223,7 @@ Mọi thư viện dưới đây có API dùng tự nhiên từ Java.
 | Chạy nền | `ExecutorService` dùng chung trong repository | Code tuần tự trên thread nền, kết quả `postValue` về `LiveData`. Không dùng RxJava để khỏi học thêm |
 | HTTP | Retrofit + OkHttp + Gson | D11 |
 | Biểu đồ | MPAndroidChart | Cột (F4.1), pie / donut (F4.2). Thư viện ít cập nhật nhưng ổn định, có nhiều ví dụ Java |
-| Camera | CameraX | Ảnh được thu nhỏ cạnh dài 1600 px, JPEG chất lượng 80 trước khi upload (F1.3 AC3) |
+| Camera | App camera của hệ thống + Photo Picker (D12) | Ảnh được thu nhỏ cạnh dài 1600 px, JPEG chất lượng 80 (giảm dần nếu > 500 KB) trước khi upload (F1.3 AC3) |
 | Ảnh | Glide | |
 | Push | Firebase Cloud Messaging | Chỉ dùng FCM, không dùng Firestore |
 | Vị trí | Fused Location Provider | F2.4 |
@@ -311,7 +338,7 @@ erDiagram
   categories {
     uuid id PK
     uuid ledger_id FK "null = mặc định BR-7"
-    text type "income | expense"
+    text type "income | expense | contribution"
     text name
     text icon
   }
@@ -329,10 +356,10 @@ erDiagram
     text counterparty "người nhận trên bill"
     text account_last4 "F1.2 AC4"
     text source "manual | receipt | transfer_slip | product_photo"
-    uuid created_by FK
+    uuid created_by FK "null khi người tạo đã xoá tài khoản"
     uuid updated_by FK
     timestamptz created_at
-    timestamptz updated_at "default now(), dùng cho polling 3.4"
+    timestamptz updated_at "dùng cho polling 3.4"
     timestamptz deleted_at "D8"
     int version "D8"
   }
@@ -363,9 +390,12 @@ erDiagram
   extractions {
     uuid id PK
     uuid attachment_id FK
+    uuid created_by FK "đếm quota mỗi ngày"
+    text status "ok | unreadable | error"
     text provider
     text model
     jsonb draft "kết quả đã kiểm + che số TK"
+    text_array low_confidence
     int latency_ms "F1.2 AC7"
   }
   category_rules {
@@ -413,6 +443,7 @@ erDiagram
     bigint unit_price
     date observed_on
     text source "receipt_item | product_photo | sample"
+    uuid transaction_item_id FK
     uuid created_by FK
   }
   insights {
@@ -422,6 +453,8 @@ erDiagram
     text data_hash "F4.4 AC3"
     jsonb stats
     text content
+    jsonb suggestions "F2.2"
+    text source "ai | template"
   }
 ```
 
@@ -443,11 +476,14 @@ erDiagram
 |---|---|---|
 | `on_auth_user_created` | `auth.users` AFTER INSERT | Tạo `profiles`, sổ cá nhân, thành viên `owner` (F0.1 AC2) |
 | `on_ledger_created` | `ledgers` AFTER INSERT | Thêm người tạo làm `owner` |
-| `tx_bump_version` | `transactions` BEFORE UPDATE | `version += 1`, `updated_by = auth.uid()`, `updated_at = now()` |
+| `on_profile_deleted` | `profiles` BEFORE DELETE | Xoá sổ cá nhân của người xoá tài khoản; quỹ chung giữ lại |
+| `tx_validate` | `transactions` BEFORE INSERT / UPDATE | Người tạo = `auth.uid()`; `version += 1`, `updated_by`, `updated_at`; kiểm danh mục và khoản đóng góp (BR-2) |
 | `tx_audit` | `transactions` AFTER UPDATE | Ghi `transaction_revisions` (D8) |
 | `tx_evaluate_alerts` | `transactions` AFTER INSERT / UPDATE amount | Gọi `evaluate_budget()` và `evaluate_anomaly()` → ghi `notifications` |
 | `tx_notify_members` | `transactions` AFTER INSERT, sổ `shared` | Ghi `notifications` kind `fund_tx` cho các thành viên khác (F5.2 AC4) |
+| `item_set_ledger` | `transaction_items` BEFORE INSERT | Dòng hàng luôn cùng sổ với giao dịch cha (cho RLS) |
 | `item_to_price` | `transaction_items` AFTER INSERT, giao dịch có `store_id` | Ghi `price_observations` (F2.3 AC2) |
+| `notification_dispatch` | `notifications` AFTER INSERT | Gọi `dispatch-notification` qua `pg_net` (D9) |
 
 ---
 
@@ -464,15 +500,19 @@ member_role(ledger uuid) returns text -- 'owner' | 'member' | null
 
 | Bảng | SELECT | INSERT | UPDATE | DELETE |
 |---|---|---|---|---|
-| `ledgers` | `is_member(id)` | đã đăng nhập, `kind = 'shared'` | `member_role(id) = 'owner'` | owner, chỉ `shared` |
-| `ledger_members` | `is_member(ledger_id)` | chỉ qua RPC `accept_invite` | owner (đổi vai trò) | owner, hoặc chính mình (rời quỹ) — thực chất set `left_at` |
+| `ledgers` | `is_member(id)` | chỉ qua RPC `create_shared_ledger` | owner, chỉ cột `name`, `description` | owner, chỉ `shared` |
+| `ledger_members` | `is_member(ledger_id)` | chỉ qua RPC `accept_invite` | chỉ qua RPC `set_member_role` | không — rời / xoá thành viên là set `left_at` qua RPC |
+| `ledger_invites` | owner | chỉ qua RPC `create_invite` | chỉ qua RPC `revoke_invite` | không |
+| `profiles` | chính mình, hoặc người cùng sổ | trigger | chính mình, chỉ `display_name`, `ai_consent_at`, `notify_prefs` | không |
 | `transactions` | `is_member(ledger_id)` | `is_member(ledger_id) and created_by = auth.uid()` | `created_by = auth.uid() or member_role(ledger_id) = 'owner'` | **không ai** (D8) |
 | `transaction_items`, `attachments` | theo giao dịch / sổ cha | như trên | như trên | như trên |
 | `transaction_revisions` | `is_member` của sổ chứa giao dịch | chỉ trigger | không | không |
 | `categories` | `ledger_id is null or is_member(ledger_id)` | `is_member(ledger_id)` | `is_member(ledger_id)` và không phải mặc định | như UPDATE |
 | `budgets` | `is_member(ledger_id)` | owner | owner | owner |
 | `notifications` | `user_id = auth.uid()` | chỉ trigger / Edge Function | `user_id = auth.uid()` (đánh dấu đã đọc) | không |
-| `price_observations`, `stores` | `is_sample or created_by = auth.uid()` | `created_by = auth.uid()` | như INSERT | như INSERT |
+| `stores` | mẫu, của mình, hoặc gắn với giao dịch trong sổ mình là thành viên | `created_by = auth.uid()`, không được đánh dấu mẫu | như INSERT | như INSERT |
+| `price_observations` | `source = 'sample' or created_by = auth.uid()` | `created_by = auth.uid()`, không phải mẫu | không | như INSERT |
+| `extractions`, `insights` | của mình / sổ mình | chỉ Edge Function (service role) | không | không |
 
 Storage bucket `attachments` để **private**; policy đọc / ghi theo prefix đường dẫn
 `<ledger_id>/<attachment_id>.jpg` và `is_member(ledger_id)` (NFR-6). App xem ảnh bằng signed URL ngắn
@@ -492,7 +532,13 @@ Thống kê luôn bỏ giao dịch `deleted_at is not null`.
 | `forecast_next_month(ledger)` | `(category, low, mid, high)` | F4.5 |
 | `spending_habits(ledger, months)` | ngày trong tuần, khung giờ, top cửa hàng, top danh mục | F2.1 |
 | `detect_anomalies(ledger, from, to)` | giao dịch bất thường + lý do | F4.4, F5.1b |
-| `create_invite(ledger)` / `accept_invite(code)` | mã mời / ledger_id | F3.1 |
+| `create_shared_ledger(name, description)` | quỹ vừa tạo | F3.1 AC1 |
+| `create_invite(ledger)` / `accept_invite(code)` / `revoke_invite(code)` | mã mời / ledger_id | F3.1 |
+| `leave_ledger`, `remove_member`, `set_member_role` | — | F3.4 (luôn còn ≥ 1 chủ quỹ) |
+| `budget_status(ledger, month)` | đã chi / ngân sách theo danh mục | F5.1a AC3 |
+| `monthly_stats(ledger, month)` | toàn bộ số liệu một tháng (JSON) gửi cho LLM | F4.4 (D10) |
+| `prices_for_items(items[])` | giá rẻ nhất mỗi món tại mỗi cửa hàng có toạ độ | F2.4 |
+| `register_device_token(token)`, `mark_all_notifications_read()` | — | F5.2 |
 | `transaction_history(tx)` | các revision | F3.4 AC2 |
 | `search_prices(query)` | mỗi cửa hàng: giá mới nhất của sản phẩm khớp `normalized_name`, ngày ghi nhận, cờ giá cũ | F2.3 (Mục 6.5) |
 
@@ -502,11 +548,14 @@ Thống kê luôn bỏ giao dịch `deleted_at is not null`.
 |---|---|---|
 | `extract-receipt` | App | Đọc ảnh → bản nháp giao dịch (Mục 6.1) |
 | `monthly-insight` | App | Nhận xét AI có cache (Mục 6.4) |
-| `dispatch-notification` | Database webhook trên `notifications` INSERT | Gửi FCM HTTP v1 và / hoặc email theo `notify_prefs` |
-| `monthly-digest` | `pg_cron` ngày 1 hằng tháng ⚠️ | Ghi `notifications` kind `monthly_digest` cho mỗi người dùng bật email |
+| `dispatch-notification` | Trigger `notification_dispatch` qua `pg_net` | Gửi FCM HTTP v1 và / hoặc email (Brevo) theo `notify_prefs` |
+| `cleanup-attachments` | `pg_cron` 19:00 UTC hằng ngày | Xoá ảnh bỏ ngang > 24 giờ và ảnh của sổ đã bị xoá (dùng Storage API) |
 
-⚠️ Cần kiểm ở PLAN P0.5: free tier có `pg_cron` và database webhook không; nếu không, `monthly-digest`
-chạy bằng GitHub Actions schedule gọi Edge Function.
+Tóm tắt cuối tháng là SQL function `generate_monthly_digest()` do `pg_cron` chạy 01:00 UTC ngày 1 — không
+cần Edge Function riêng (bản thiết kế đầu dự định `monthly-digest`), vì chỉ là gom số rồi ghi `notifications`.
+
+⚠️ Đã chạy được trên Supabase local (Postgres 17 có `pg_cron`, `pg_net`, Vault). Chưa kiểm trên project free
+tier thật (PLAN P0.5).
 
 **Contract `extract-receipt`:**
 
@@ -532,9 +581,13 @@ chạy bằng GitHub Actions schedule gọi Edge Function.
   "lowConfidence": ["occurredAt"]     // trường cần người dùng chú ý — F1.2 AC5
 }
 
-// 422 { "error": "unreadable", "message": "Ảnh quá mờ, không đọc được chữ" }   — F1.2 AC6
+// 401 { "error": "unauthorized" }
 // 403 { "error": "consent_required" }                                         — F1.2 AC2
-// 429 { "error": "ai_quota" }                                                  — PLAN R2
+// 404 { "error": "not_found" }           không phải thành viên sổ / ảnh chưa upload
+// 422 { "error": "unreadable", "message": "Ảnh quá mờ, không đọc được chữ" }   — F1.2 AC6, cả khi JSON hỏng 2 lần
+// 429 { "error": "ai_quota" }            quá AI_DAILY_QUOTA (mặc định 30) lượt / ngày — PLAN R2
+// 502 { "error": "ai_error" } · 503 { "error": "ai_unavailable" }  lỗi phía OpenAI → app cho nhập tay
+// kindHint = null: AI tự nhận hóa đơn hay bill (F1.2 AC1)
 ```
 
 ---
@@ -557,12 +610,23 @@ sequenceDiagram
   A->>D: INSERT attachments (transaction_id = null)
   A->>S: Upload <ledger>/<attachment>.jpg
   A->>F: { attachmentId, kindHint }
-  F->>D: Kiểm is_member, ai_consent_at
+  F->>D: Đọc attachment bằng JWT người gọi (RLS: is_member)
+  F->>D: ai_consent_at? ai_extractions_today < quota?
+  alt chưa đồng ý / hết lượt
+    F-->>A: 403 consent_required / 429 ai_quota
+  end
   F->>S: Tải ảnh (service role)
-  F->>L: Ảnh + prompt + JSON schema
+  F->>L: Ảnh + prompt + JSON schema (Structured Outputs)
+  alt JSON hỏng
+    F->>L: Thử lại 1 lần
+  end
   L-->>F: JSON
+  alt readable = false hoặc JSON vẫn hỏng
+    F->>D: INSERT extractions (status unreadable / error)
+    F-->>A: 422 unreadable → app mở form nhập tay, giữ ảnh
+  end
   F->>F: Validate, che số TK, gợi ý danh mục (6.2)
-  F->>D: INSERT extractions
+  F->>D: INSERT extractions (status ok, latency_ms)
   F-->>A: draft + lowConfidence
   A->>U: Màn xác nhận (BR-3)
   U->>A: Sửa, bấm Lưu
@@ -579,7 +643,35 @@ Kiểm tra trong function trước khi trả về:
   `••••` + 4 số cuối; `accountLast4` chỉ giữ 4 ký tự (F1.2 AC4).
 - LLM trả JSON hỏng → thử lại 1 lần → vẫn hỏng thì trả `422`.
 
-Ảnh có attachment nhưng người dùng bỏ ngang không lưu: dọn sau 24 giờ ⚠️ (`transaction_id is null`).
+Ảnh có attachment nhưng người dùng bỏ ngang không lưu: `cleanup-attachments` dọn sau 24 giờ
+(`transaction_id is null`).
+
+### 6.1b Mời thành viên và đồng bộ quỹ chung (F3.1, F3.3)
+
+```mermaid
+sequenceDiagram
+  actor A as Chủ quỹ (máy A)
+  actor B as Thành viên (máy B)
+  participant D as Postgres
+
+  A->>D: rpc create_invite(ledger)
+  D-->>A: mã 8 ký tự, hết hạn sau 7 ngày
+  A->>B: Chia sẻ mã / link qlct://invite/MÃ (Zalo, Messenger…)
+  B->>D: rpc accept_invite(MÃ)
+  D-->>B: ledger_id (thêm ledger_members role member)
+  B->>D: INSERT transactions (contribution 2.000.000)
+  D->>D: tx_validate, tx_notify_members → notifications cho A
+  loop mỗi 5 giây khi màn quỹ đang mở (DESIGN 3.4)
+    A->>D: GET transactions?select=updated_at&order=updated_at.desc&limit=1
+    alt updated_at mới hơn lần trước
+      A->>D: tải lại số dư + member_summary + danh sách
+    end
+  end
+  A->>D: PATCH transactions?id=…&version=eq.N (sửa)
+  alt 0 dòng (B vừa sửa trước)
+    D-->>A: [] → "đã được người khác cập nhật", tải lại
+  end
+```
 
 ### 6.2 Phân loại danh mục (F1.4)
 
@@ -677,7 +769,8 @@ giá mới nhất; sắp tăng dần; `observed_on` > 90 ngày → cờ "có th�
   không còn hợp lệ → xoá khỏi `device_tokens`.
 - App đăng ký token FCM sau khi đăng nhập và mỗi khi token đổi (`onNewToken`); Android 13+ xin quyền
   `POST_NOTIFICATIONS` ở lần đầu đặt ngân sách, không xin ngay lúc mở app.
-- Email: một dịch vụ email giao dịch có free tier ⚠️ — chọn ở PLAN P6.6; key ở Edge Function secrets.
+- Email: **Brevo** (free tier, chỉ cần xác minh một địa chỉ người gửi, không cần tên miền riêng); local dùng
+  `EMAIL_PROVIDER=log` chỉ in ra log. Key ở Edge Function secrets.
 
 ---
 
@@ -688,16 +781,16 @@ app/                    project Android
 supabase/
   migrations/           *.sql — schema, RLS, trigger, RPC (đánh số theo thời gian)
   functions/
-    _shared/            ai.ts (OpenAI), category rules, money utils
-    extract-receipt/
-    monthly-insight/
-    dispatch-notification/
-    monthly-digest/
-  seed.sql              danh mục mặc định, cửa hàng + bảng giá mẫu
-  seed-demo.sql         3 tháng giao dịch mẫu + 5 giao dịch bất thường (PLAN DoD 5)
-spike/ocr/              script + bảng kết quả spike Phase 0 (ảnh đã che số TK)
-docs/                   PLAN, REQUIREMENTS, DESIGN, báo cáo
-.github/workflows/      build APK
+    _shared/            ai.ts (OpenAI + bản giả), receipt.ts, categorize.ts, numbers.ts, insight.ts, fcm.ts, email.ts
+                        assets/category_keywords.json — từ điển dùng chung với app (Gradle assets)
+    extract-receipt/  monthly-insight/  dispatch-notification/  cleanup-attachments/
+  seed.sql              chỉ local: secret Vault
+  seed_sample_prices.sql  cửa hàng + bảng giá MẪU (danh mục mặc định nằm trong migration)
+scripts/                seed-demo.mjs (3 tháng giao dịch + 5 bất thường + quỹ chung — PLAN DoD 5),
+                        test-rls.mjs, test-functions.mjs
+spike/ocr/              run.mjs + labels.example.json (ảnh thật bị .gitignore)
+docs/                   PLAN, REQUIREMENTS, DESIGN, ANALYSIS, TEST-CASES, BAO-CAO, screenshots/
+.github/workflows/      ci.yml — test Android + APK, test Deno, test database
 ```
 
 ---
@@ -706,19 +799,19 @@ docs/                   PLAN, REQUIREMENTS, DESIGN, báo cáo
 
 | Tầng | Cách | Bao phủ |
 |---|---|---|
-| Java thuần | JUnit 4 | `Money`, chuẩn hoá tiếng Việt, phân loại 6.2, `ShoppingOptimizer` 6.5 |
-| ViewModel | JUnit 4 + `InstantTaskExecutorRule` + fake repository | Trạng thái loading / lỗi / thành công của từng màn |
-| SQL | Script tạo 2 user A, B + gọi API bằng JWT của từng người | Mọi dòng trong bảng RLS 5.1; trigger lịch sử; `detect_anomalies` và `forecast_next_month` trên `seed-demo.sql` |
-| Remote | MockWebServer | Interceptor gắn JWT, làm mới token khi `401`, parse lỗi `422` / `403` / `429` |
-| Edge Function | Deno test với `ai.ts` giả | Validate, che số TK, kiểm số 6.4 bước 5 |
+| Java thuần (42 test) | JUnit 4 + Mockito | `Money`, chuẩn hoá tiếng Việt, phân loại 6.2 + bộ 50 giao dịch có nhãn, `ShoppingOptimizer` 6.5, `GeoParser`, dịch lỗi, cú pháp lọc PostgREST |
+| Remote | MockWebServer | Đọc / ghi snake_case, xung đột version, làm mới token khi `401`, hết phiên khi refresh token hỏng |
+| Database (60 kiểm tra) | `scripts/test-rls.mjs`: 3 user A, B, C gọi API bằng JWT của từng người | RLS, trigger lịch sử, quỹ chung, ngân sách + cảnh báo, Storage, xoá tài khoản |
+| Edge Function — đơn vị (27 test) | Deno test với `ai.ts` giả / `fetch` giả | Validate, che số TK, phân loại, kiểm số 6.4 bước 5, thử lại + mã lỗi OpenAI |
+| Edge Function — tích hợp (27 kiểm tra) | `scripts/test-functions.mjs` trên Supabase local, `AI_PROVIDER=fake` | Mọi mã lỗi của `extract-receipt`, quota, cache nhận xét, phát hiện bất thường trên dữ liệu demo, dọn ảnh |
 | Độ chính xác AI | Chạy lại bộ ảnh spike | F1.2 AC8 |
-| Thủ công | Bảng test case sinh từ Acceptance Criteria + 7 kịch bản demo (PLAN Mục 6) | Toàn bộ, ghi vào báo cáo |
+| Thủ công trên máy thật | Redmi Note 8 (Android 11) qua `adb reverse` | Bảng test case ở [`TEST-CASES.md`](TEST-CASES.md), ảnh ở `docs/screenshots/` |
 
 ---
 
 ## 10. Câu hỏi mở về thiết kế
 
-- ❓ Free tier Supabase hiện có `pg_cron`, database webhook, và giới hạn bao nhiêu lượt gọi Edge
-  Function / tháng? Kiểm ở PLAN P0.5 — ảnh hưởng `monthly-digest` và `dispatch-notification`.
+- ❓ Free tier Supabase thật có giới hạn bao nhiêu lượt gọi Edge Function / tháng, và `pg_cron` + `pg_net`
+  có bật sẵn không? Kiểm ở PLAN P0.5 khi tạo project thật — ảnh hưởng `dispatch-notification` và lịch dọn ảnh.
 - ❓ Model OpenAI cụ thể cho đọc ảnh và viết nhận xét (D6) — chọn theo kết quả spike (PLAN P0.4).
 - ❓ Có cần đăng nhập Google (F0.1) không — thêm việc cấu hình OAuth; chỉ làm nếu kịp.

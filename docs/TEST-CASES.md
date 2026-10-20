@@ -1,0 +1,176 @@
+# Bảng test case
+
+> Bản v0.1, ngày 2026-10-20 (PLAN P9.1). Mỗi dòng là một Acceptance Criteria trong
+> [`REQUIREMENTS.md`](REQUIREMENTS.md) hoặc một kịch bản demo trong [`PLAN.md`](PLAN.md) Mục 6.
+>
+> **Môi trường:** Supabase local (`supabase start`, Postgres 17), Edge Function với `AI_PROVIDER=fake`
+> (chưa có key OpenAI), app debug trên **Redmi Note 8, Android 11** qua `adb reverse`, tài khoản demo
+> `demo.an@qlct.local` từ `npm run db:seed-demo`.
+
+**Cách kiểm**
+
+| Ký hiệu | Nghĩa | Chạy lại bằng |
+|---|---|---|
+| RLS | `scripts/test-rls.mjs` — 3 người dùng thật gọi API bằng JWT của mình | `npm run test:rls` |
+| FN | `scripts/test-functions.mjs` — gọi thật các Edge Function | `npm run test:integration` |
+| DENO | Unit test Edge Function | `npm run test:functions` |
+| JU | Unit test Android (JUnit) | `./gradlew testDebugUnitTest` |
+| MÁY | Thao tác trên máy thật, có ảnh ở [`screenshots/`](screenshots/) | thủ công |
+
+**Kết quả:** ✅ đạt · 🟡 đạt một phần / chỉ kiểm phía server · ⬜ chưa kiểm (ghi lý do)
+
+**Tổng hợp lần chạy 2026-10-20:** RLS 62/62 · FN 27/27 · DENO 27/27 · JU 42/42.
+
+## Tài khoản (F0.1)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F0.1-1 | Đăng ký email đã tồn tại → báo lỗi, không tạo tài khoản | RLS; JU `ErrorMapperTest` (câu "Email đã được sử dụng.") | ✅ |
+| F0.1-2 | Đăng ký xong có sổ cá nhân + danh mục mặc định | RLS | ✅ |
+| F0.1-3 | Mở lại app vẫn đăng nhập | MÁY (force-stop rồi mở lại) | ✅ |
+| F0.1-4 | Máy thứ hai cùng tài khoản thấy cùng dữ liệu | Dữ liệu chỉ nằm ở server; RLS đăng nhập lại bằng token mới | 🟡 chưa thử máy thứ hai |
+
+## Thu chi cá nhân (F1.1, F1.3, F1.4)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F1.1-1 | Thêm khoản chi → đầu danh sách ngày, số dư giảm đúng | MÁY: "Cà phê 35.000 đ", số dư 8.915.500 → 8.880.500 | ✅ |
+| F1.1-2 | Số tiền ≤ 0 / trống → không lưu, báo tại ô | JU `FormValidationTest`; RLS (server từ chối số âm) | ✅ |
+| F1.1-3 | Sửa số tiền → số dư, biểu đồ cập nhật | RLS (sửa có version); số liệu luôn tính lại từ DB (D10) | ✅ |
+| F1.1-4 | Xoá → hỏi xác nhận; "Hoàn tác" 5 giây | MÁY: xoá rồi Hoàn tác, DB version 4 → 5 → 6 | ✅ |
+| F1.1-5 | Lọc khoảng ngày, danh mục, loại; tìm theo ghi chú | MÁY: "Chọn ngày…" 12–18/10, tìm "Grab", chạm danh mục từ biểu đồ | ✅ |
+| F1.1-6 | Từ màn chính tới lưu ≤ 3 lần chạm + gõ | MÁY: Thêm → ô số tiền → Lưu (danh mục tự chọn khi gõ ghi chú) | ✅ |
+| F1.3-1 | Ảnh sản phẩm + tên + giá + cửa hàng → khoản chi có ảnh | Code (`ScanFragment` → form) | ⬜ chưa chụp ảnh trên máy |
+| F1.3-2 | Có cửa hàng → giá vào bảng giá | RLS/SQL: trigger `item_to_price` sinh 62 mức giá từ dòng hàng trong dữ liệu demo | ✅ |
+| F1.3-3 | Ảnh lưu ≤ 500 KB | Code `ImageCompressor` (1600 px, JPEG 80 → 40) | ⬜ chưa đo trên ảnh thật |
+| F1.4-1 | Gợi ý sẵn một danh mục, đổi được | MÁY: gõ "Ca phe" → "Ăn uống · Tự chọn theo ghi chú" | ✅ |
+| F1.4-2 | Đổi danh mục → lần sau gợi ý theo luật mới | JU + DENO (luật cửa hàng / từ khoá thắng từ điển) | 🟡 chưa thử trên máy |
+| F1.4-3 | Bộ 50 giao dịch có nhãn: đúng ≥ 80% | JU `CategoryAccuracyTest`: 50/50 | ✅ (lạc quan — bộ test do chính người viết từ điển soạn) |
+
+## Đọc hóa đơn bằng AI (F1.2)
+
+Kiểm bằng AI giả (`AI_PROVIDER=fake`). Độ chính xác và thời gian với OpenAI thật chưa đo được vì chưa có key và
+bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F1.2-1 | Chụp / chọn ảnh; chọn loại hoặc để AI tự nhận | Code (menu 4 lựa chọn); FN (`kindHint` null) | 🟡 chưa chụp trên máy |
+| F1.2-2 | Lần đầu hỏi đồng ý gửi ảnh cho AI | FN: chưa đồng ý → 403 `consent_required` | ✅ |
+| F1.2-3 | Hóa đơn: tổng tiền, ngày, cửa hàng, danh mục, dòng hàng | FN | ✅ |
+| F1.2-4 | Bill: chỉ lưu 4 số cuối tài khoản | FN + DENO (`maskAccountNumbers`), không có số đầy đủ trong `extractions` | ✅ |
+| F1.2-5 | Màn xác nhận, trường không chắc chắn được tô | FN (`lowConfidence`); code tô vàng `bg_warning_field` | 🟡 chưa xem trên máy |
+| F1.2-6 | Ảnh không đọc được → báo lý do, nhập tay giữ ảnh | FN: 422 `unreadable`; DENO: JSON hỏng 2 lần → 422 | ✅ |
+| F1.2-7 | ≤ 15 giây (p90, 4G) | — | ⬜ cần OpenAI thật |
+| F1.2-8 | Số tiền đúng ≥ 90%, ngày ≥ 85% | — | ⬜ cần spike ảnh thật |
+| F1.2-9 | Ảnh gốc lưu kèm, xem lại được | RLS: signed URL; người ngoài không tải được | ✅ |
+
+## Quỹ chung (F3.1–F3.4)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F3.1-1 | Tạo quỹ → thành chủ quỹ | RLS | ✅ |
+| F3.1-2 | Mã / link mời → tham gia | RLS (`accept_invite`); MÁY: mở `qlct://invite/ABCD2345` hiện hộp "Tham gia quỹ chung", mã sai → 400 + câu tiếng Việt | ✅ |
+| F3.1-3 | Mã hết hạn sau 7 ngày hoặc khi huỷ | MÁY: "Quản lý mã mời" → huỷ, DB `revoked_at` có giá trị; hạn 7 ngày là mặc định cột | 🟡 chưa kiểm hết hạn thật |
+| F3.1-4 | Nhiều quỹ, chuyển sổ một chỗ | MÁY: bấm tiêu đề → danh sách sổ | ✅ |
+| F3.2-1 | Mỗi giao dịch ghi ai tạo | MÁY (tên người tạo trên từng dòng của quỹ) | ✅ |
+| F3.2-2 | Số dư + đóng góp / chi theo thành viên trong kỳ | MÁY: "từ trước tới nay" 12.000.000 × 2 = tổng đóng góp 24.000.000; RLS `member_summary` | ✅ |
+| F3.2-3 | Lọc giao dịch theo thành viên | Code (chạm thành viên → danh sách `createdBy`) | 🟡 chưa chạm trên máy |
+| F3.3-1 | Máy B thấy giao dịch mới ≤ 5 giây | Polling 5 giây (DESIGN 3.4). Phiên fork đo trên máy thật ~2,5 giây | 🟡 chưa thử 2 máy trong phiên này |
+| F3.3-2 | Thêm cùng lúc không mất; sửa trùng phát hiện được | RLS: sửa với version cũ → 0 dòng | ✅ |
+| F3.4-1 | Quyền kiểm ở server | RLS: B sửa giao dịch của A → 0 dòng; B không mời / không đặt ngân sách được | ✅ |
+| F3.4-2 | Lịch sử: ai tạo, ai sửa trước / sau, mục Đã xoá | MÁY: "Bình tạo" → "An sửa: Danh mục Mua sắm → Ăn uống" → xoá → khôi phục | ✅ |
+| F3.4-3 | Rời / bị xoá → giao dịch còn, vẫn ghi tên | RLS: xoá tài khoản B → khoản đóng góp vẫn còn | ✅ |
+
+## Thống kê (F4.1–F4.3)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F4.1-1 | Kỳ ngày / tuần / tháng / năm | MÁY | ✅ |
+| F4.1-2 | Cột thu – chi, chạm hiện số | MÁY | ✅ |
+| F4.1-3 | Tổng khớp tính tay | MÁY: tuần 19–25/10 chi 165.000 đ = tổng danh sách; RLS `stats_by_period` | ✅ |
+| F4.2-1 | Donut theo danh mục, % + số tiền | MÁY | ✅ |
+| F4.2-2 | Chạm danh mục → danh sách | MÁY: "Ăn uống · Tuần 19/10 – 25/10" | ✅ |
+| F4.3-1 | So sánh 2 tháng theo danh mục | MÁY: T9 vs T10, tổng 12,3tr → 8,1tr (−33%) | ✅ |
+
+## AI phân tích (F2.1, F2.2, F4.4, F4.5)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F4.4-1 | Nhận xét ≤ 150 từ | MÁY (AI giả) | 🟡 nội dung thật phụ thuộc OpenAI |
+| F4.4-2 | Mọi con số khớp thống kê | DENO: AI bịa số 2 lần → văn bản mẫu; số làm tròn "8,3 triệu" được chấp nhận | ✅ |
+| F4.4-3 | Không gọi AI lại khi dữ liệu không đổi | FN (`cached: true`) | ✅ |
+| F4.4-4 | < 10 giao dịch → "Chưa đủ dữ liệu" | FN | ✅ |
+| F4.5-1 | Dự báo kèm khoảng thấp – cao | MÁY: "Khoảng 10.910.000 đ (thấp 9.102.000 – cao 12.718.000)" | ✅ |
+| F4.5-2 | < 2 tháng → "Cần ít nhất 2 tháng dữ liệu" | Code + SQL (`forecast_next_month` không trả dòng) | 🟡 chưa xem trên máy |
+| F2.1-1 | Ngày, khung giờ, top cửa hàng, top danh mục | MÁY (`06-phan-tich-thoi-quen.png`) | ✅ |
+| F2.1-2 | Chỉ số do hệ thống tính | Thiết kế D10: `spending_habits` là SQL | ✅ |
+| F2.2-1 | 1–3 đề xuất gắn danh mục + con số | FN (`category_id`, `suggested_budget` > 0) | ✅ |
+| F2.2-2 | Chỉ đổi ngân sách khi bấm "Áp dụng" | Code (`applySuggestion`) | 🟡 chưa bấm trên máy |
+
+## Giá và lộ trình (F2.3–F2.5)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F2.3-1 | Tìm sản phẩm → cửa hàng rẻ → đắt, kèm ngày | RLS (`search_prices`, bỏ dấu vẫn khớp) | ✅ |
+| F2.3-2 | Nguồn: hóa đơn, ảnh sản phẩm, mẫu | SQL: 140 giá mẫu + 62 giá từ dòng hàng | ✅ |
+| F2.3-3 | Giá > 90 ngày đánh dấu | SQL `is_stale` | 🟡 dữ liệu mẫu chưa có giá cũ |
+| F2.4-1 | Danh sách món, điểm xuất phát, chi phí / km | MÁY: xuất phát từ "Siêu thị Mi Mi Xuân Thủy"; JU `GeoParserTest` | ✅ |
+| F2.4-2 | ≤ 3 phương án đủ thông tin | MÁY (`12-lo-trinh-ket-qua.png`); JU `ShoppingOptimizerTest` | ✅ |
+| F2.4-3 | Sắp theo chi phí / thời gian | JU | ✅ |
+| F2.4-4 | Món không có giá → liệt kê riêng | JU | ✅ |
+| F2.5-1 | Luôn có phương án một cửa hàng | MÁY (phương án 1); JU | ✅ |
+| F2.5-2 | Số tiền tiết kiệm so với mua một chỗ | JU; MÁY ("Mua hết ở một cửa hàng là có lợi nhất") | ✅ |
+
+## Cảnh báo và thông báo (F5)
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| F5.1a-1 | Đặt ngân sách theo danh mục / tổng | MÁY (`08-ngan-sach.png`); RLS | ✅ |
+| F5.1a-2 | 80% → 1 thông báo, 100% → 1 nữa, không trùng | RLS | ✅ |
+| F5.1a-3 | Thanh tiến độ đã chi / ngân sách | MÁY | ✅ |
+| F5.1b-1 | Khoản chi bất thường → thông báo kèm lý do | DB: thông báo `anomaly` cho "Lẩu nướng cuối tuần" 950.000 đ ("cao gấp 23,2 lần") | ✅ |
+| F5.1b-2 | < 5 giao dịch trước → không cảnh báo | SQL `anomaly_check` (n ≥ 5) | 🟡 không có test riêng |
+| F5.1b-3 | Phát hiện ≥ 4/5, báo nhầm ≤ 2 / tháng | FN: 5/5, 0 báo nhầm | ✅ |
+| F5.2-1 | Push hiện khi app đóng | — | ⬜ cần project Firebase (PLAN P6.4) |
+| F5.2-2 | Email cho vượt 100% + tóm tắt tháng | Code + `EMAIL_PROVIDER=log` | ⬜ cần tài khoản Brevo (PLAN P6.6) |
+| F5.2-3 | Bật / tắt từng loại, từng kênh | MÁY (`10-cai-dat.png`); SQL `wants_notification` | 🟡 chưa bật / tắt thử |
+| F5.2-4 | Thành viên khác nhận thông báo giao dịch quỹ | RLS | ✅ |
+
+## Yêu cầu phi chức năng
+
+| ID | Tiêu chí | Cách kiểm | Kết quả |
+|---|---|---|---|
+| NFR-1 | Android 8.0+ | `minSdk 26`; chạy trên Android 11 | 🟡 chưa có máy Android 8 |
+| NFR-2 | Mở app ≤ 3 giây | MÁY `am start -W`: 2.313–2.578 ms (lần đầu sau khi cài chậm hơn) | ✅ |
+| NFR-3 | 2.000 giao dịch cuộn không giật | — | ⬜ dữ liệu demo mới ~450 giao dịch |
+| NFR-4 | Quyền kiểm ở server | RLS (62 kiểm tra) | ✅ |
+| NFR-5 | Không có secret trong APK / repo | Giải nén APK: chỉ có anon key (role `anon`); git history sạch | ✅ |
+| NFR-6 | Không lưu đủ số tài khoản; ảnh chỉ thành viên mở được | FN + RLS | ✅ |
+| NFR-7 | Mất mạng không crash, giữ form | Code (`ApiException.network()`) | ⬜ chưa tắt mạng thử (cần đổi cài đặt máy) |
+| NFR-8 | Cỡ chữ lớn không cắt chữ | Đã sửa màn "Khác" không cuộn được (thấy khi máy xoay ngang) | ⬜ chưa đổi font scale |
+| NFR-9 | Dark mode | Có `values-night/` | ⬜ chưa bật dark mode trên máy |
+
+## Kịch bản demo (PLAN Mục 6)
+
+| # | Kịch bản | Kết quả |
+|---|---|---|
+| 1 | Thêm "Cà phê 35.000đ", tự chọn Ăn uống | ✅ MÁY |
+| 2 | Chụp hóa đơn siêu thị → điền sẵn → sửa → lưu | 🟡 FN với AI giả; chưa chụp ảnh thật trên máy |
+| 3 | Thống kê tháng: cột, donut, so sánh tháng trước | ✅ MÁY |
+| 4 | Máy A tạo quỹ, mời máy B, B đóng góp, A thấy cập nhật | 🟡 RLS (2 người dùng); phiên fork đo trên máy ~2,5 s; chưa thử 2 máy trong phiên này |
+| 5 | "sữa, trứng, gạo" → so giá, gợi ý nơi mua | ✅ MÁY |
+| 6 | Ngân sách Ăn uống, vượt 80% → thông báo | ✅ RLS + danh sách thông báo trên máy; push chưa có |
+| 7 | "Nhận xét tháng này": tăng mạnh nhất, bất thường, dự báo | ✅ MÁY (AI giả) |
+
+## Lỗi tìm thấy khi kiểm thử và đã sửa
+
+| Lỗi | Phát hiện | Sửa |
+|---|---|---|
+| Danh sách "Giao dịch đã xoá" luôn trống (lọc `is.not.null` sai cú pháp PostgREST → 400) | MÁY | `Query.isNot()` → `not.is.null`; test JU `QueryTest` + RLS |
+| "trung" khớp nhầm "tiệt trùng" khi cửa hàng không bán trứng | MÁY (phương án 3 có 2 lần sữa) | `prices_for_items` chỉ giữ mức khớp tốt nhất; test RLS |
+| Mã mời sai trả 500 thay vì 400 | MÁY + logcat | errcode `P0001`; test RLS |
+| Nhận xét AI lỗi một lần thì giữ lỗi mãi | MÁY | Tải lại khi quay lại tab nếu lỗi hoặc cũ hơn 1 phút |
+| Màn "Khác" không cuộn, nút Cài đặt bị che khi máy nằm ngang | MÁY | `ScrollView`; khoá màn dọc (DESIGN D13) |
+| Hoàn tác xoá chỉ hiện khi mở từ danh sách chính | Rà soát code | Snackbar gắn vào Activity + `TransactionRepository.changes()` |
+| AI trả JSON hỏng → 502 thay vì 422 | Rà soát code | `AiError` có `retryable`; test DENO |
+| Xoá tài khoản bị chặn vì khoá ngoại | Seed lại dữ liệu demo | `created_by` → null khi xoá tài khoản; test RLS |

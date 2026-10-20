@@ -1,6 +1,6 @@
 # Requirements — App Android quản lý chi tiêu (QLCT)
 
-> Bản nháp v0.1, ngày 2026-10-19. Người đọc: Linh, giảng viên, người code và người test.
+> Bản v0.2, ngày 2026-10-20. Người đọc: Linh, giảng viên, người code và người test.
 > Tài liệu này nói **hệ thống phải làm gì**. Làm thế nào → [`DESIGN.md`](DESIGN.md).
 > Thứ tự làm → [`PLAN.md`](PLAN.md).
 
@@ -218,8 +218,9 @@ Mỗi requirement có Acceptance Criteria (AC) viết được thành test case.
 
 **F2.4 Tối ưu lộ trình mua sắm** — Could
 
-- AC1: Đầu vào: danh sách sản phẩm cần mua, vị trí hiện tại (GPS hoặc chọn trên bản đồ), chi phí đi lại
-  mỗi km (mặc định ⚠️ 2.000 đ / km cho xe máy).
+- AC1: Đầu vào: danh sách sản phẩm cần mua, điểm xuất phát (vị trí GPS, một cửa hàng trong danh sách, hoặc
+  toạ độ / link Google Maps dán vào — thay cho chọn trên bản đồ, xem DESIGN D7), chi phí đi lại mỗi km
+  (mặc định ⚠️ 2.000 đ / km cho xe máy).
 - AC2: Đầu ra: tối đa 3 phương án, mỗi phương án có: các cửa hàng theo thứ tự ghé, tổng tiền hàng,
   chi phí đi lại, tổng quãng đường, thời gian ước tính.
 - AC3: Người dùng sắp xếp phương án theo "Tổng chi phí thấp nhất" hoặc "Nhanh nhất".

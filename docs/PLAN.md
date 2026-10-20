@@ -1,7 +1,6 @@
 # Kế hoạch triển khai — App Android quản lý chi tiêu (QLCT)
 
-> Bài tập lớn. Bản nháp v0.4, cập nhật ngày 2026-10-19 — chia theo phase và task, không gắn mốc thời
-> gian.
+> Bài tập lớn. Bản v0.5, cập nhật ngày 2026-10-20 — đánh dấu trạng thái từng task theo code đã làm.
 > Người đọc: người làm (fullstack: app Android + Supabase) và người theo dõi tiến độ.
 > Tài liệu này trả lời **làm theo thứ tự nào, phụ thuộc gì, rủi ro gì**.
 > Hệ thống phải làm gì → [`REQUIREMENTS.md`](REQUIREMENTS.md). Làm thế nào → [`DESIGN.md`](DESIGN.md).
@@ -9,6 +8,17 @@
 Quy ước: ✅ đã chốt · ⚠️ giả định · ❓ câu hỏi mở. Nhãn task: **[BE]** Supabase (SQL, RLS, Edge
 Function) · **[FE]** app Android Java · **[DOC]** báo cáo, sơ đồ · **[OPS]** CI, cấu hình, dữ liệu mẫu,
 kiểm thử. Glossary dùng chung nằm ở đầu [`REQUIREMENTS.md`](REQUIREMENTS.md).
+
+## Trạng thái (2026-10-20)
+
+**79/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
+42 unit test Android, 27 unit test Edge Function, 60 kiểm tra phân quyền database, 27 kiểm tra tích hợp
+Edge Function — xem [`TEST-CASES.md`](TEST-CASES.md).
+
+Việc còn lại **cần người làm** (không làm được bằng code trong repo): ảnh hóa đơn thật + chạy spike (P0.3,
+P0.4, P3.11), trả lời Q1–Q3 (P0.6, P7.10), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6,
+P0.5), kiểm tra trên nhiều máy và push / email thật (P9.2–P9.4), slide + video (P9.5), commit + tag (P9.6).
+Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 
 ---
 
@@ -100,18 +110,23 @@ phase, để có bản demo sớm (M1).
 
 Mục tiêu: chốt những gì còn mở và **thử phần rủi ro nhất (đọc hóa đơn) trước khi viết code app**.
 
-- [ ] **P0.1** [DOC] Use case diagram + đặc tả 5 use case chính (ghi giao dịch, đọc hóa đơn, xem thống
+- [x] **P0.1** [DOC] Use case diagram + đặc tả 5 use case chính (ghi giao dịch, đọc hóa đơn, xem thống
   kê, quản lý quỹ chung, nhận cảnh báo).
-- [ ] **P0.2** [DOC] Wireframe các màn chính: danh sách giao dịch, form, màn xác nhận đọc ảnh, thống kê,
+- [x] **P0.2** [DOC] Wireframe các màn chính: danh sách giao dịch, form, màn xác nhận đọc ảnh, thống kê,
   quỹ, ngân sách, nhận xét AI, so sánh giá.
+  ↳ Thay wireframe bằng ảnh chụp giao diện thật trên máy (`docs/screenshots/`).
 - [ ] **P0.3** [BE] Gom bộ ảnh mẫu: ≥ 15 hóa đơn (siêu thị, cửa hàng tiện lợi, quán ăn; có ảnh mờ /
   nhàu / nghiêng) và ≥ 15 bill chuyển khoản (≥ 4 ngân hàng / ví). **Che số tài khoản trước khi đưa vào
   repo** (`spike/ocr/`). Gắn nhãn đáp án đúng cho từng ảnh.
+  ↳ **Cần người làm:** chụp ảnh hóa đơn / bill thật. Có sẵn mẫu nhãn `spike/ocr/labels.example.json`.
 - [ ] **P0.4** [BE] Script spike gọi OpenAI vision + Structured Outputs trên bộ ảnh, so 2 model (nhỏ /
   lớn). Ghi bảng: đúng / sai từng trường, thời gian, chi phí / ảnh.
+  ↳ **Cần người làm:** script `spike/ocr/run.mjs` đã có; cần key OpenAI + bộ ảnh P0.3 để chạy.
 - [ ] **P0.5** [BE] Kiểm tra free tier Supabase hiện hành: `pg_cron`, database webhook, chính sách tạm
   dừng project, giới hạn Edge Function (DESIGN Mục 10).
+  ↳ Đã chạy được `pg_cron`, `pg_net`, Vault trên Supabase local. **Còn:** kiểm lại trên project free tier thật.
 - [ ] **P0.6** Trả lời Q1–Q3 (Mục 7).
+  ↳ **Cần Linh / giảng viên trả lời** Q1–Q3.
 
 **Cổng đi tiếp:** model được chọn đạt số tiền đúng ≥ 90%, ngày đúng ≥ 85% (REQUIREMENTS F1.2 AC8).
 Không đạt → F1.2 vẫn làm, nhưng ghi rõ trong báo cáo là "AI gợi ý điền form", và đưa số đo vào phần
@@ -126,34 +141,38 @@ Backend:
 
 - [ ] **P1.1** [BE] Tạo Supabase project; khởi tạo thư mục `supabase/` bằng Supabase CLI; secret
   `OPENAI_API_KEY`.
-- [ ] **P1.2** [BE] Migration đầu: extension `unaccent`; bảng `profiles`, `ledgers`, `ledger_members`,
+  ↳ Local đã xong (`supabase/`). **Cần người làm:** tạo project trên supabase.com và đặt secret — README mục "Đưa backend lên Supabase thật".
+- [x] **P1.2** [BE] Migration đầu: extension `unaccent`; bảng `profiles`, `ledgers`, `ledger_members`,
   `categories`, `transactions` (đủ cột `version`, `deleted_at`, `updated_at`), `transaction_revisions`;
   check constraint và index ở DESIGN 4.2.
-- [ ] **P1.3** [BE] Trigger `on_auth_user_created`, `on_ledger_created`, `tx_bump_version`, `tx_audit`
+- [x] **P1.3** [BE] Trigger `on_auth_user_created`, `on_ledger_created`, `tx_bump_version`, `tx_audit`
   (DESIGN 4.3).
-- [ ] **P1.4** [BE] Helper `is_member`, `member_role` + RLS cho các bảng trên; revoke `DELETE` trên
+- [x] **P1.4** [BE] Helper `is_member`, `member_role` + RLS cho các bảng trên; revoke `DELETE` trên
   `transactions` (DESIGN 5.1, D8).
-- [ ] **P1.5** [BE] `seed.sql`: danh mục mặc định (REQUIREMENTS BR-7).
-- [ ] **P1.6** [BE] Script test RLS bằng 2 user A, B (DESIGN Mục 9) — chạy lại mỗi khi thêm policy.
+- [x] **P1.5** [BE] `seed.sql`: danh mục mặc định (REQUIREMENTS BR-7).
+- [x] **P1.6** [BE] Script test RLS bằng 2 user A, B (DESIGN Mục 9) — chạy lại mỗi khi thêm policy.
 
 App:
 
-- [ ] **P1.7** [FE] Tạo project Android Java: Gradle Groovy, `minSdk 26`, version catalog, Hilt,
+- [x] **P1.7** [FE] Tạo project Android Java: Gradle Groovy, `minSdk 26`, version catalog, Hilt,
   ViewBinding, Navigation, theme Material 3 DayNight.
-- [ ] **P1.8** [FE] `core/`: `Money` (format `long` VND), `DateUtils` (múi giờ `Asia/Ho_Chi_Minh`),
+- [x] **P1.8** [FE] `core/`: `Money` (format `long` VND), `DateUtils` (múi giờ `Asia/Ho_Chi_Minh`),
   `Result<T>`, `AppExecutors`, `UiState`. Unit test cho `Money`, `DateUtils`.
-- [ ] **P1.9** [FE] `data/remote/`: Retrofit + OkHttp + Gson, `AuthInterceptor`, `TokenAuthenticator`
+  ↳ Dùng `ApiException` thay cho `Result<T>`: repository ném lỗi đã dịch tiếng Việt, ViewModel bắt và đưa vào `UiState`.
+- [x] **P1.9** [FE] `data/remote/`: Retrofit + OkHttp + Gson, `AuthInterceptor`, `TokenAuthenticator`
   (làm mới token khi `401`), `TokenStore`, cấu hình từ `local.properties` → `BuildConfig` (DESIGN D11,
   3.3). Test bằng MockWebServer.
-- [ ] **P1.10** [FE] F0.1: màn đăng ký, đăng nhập, đăng xuất; giữ phiên khi mở lại app.
-- [ ] **P1.11** [FE] `MainActivity` + bottom navigation (Giao dịch, Thống kê, Quỹ, Cài đặt) + bộ chọn
+- [x] **P1.10** [FE] F0.1: màn đăng ký, đăng nhập, đăng xuất; giữ phiên khi mở lại app.
+- [x] **P1.11** [FE] `MainActivity` + bottom navigation (Giao dịch, Thống kê, Quỹ, Cài đặt) + bộ chọn
   sổ đang xem.
 
 Chung:
 
 - [ ] **P1.12** [OPS] GitHub Actions: chạy unit test + build APK debug, đính kèm APK vào artifact.
-- [ ] **P1.13** [OPS] `README.md`: cách tạo `local.properties`, `google-services.json`, chạy migration.
-- [ ] **P1.14** [DOC] ERD từ migration thật (DESIGN 4.1) — vẽ lại nếu schema khác thiết kế.
+  ↳ Workflow `.github/workflows/ci.yml` đã viết. **Còn:** chạy lần đầu sau khi push code.
+- [x] **P1.13** [OPS] `README.md`: cách tạo `local.properties`, `google-services.json`, chạy migration.
+- [x] **P1.14** [DOC] ERD từ migration thật (DESIGN 4.1) — vẽ lại nếu schema khác thiết kế.
+  ↳ ERD trong DESIGN 4.1 đã cập nhật theo migration thật (2026-10-20).
 
 **Xong khi:** F0.1 AC1–AC4 pass; script RLS pass; CI xanh và APK cài được trên máy thật.
 
@@ -161,31 +180,34 @@ Chung:
 
 Backend:
 
-- [ ] **P2.1** [BE] Danh mục riêng theo sổ + RLS (không sửa / xoá được danh mục mặc định).
-- [ ] **P2.2** [BE] Bảng `category_rules` + RLS.
-- [ ] **P2.3** [BE] Bảng `attachments`; Storage bucket `attachments` **private** + policy theo prefix
+- [x] **P2.1** [BE] Danh mục riêng theo sổ + RLS (không sửa / xoá được danh mục mặc định).
+- [x] **P2.2** [BE] Bảng `category_rules` + RLS.
+- [x] **P2.3** [BE] Bảng `attachments`; Storage bucket `attachments` **private** + policy theo prefix
   `<ledger_id>/` (DESIGN 5.1, NFR-6).
-- [ ] **P2.4** [BE] Bảng `stores`, `transaction_items`, `price_observations` + trigger `item_to_price`
+- [x] **P2.4** [BE] Bảng `stores`, `transaction_items`, `price_observations` + trigger `item_to_price`
   — làm luôn ở đây để dữ liệu giá tích luỹ dần cho Phase 8.
-- [ ] **P2.5** [BE] RPC `ledger_balance` (REQUIREMENTS BR-4).
+- [x] **P2.5** [BE] RPC `ledger_balance` (REQUIREMENTS BR-4).
 
 App:
 
-- [ ] **P2.6** [FE] Danh sách giao dịch nhóm theo ngày (`RecyclerView` + `ListAdapter`), lọc theo khoảng
+- [x] **P2.6** [FE] Danh sách giao dịch nhóm theo ngày (`RecyclerView` + `ListAdapter`), lọc theo khoảng
   ngày / danh mục / loại, tìm theo ghi chú (F1.1 AC5). Số dư ở đầu màn.
-- [ ] **P2.7** [FE] Form thêm / sửa giao dịch: validate số tiền (AC2), chọn danh mục, ngày, ghi chú;
+  ↳ Có thêm chip "Chọn ngày…" để lọc theo khoảng ngày bất kỳ.
+- [x] **P2.7** [FE] Form thêm / sửa giao dịch: validate số tiền (AC2), chọn danh mục, ngày, ghi chú;
   ≤ 3 lần chạm (AC6).
-- [ ] **P2.8** [FE] Sửa có kiểm `version`: 0 dòng bị ảnh hưởng → báo "đã được người khác cập nhật" và
+- [x] **P2.8** [FE] Sửa có kiểm `version`: 0 dòng bị ảnh hưởng → báo "đã được người khác cập nhật" và
   tải lại (DESIGN D8).
-- [ ] **P2.9** [FE] Xoá mềm + hỏi xác nhận + Snackbar "Hoàn tác" 5 giây (AC4).
-- [ ] **P2.10** [FE] `CategoryClassifier` (DESIGN 6.2 bước 1–3) + file từ điển mặc định
+- [x] **P2.9** [FE] Xoá mềm + hỏi xác nhận + Snackbar "Hoàn tác" 5 giây (AC4).
+- [x] **P2.10** [FE] `CategoryClassifier` (DESIGN 6.2 bước 1–3) + file từ điển mặc định
   `category_keywords.json`; học từ việc người dùng đổi danh mục (F1.4 AC2). Unit test + bộ 50 giao dịch
   có nhãn (F1.4 AC3).
-- [ ] **P2.11** [FE] CameraX chụp ảnh + chọn ảnh từ thư viện; thu nhỏ 1600 px, JPEG 80, ≤ 500 KB
+  ↳ Bộ 50 giao dịch có nhãn: `CategoryAccuracyTest` đạt 50/50 — con số lạc quan vì bộ test do chính người viết từ điển soạn.
+- [x] **P2.11** [FE] CameraX chụp ảnh + chọn ảnh từ thư viện; thu nhỏ 1600 px, JPEG 80, ≤ 500 KB
   (F1.3 AC3); upload Storage.
-- [ ] **P2.12** [FE] F1.3: luồng ảnh sản phẩm — tên, giá, cửa hàng (tuỳ chọn) → lưu khoản chi kèm một
+  ↳ Dùng app camera của hệ thống thay cho CameraX (DESIGN D12).
+- [x] **P2.12** [FE] F1.3: luồng ảnh sản phẩm — tên, giá, cửa hàng (tuỳ chọn) → lưu khoản chi kèm một
   `transaction_item`, để trigger `item_to_price` ghi bảng giá (F1.3 AC2).
-- [ ] **P2.13** [FE] Xem ảnh đính kèm bằng signed URL (Glide).
+- [x] **P2.13** [FE] Xem ảnh đính kèm bằng signed URL (Glide).
 
 **Xong khi:** F1.1 AC1–AC6, F1.3 AC1–AC3, F1.4 AC1–AC3 pass; mở link ảnh bằng tài khoản khác → bị từ
 chối.
@@ -194,29 +216,30 @@ chối.
 
 Backend:
 
-- [ ] **P3.1** [BE] Bảng `extractions`; cột `profiles.ai_consent_at`.
-- [ ] **P3.2** [BE] `_shared/ai.ts`: `extractReceipt()` gọi OpenAI vision + Structured Outputs theo schema
+- [x] **P3.1** [BE] Bảng `extractions`; cột `profiles.ai_consent_at`.
+- [x] **P3.2** [BE] `_shared/ai.ts`: `extractReceipt()` gọi OpenAI vision + Structured Outputs theo schema
   `draft` (DESIGN 5.3, D6).
-- [ ] **P3.3** [BE] Edge Function `extract-receipt`: kiểm `is_member` + consent (`403`), quota
+- [x] **P3.3** [BE] Edge Function `extract-receipt`: kiểm `is_member` + consent (`403`), quota
   (`429`), validate + `lowConfidence`, che số tài khoản, thử lại 1 lần khi JSON hỏng, `422` khi không
   đọc được, ghi `extractions` kèm `latency_ms` (DESIGN 6.1).
-- [ ] **P3.4** [BE] Deno test với `ai.ts` giả: validate, che số TK, các mã lỗi.
-- [ ] **P3.5** [BE] Dọn attachment bỏ ngang quá 24 giờ (cron, hoặc phương án thay thế từ kết quả P0.5).
+- [x] **P3.4** [BE] Deno test với `ai.ts` giả: validate, che số TK, các mã lỗi.
+- [x] **P3.5** [BE] Dọn attachment bỏ ngang quá 24 giờ (cron, hoặc phương án thay thế từ kết quả P0.5).
 
 App:
 
-- [ ] **P3.6** [FE] Hộp thoại đồng ý gửi ảnh cho AI ở lần đầu (F1.2 AC2).
-- [ ] **P3.7** [FE] Luồng quét: chọn loại ảnh → upload → gọi `extract-receipt` → trạng thái đang đọc.
-- [ ] **P3.8** [FE] Màn xác nhận: điền sẵn mọi trường, tô nổi trường `lowConfidence`, sửa được danh sách
+- [x] **P3.6** [FE] Hộp thoại đồng ý gửi ảnh cho AI ở lần đầu (F1.2 AC2).
+- [x] **P3.7** [FE] Luồng quét: chọn loại ảnh → upload → gọi `extract-receipt` → trạng thái đang đọc.
+- [x] **P3.8** [FE] Màn xác nhận: điền sẵn mọi trường, tô nổi trường `lowConfidence`, sửa được danh sách
   dòng hàng; Lưu → tạo giao dịch + dòng hàng + gắn attachment (F1.2 AC3–AC5, BR-3).
-- [ ] **P3.9** [FE] Xử lý lỗi `422` (chuyển sang nhập tay, giữ ảnh — AC6), `403`, `429`, mất mạng
+- [x] **P3.9** [FE] Xử lý lỗi `422` (chuyển sang nhập tay, giữ ảnh — AC6), `403`, `429`, mất mạng
   (NFR-7).
-- [ ] **P3.10** [FE] Dùng danh mục LLM gợi ý khi `CategoryClassifier` không khớp (DESIGN 6.2 bước 4).
+- [x] **P3.10** [FE] Dùng danh mục LLM gợi ý khi `CategoryClassifier` không khớp (DESIGN 6.2 bước 4).
 
 Kiểm thử:
 
 - [ ] **P3.11** [OPS] Chạy bộ ảnh Phase 0 qua app thật; đo p90 thời gian (AC7) và độ chính xác (AC8).
-- [ ] **P3.12** [DOC] Sequence diagram luồng đọc hóa đơn từ code thật (DESIGN 6.1).
+  ↳ **Cần người làm:** chạy bộ ảnh thật qua app; đo thời gian và độ chính xác với model OpenAI đã chọn.
+- [x] **P3.12** [DOC] Sequence diagram luồng đọc hóa đơn từ code thật (DESIGN 6.1).
 
 **Xong khi:** F1.2 AC1–AC9 pass.
 
@@ -224,17 +247,17 @@ Kiểm thử:
 
 Backend:
 
-- [ ] **P4.1** [BE] RPC `stats_by_period`, `stats_by_category`, `compare_months` (DESIGN 5.2).
-- [ ] **P4.2** [BE] Bảng `budgets` + RLS (chỉ chủ sổ sửa).
+- [x] **P4.1** [BE] RPC `stats_by_period`, `stats_by_category`, `compare_months` (DESIGN 5.2).
+- [x] **P4.2** [BE] Bảng `budgets` + RLS (chỉ chủ sổ sửa).
 
 App:
 
-- [ ] **P4.3** [FE] Màn thống kê: chọn kỳ ngày / tuần / tháng / năm; biểu đồ cột thu – chi
+- [x] **P4.3** [FE] Màn thống kê: chọn kỳ ngày / tuần / tháng / năm; biểu đồ cột thu – chi
   (MPAndroidChart), chạm cột hiện số chính xác (F4.1).
-- [ ] **P4.4** [FE] Biểu đồ donut theo danh mục kèm % và số tiền; chạm → danh sách giao dịch của danh mục
+- [x] **P4.4** [FE] Biểu đồ donut theo danh mục kèm % và số tiền; chạm → danh sách giao dịch của danh mục
   (F4.2).
-- [ ] **P4.5** [FE] Bảng so sánh 2 tháng theo danh mục (F4.3).
-- [ ] **P4.6** [FE] Màn ngân sách: đặt hạn mức theo danh mục / tổng, thanh tiến độ đã chi (F5.1a AC1,
+- [x] **P4.5** [FE] Bảng so sánh 2 tháng theo danh mục (F4.3).
+- [x] **P4.6** [FE] Màn ngân sách: đặt hạn mức theo danh mục / tổng, thanh tiến độ đã chi (F5.1a AC1,
   AC3).
 
 **Xong khi:** F4.1–F4.3 pass, tổng trên biểu đồ khớp tổng tính tay (F4.1 AC3). → **M1**.
@@ -243,27 +266,27 @@ App:
 
 Backend:
 
-- [ ] **P5.1** [BE] Bảng `ledger_invites`; RPC `create_invite`, `accept_invite` (mã hết hạn 7 ngày,
+- [x] **P5.1** [BE] Bảng `ledger_invites`; RPC `create_invite`, `accept_invite` (mã hết hạn 7 ngày,
   huỷ được).
-- [ ] **P5.2** [BE] RLS theo vai trò: chủ quỹ sửa / xoá mọi giao dịch, thành viên chỉ của mình; quản lý
+- [x] **P5.2** [BE] RLS theo vai trò: chủ quỹ sửa / xoá mọi giao dịch, thành viên chỉ của mình; quản lý
   thành viên chỉ chủ quỹ; rời quỹ = set `left_at`; luôn còn ít nhất 1 chủ quỹ (DESIGN 4.2, 5.1).
-- [ ] **P5.3** [BE] Trigger kiểm `contribution` chỉ có trong sổ `shared` (BR-2).
-- [ ] **P5.4** [BE] RPC `member_summary`, `transaction_history`.
-- [ ] **P5.5** [BE] Mở rộng script test RLS: thành viên gọi thẳng API sửa giao dịch người khác → bị từ
+- [x] **P5.3** [BE] Trigger kiểm `contribution` chỉ có trong sổ `shared` (BR-2).
+- [x] **P5.4** [BE] RPC `member_summary`, `transaction_history`.
+- [x] **P5.5** [BE] Mở rộng script test RLS: thành viên gọi thẳng API sửa giao dịch người khác → bị từ
   chối (F3.4 AC1).
 
 App:
 
-- [ ] **P5.6** [FE] Tạo quỹ; chia sẻ mã / link mời qua share sheet; deep link `qlct://invite/{code}`;
+- [x] **P5.6** [FE] Tạo quỹ; chia sẻ mã / link mời qua share sheet; deep link `qlct://invite/{code}`;
   nhập mã để tham gia (F3.1).
-- [ ] **P5.7** [FE] Màn thành viên: danh sách, vai trò, xoá thành viên, rời quỹ (F3.4, AC3).
-- [ ] **P5.8** [FE] Tổng quan quỹ: số dư + tổng đóng góp / tổng chi theo từng thành viên; lọc giao dịch
+- [x] **P5.7** [FE] Màn thành viên: danh sách, vai trò, xoá thành viên, rời quỹ (F3.4, AC3).
+- [x] **P5.8** [FE] Tổng quan quỹ: số dư + tổng đóng góp / tổng chi theo từng thành viên; lọc giao dịch
   theo thành viên; loại giao dịch "Đóng góp" (F3.2).
-- [ ] **P5.9** [FE] Màn lịch sử giao dịch (ai tạo, ai sửa, trước / sau) + mục "Đã xoá" (F3.4 AC2).
-- [ ] **P5.10** [FE] Polling 5 giây khi màn quỹ đang hiển thị, dừng khi rời màn; hai người cùng thêm
+- [x] **P5.9** [FE] Màn lịch sử giao dịch (ai tạo, ai sửa, trước / sau) + mục "Đã xoá" (F3.4 AC2).
+- [x] **P5.10** [FE] Polling 5 giây khi màn quỹ đang hiển thị, dừng khi rời màn; hai người cùng thêm
   không mất giao dịch nào (F3.3, DESIGN 3.4).
-- [ ] **P5.11** [FE] Ẩn nút theo vai trò (chỉ để dễ nhìn — quyền thật đã ở RLS).
-- [ ] **P5.12** [DOC] Sequence diagram luồng mời thành viên và đồng bộ quỹ.
+- [x] **P5.11** [FE] Ẩn nút theo vai trò (chỉ để dễ nhìn — quyền thật đã ở RLS).
+- [x] **P5.12** [DOC] Sequence diagram luồng mời thành viên và đồng bộ quỹ.
 
 **Xong khi:** F3.1–F3.4 pass bằng 2 máy thật; script RLS pass.
 
@@ -271,23 +294,26 @@ App:
 
 Backend:
 
-- [ ] **P6.1** [BE] Bảng `notifications` (có `dedupe_key` unique), `device_tokens`; cột
+- [x] **P6.1** [BE] Bảng `notifications` (có `dedupe_key` unique), `device_tokens`; cột
   `profiles.notify_prefs`.
-- [ ] **P6.2** [BE] `evaluate_budget()` trong trigger `tx_evaluate_alerts`: ngưỡng 80% / 100%, mỗi ngưỡng
+- [x] **P6.2** [BE] `evaluate_budget()` trong trigger `tx_evaluate_alerts`: ngưỡng 80% / 100%, mỗi ngưỡng
   một lần mỗi tháng (F5.1a AC2).
-- [ ] **P6.3** [BE] Trigger `tx_notify_members` cho quỹ chung (F5.2 AC4).
+- [x] **P6.3** [BE] Trigger `tx_notify_members` cho quỹ chung (F5.2 AC4).
 - [ ] **P6.4** [BE] Tạo project Firebase chỉ để dùng FCM; service account vào Supabase secrets.
-- [ ] **P6.5** [BE] Edge Function `dispatch-notification` + database webhook: gửi FCM HTTP v1, gửi email
+  ↳ **Cần người làm:** tạo project Firebase, tải `google-services.json` và service account. Không có thì app vẫn chạy, chỉ tắt push.
+- [x] **P6.5** [BE] Edge Function `dispatch-notification` + database webhook: gửi FCM HTTP v1, gửi email
   theo `notify_prefs`, xoá token hỏng (DESIGN Mục 7).
+  ↳ Gọi qua trigger `notification_dispatch` + `pg_net` thay cho Database Webhook (DESIGN D9).
 - [ ] **P6.6** [BE] Chọn dịch vụ email có free tier; Edge Function `monthly-digest` chạy ngày 1 hằng
   tháng.
+  ↳ Đã chọn Brevo, code gửi email xong; tóm tắt tháng là SQL `generate_monthly_digest()` + `pg_cron`. **Cần người làm:** tạo tài khoản Brevo, đặt `BREVO_API_KEY`, `EMAIL_FROM`.
 
 App:
 
-- [ ] **P6.7** [FE] `FirebaseMessagingService`: đăng ký token sau đăng nhập và khi token đổi; hiển thị
+- [x] **P6.7** [FE] `FirebaseMessagingService`: đăng ký token sau đăng nhập và khi token đổi; hiển thị
   thông báo khi app đóng (F5.2 AC1).
-- [ ] **P6.8** [FE] Xin quyền `POST_NOTIFICATIONS` (Android 13+) ở lần đầu đặt ngân sách.
-- [ ] **P6.9** [FE] Màn danh sách thông báo + đánh dấu đã đọc; màn cài đặt bật / tắt từng loại, từng
+- [x] **P6.8** [FE] Xin quyền `POST_NOTIFICATIONS` (Android 13+) ở lần đầu đặt ngân sách.
+- [x] **P6.9** [FE] Màn danh sách thông báo + đánh dấu đã đọc; màn cài đặt bật / tắt từng loại, từng
   kênh (F5.2 AC3).
 
 **Xong khi:** F5.1a AC1–AC3, F5.2 AC1–AC4 pass.
@@ -296,23 +322,25 @@ App:
 
 Backend:
 
-- [ ] **P7.1** [OPS] `seed-demo.sql`: 3 tháng giao dịch mẫu có cài sẵn 5 giao dịch bất thường (DoD 5).
-- [ ] **P7.2** [BE] SQL `detect_anomalies` (modified z-score, DESIGN 6.3) + `evaluate_anomaly()` trong
+- [x] **P7.1** [OPS] `seed-demo.sql`: 3 tháng giao dịch mẫu có cài sẵn 5 giao dịch bất thường (DoD 5).
+  ↳ Là `scripts/seed-demo.mjs` (cần tạo tài khoản qua Auth API, SQL thuần không làm được).
+- [x] **P7.2** [BE] SQL `detect_anomalies` (modified z-score, DESIGN 6.3) + `evaluate_anomaly()` trong
   trigger → thông báo kèm lý do (F5.1b).
-- [ ] **P7.3** [BE] RPC `forecast_next_month` (DESIGN 6.3) và `spending_habits` (F2.1 AC1).
-- [ ] **P7.4** [BE] Bảng `insights`; Edge Function `monthly-insight`: gom số liệu từ RPC → `data_hash`
+- [x] **P7.3** [BE] RPC `forecast_next_month` (DESIGN 6.3) và `spending_habits` (F2.1 AC1).
+- [x] **P7.4** [BE] Bảng `insights`; Edge Function `monthly-insight`: gom số liệu từ RPC → `data_hash`
   để cache → gọi OpenAI → **kiểm mọi con số** → sai thì thử lại 1 lần rồi dùng văn bản mẫu (DESIGN 6.4).
-- [ ] **P7.5** [BE] Test: `detect_anomalies` trên `seed-demo.sql` (F5.1b AC3); kiểm số trong
+- [x] **P7.5** [BE] Test: `detect_anomalies` trên `seed-demo.sql` (F5.1b AC3); kiểm số trong
   `monthly-insight` với `ai.ts` giả trả số bịa.
 
 App:
 
-- [ ] **P7.6** [FE] Màn "Nhận xét tháng này": nhận xét AI, giao dịch bất thường, trạng thái "Chưa đủ dữ
+- [x] **P7.6** [FE] Màn "Nhận xét tháng này": nhận xét AI, giao dịch bất thường, trạng thái "Chưa đủ dữ
   liệu" (F4.4).
-- [ ] **P7.7** [FE] Thẻ dự báo tháng tới kèm khoảng thấp – cao (F4.5).
-- [ ] **P7.8** [FE] Mục thói quen mua sắm (F2.1).
-- [ ] **P7.9** [FE] Đề xuất tiết kiệm với nút "Áp dụng" → cập nhật ngân sách (F2.2 AC2).
+- [x] **P7.7** [FE] Thẻ dự báo tháng tới kèm khoảng thấp – cao (F4.5).
+- [x] **P7.8** [FE] Mục thói quen mua sắm (F2.1).
+- [x] **P7.9** [FE] Đề xuất tiết kiệm với nút "Áp dụng" → cập nhật ngân sách (F2.2 AC2).
 - [ ] **P7.10** [BE/FE] F5.3 theo câu trả lời Q2; không có yêu cầu riêng thì gộp vào P7.8.
+  ↳ **Chờ Q2.** Theo mặc định của plan (gộp vào F2.1), P7.8 đã phủ.
 
 **Xong khi:** F2.1, F2.2, F4.4, F4.5, F5.1b pass trên `seed-demo.sql`. → **M2**.
 
@@ -322,33 +350,41 @@ Backend:
 
 - [ ] **P8.1** [OPS] Dữ liệu mẫu: 5–10 cửa hàng thật gần trường (tên, toạ độ) + bảng giá ~30 sản phẩm
   phổ biến, `is_sample = true` (DoD 5).
-- [ ] **P8.2** [BE] RPC `search_prices(query)`: khớp `normalized_name`, mỗi cửa hàng lấy giá mới nhất,
+  ↳ `supabase/seed_sample_prices.sql`: 7 cửa hàng × 30 sản phẩm, tên và giá hư cấu, toạ độ quanh Cầu Giấy. **Còn (tuỳ chọn):** thay bằng cửa hàng thật gần trường.
+- [x] **P8.2** [BE] RPC `search_prices(query)`: khớp `normalized_name`, mỗi cửa hàng lấy giá mới nhất,
   cờ giá cũ > 90 ngày (F2.3 AC1, AC3).
 
 App:
 
-- [ ] **P8.3** [FE] Màn tìm giá sản phẩm (F2.3).
-- [ ] **P8.4** [FE] `ShoppingOptimizer` — Java thuần (DESIGN 6.5) + unit test đủ các trường hợp: một cửa
+- [x] **P8.3** [FE] Màn tìm giá sản phẩm (F2.3).
+- [x] **P8.4** [FE] `ShoppingOptimizer` — Java thuần (DESIGN 6.5) + unit test đủ các trường hợp: một cửa
   hàng bán đủ, phải kết hợp, có món không ai bán (F2.4 AC4).
-- [ ] **P8.5** [FE] Màn danh sách cần mua; lấy vị trí bằng Fused Location (xin quyền khi cần); nhập chi
+- [x] **P8.5** [FE] Màn danh sách cần mua; lấy vị trí bằng Fused Location (xin quyền khi cần); nhập chi
   phí / km.
-- [ ] **P8.6** [FE] Màn kết quả: tối đa 3 phương án, sắp theo chi phí / thời gian, số tiền tiết kiệm so
+  ↳ Điểm xuất phát: GPS, chọn một cửa hàng, hoặc dán toạ độ / link Google Maps (DESIGN D7).
+- [x] **P8.6** [FE] Màn kết quả: tối đa 3 phương án, sắp theo chi phí / thời gian, số tiền tiết kiệm so
   với mua một chỗ (F2.4 AC2–AC3, F2.5).
-- [ ] **P8.7** [FE] Nút "Chỉ đường" mở Google Maps bằng intent với các điểm dừng theo thứ tự.
+- [x] **P8.7** [FE] Nút "Chỉ đường" mở Google Maps bằng intent với các điểm dừng theo thứ tự.
 
 **Xong khi:** F2.3–F2.5 pass; kịch bản demo số 5 chạy được.
 
 ### Phase 9 — Hoàn thiện và bàn giao
 
-- [ ] **P9.1** [DOC] Bảng test case sinh từ toàn bộ Acceptance Criteria + 7 kịch bản demo (Mục 6).
+- [x] **P9.1** [DOC] Bảng test case sinh từ toàn bộ Acceptance Criteria + 7 kịch bản demo (Mục 6).
+  ↳ [`TEST-CASES.md`](TEST-CASES.md).
 - [ ] **P9.2** [OPS] Chạy hết test case trên máy thật; ghi kết quả; sửa bug.
+  ↳ Đã chạy phần lớn kịch bản trên Redmi Note 8 (xem TEST-CASES). **Còn:** chụp hóa đơn thật, push FCM, email, 2 máy cùng quỹ.
 - [ ] **P9.3** [OPS] Kiểm NFR: API 26 và bản mới nhất (NFR-1), thời gian mở app (NFR-2), 2.000 giao dịch
   (NFR-3), tìm key trong APK và git history (NFR-5), tắt mạng ở từng màn (NFR-7), font scale 1.3
   (NFR-8), dark mode (NFR-9).
+  ↳ Đã đo: khởi động nguội 2,3–2,6 s trên Redmi Note 8 (NFR-2). **Còn:** máy API 26, font scale 1.3, dark mode, quét key trong APK.
 - [ ] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
   và số dư OpenAI (R2, R3).
+  ↳ **Cần người làm** trước buổi demo (project thật, số dư OpenAI).
 - [ ] **P9.5** [DOC] Hoàn thiện báo cáo (ghép các sơ đồ đã vẽ ở từng phase), slide, quay video demo.
+  ↳ Bản nháp báo cáo: [`BAO-CAO.md`](BAO-CAO.md). **Cần người làm:** slide, video demo.
 - [ ] **P9.6** [OPS] README cuối cùng; dọn secret / file thừa; tag bản nộp.
+  ↳ README xong. **Còn:** commit, push, tag bản nộp.
 
 **Xong khi:** đủ Definition of Done (Mục 2). → **M3**.
 
