@@ -1,0 +1,99 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
+}
+
+// google-services.json không commit (README). Thiếu file thì vẫn build được, chỉ tắt push (FCM).
+def hasGoogleServices = file('google-services.json').exists()
+if (hasGoogleServices) {
+    apply plugin: libs.plugins.google.services.get().pluginId
+}
+
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
+def prop = { String key, String fallback -> (localProps.getProperty(key) ?: System.getenv(key) ?: fallback) }
+
+android {
+    namespace 'vn.linhdo.qlct'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'vn.linhdo.qlct'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+
+        // DESIGN 3.3: chỉ URL và anon/publishable key nằm trong app. Mọi secret khác ở Supabase.
+        // Debug trên máy thật với Supabase local: `adb reverse tcp:54321 tcp:54321` rồi dùng http://127.0.0.1:54321
+        buildConfigField 'String', 'SUPABASE_URL', "\"${prop('SUPABASE_URL', 'http://127.0.0.1:54321')}\""
+        buildConfigField 'String', 'SUPABASE_ANON_KEY', "\"${prop('SUPABASE_ANON_KEY', '')}\""
+        buildConfigField 'boolean', 'FCM_ENABLED', "${hasGoogleServices}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Bài tập lớn: APK release ký bằng debug key để cài thẳng lên máy (PLAN DoD 1).
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    sourceSets {
+        // Từ điển phân loại dùng chung với Edge Function (DESIGN 6.2).
+        main.assets.srcDirs += ['../supabase/functions/_shared/assets']
+        test.resources.srcDirs += ['../supabase/functions/_shared/assets']
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation libs.androidx.appcompat
+    implementation libs.material
+    implementation libs.androidx.activity
+    implementation libs.androidx.fragment
+    implementation libs.lifecycle.viewmodel
+    implementation libs.lifecycle.livedata
+    implementation libs.navigation.fragment
+    implementation libs.navigation.ui
+    implementation libs.recyclerview
+    implementation libs.constraintlayout
+    implementation libs.swiperefreshlayout
+    implementation libs.exifinterface
+
+    implementation libs.hilt.android
+    annotationProcessor libs.hilt.compiler
+
+    implementation libs.retrofit
+    implementation libs.retrofit.gson
+    implementation libs.okhttp
+    implementation libs.okhttp.logging
+    implementation libs.gson
+    implementation libs.glide
+    implementation libs.mpandroidchart
+    implementation libs.firebase.messaging
+    implementation libs.play.services.location
+
+    testImplementation libs.junit
+    testImplementation libs.mockito.core
+    testImplementation libs.arch.core.testing
+    testImplementation libs.okhttp.mockwebserver
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cuộn được để màn ngang / cỡ chữ lớn (NFR-8) vẫn bấm được mục cuối. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/budget" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Ngân sách" app:icon="@drawable/ic_wallet" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/shopping" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="So sánh giá &amp; lộ trình mua sắm" app:icon="@drawable/ic_cart" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/notifications" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Thông báo" app:icon="@drawable/ic_notification" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/switch_ledger" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Đổi sổ / quỹ đang xem" app:icon="@drawable/ic_group" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/settings" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Cài đặt" app:icon="@drawable/ic_person" />
+</LinearLayout>
+</ScrollView>

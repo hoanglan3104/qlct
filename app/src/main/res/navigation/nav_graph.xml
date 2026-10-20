@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/transactionsFragment">
+
+    <!-- 5 tab chính -->
+    <fragment android:id="@+id/transactionsFragment" android:name="vn.linhdo.qlct.ui.transaction.TransactionListFragment" android:label="Giao dịch" />
+    <fragment android:id="@+id/statsFragment" android:name="vn.linhdo.qlct.ui.stats.StatsFragment" android:label="Thống kê" />
+    <fragment android:id="@+id/insightFragment" android:name="vn.linhdo.qlct.ui.insight.InsightFragment" android:label="Phân tích" />
+    <fragment android:id="@+id/fundFragment" android:name="vn.linhdo.qlct.ui.fund.FundFragment" android:label="Quỹ chung" />
+    <fragment android:id="@+id/moreFragment" android:name="vn.linhdo.qlct.ui.more.MoreFragment" android:label="Khác" />
+
+    <!-- Danh sách giao dịch đã lọc: từ biểu đồ (F4.2 AC2) hoặc theo thành viên quỹ (F3.2 AC3) -->
+    <fragment android:id="@+id/filteredTransactionsFragment" android:name="vn.linhdo.qlct.ui.transaction.TransactionListFragment" android:label="{title}">
+        <argument android:name="title" app:argType="string" android:defaultValue="Giao dịch" />
+        <argument android:name="categoryId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="createdBy" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="from" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="to" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="deletedOnly" app:argType="boolean" android:defaultValue="false" />
+    </fragment>
+
+    <fragment android:id="@+id/transactionFormFragment" android:name="vn.linhdo.qlct.ui.transaction.TransactionFormFragment" android:label="{title}">
+        <argument android:name="title" app:argType="string" android:defaultValue="Thêm giao dịch" />
+        <argument android:name="transactionId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="type" app:argType="string" android:defaultValue="expense" />
+        <argument android:name="extractionJson" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="attachmentId" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="attachmentPath" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        <argument android:name="source" app:argType="string" android:defaultValue="manual" />
+    </fragment>
+
+    <fragment android:id="@+id/transactionDetailFragment" android:name="vn.linhdo.qlct.ui.transaction.TransactionDetailFragment" android:label="Chi tiết giao dịch">
+        <argument android:name="transactionId" app:argType="string" />
+    </fragment>
+
+    <fragment android:id="@+id/scanFragment" android:name="vn.linhdo.qlct.ui.scan.ScanFragment" android:label="{title}">
+        <argument android:name="title" app:argType="string" android:defaultValue="Quét hóa đơn" />
+        <argument android:name="kind" app:argType="string" android:defaultValue="receipt" />
+    </fragment>
+
+    <fragment android:id="@+id/budgetFragment" android:name="vn.linhdo.qlct.ui.budget.BudgetFragment" android:label="Ngân sách" />
+    <fragment android:id="@+id/shoppingFragment" android:name="vn.linhdo.qlct.ui.shopping.ShoppingFragment" android:label="So sánh giá &amp; lộ trình" />
+    <fragment android:id="@+id/notificationsFragment" android:name="vn.linhdo.qlct.ui.notification.NotificationsFragment" android:label="Thông báo" />
+    <fragment android:id="@+id/settingsFragment" android:name="vn.linhdo.qlct.ui.settings.SettingsFragment" android:label="Cài đặt" />
+</navigation>

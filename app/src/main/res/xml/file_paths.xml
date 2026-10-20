@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Ảnh chụp tạm trước khi nén và upload (F1.2, F1.3). -->
+    <cache-path name="captures" path="captures/" />
+</paths>
