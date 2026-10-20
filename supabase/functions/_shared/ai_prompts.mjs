@@ -4,6 +4,20 @@
 
 const nullable = (type) => ({ type: [type, 'null'] });
 
+/**
+ * Ghi schema vào cuối prompt hệ thống. OpenAI đã ép schema qua response_format; một số endpoint tương thích
+ * OpenAI (router) bỏ qua response_format, khi đó model chỉ biết tên khoá nhờ phần này.
+ */
+export function withSchema(prompt, schema) {
+  return `${prompt}\n\nTrả về đúng một đối tượng JSON theo JSON Schema dưới đây: đủ mọi khoá trong "required", đúng tên khoá, không thêm khoá khác.\n${JSON.stringify(schema)}`;
+}
+
+/** Các khoá bắt buộc cấp ngoài cùng mà phản hồi còn thiếu. */
+export function missingKeys(value, schema) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return [...(schema.required ?? [])];
+  return (schema.required ?? []).filter((k) => !(k in value));
+}
+
 export function receiptSchema(categoryNames) {
   return {
     type: 'object',

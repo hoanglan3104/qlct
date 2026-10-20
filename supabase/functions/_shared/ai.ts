@@ -5,6 +5,7 @@
 //   OPENAI_API_KEY        key OpenAI
 //   OPENAI_MODEL_VISION   model đọc ảnh (chọn theo spike — PLAN P0.4)
 //   OPENAI_MODEL_TEXT     model viết nhận xét
+//   OPENAI_BASE_URL       endpoint tương thích OpenAI (mặc định https://api.openai.com/v1), ví dụ router / Gemini
 //   AI_PROVIDER           "openai" (mặc định) | "fake"
 import type { RawExtraction, ReceiptKind } from './receipt.ts';
 
@@ -32,11 +33,13 @@ export class AiError extends Error {
 
 // Prompt + schema dùng chung với spike/ocr/run.mjs.
 export { insightPrompt, insightSchema, receiptPrompt, receiptSchema } from './ai_prompts.mjs';
-import { insightPrompt, insightSchema, receiptPrompt, receiptSchema } from './ai_prompts.mjs';
+import { insightPrompt, insightSchema, missingKeys, receiptPrompt, receiptSchema, withSchema } from './ai_prompts.mjs';
 
 // ---------------------------------------------------------------------------
 // OpenAI
 // ---------------------------------------------------------------------------
+
+export const DEFAULT_BASE_URL = 'https://api.openai.com/v1';
 
 export class OpenAiClient implements AiClient {
   provider = 'openai';
@@ -46,23 +49,25 @@ export class OpenAiClient implements AiClient {
     private readonly visionModel: string,
     private readonly textModel: string,
     private readonly fetchImpl: typeof fetch = fetch,
+    private readonly baseUrl = DEFAULT_BASE_URL,
   ) {}
 
   model(kind: 'vision' | 'text') {
     return kind === 'vision' ? this.visionModel : this.textModel;
   }
 
-  private async chat(model: string, messages: unknown[], schemaName: string, schema: unknown): Promise<unknown> {
+  private async chat(model: string, messages: { role: string; content: unknown }[], schemaName: string, schema: { required?: string[] }): Promise<unknown> {
+    const sent = messages.map((m) => (m.role === 'system' ? { ...m, content: withSchema(m.content as string, schema) } : m));
     // JSON hỏng hoặc lỗi tạm thời → thử lại 1 lần (DESIGN 6.1).
     let lastError: unknown;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await this.fetchImpl('https://api.openai.com/v1/chat/completions', {
+        const res = await this.fetchImpl(`${this.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${this.apiKey}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             model,
-            messages,
+            messages: sent,
             response_format: { type: 'json_schema', json_schema: { name: schemaName, strict: true, schema } },
           }),
           signal: AbortSignal.timeout(45_000),
@@ -71,12 +76,17 @@ export class OpenAiClient implements AiClient {
         if (!res.ok) throw new AiError(`OpenAI trả lỗi ${res.status}: ${(await res.text()).slice(0, 300)}`, 502, res.status >= 500);
         const body = await res.json();
         if (body.choices?.[0]?.message?.refusal) throw new AiError('Model từ chối xử lý ảnh này', 422);
+        let parsed: unknown;
         try {
-          return JSON.parse(body.choices?.[0]?.message?.content);
+          parsed = JSON.parse(body.choices?.[0]?.message?.content);
         } catch {
           // JSON hỏng: thử lại; hỏng lần nữa thì coi như AI không đọc được ảnh (DESIGN 6.1 → 422).
           throw new AiError('Phản hồi AI không phải JSON hợp lệ', 422, true);
         }
+        // Endpoint bỏ qua response_format thì model có thể đặt tên khoá khác — xử lý như JSON hỏng.
+        const missing = missingKeys(parsed, schema);
+        if (missing.length > 0) throw new AiError(`Phản hồi AI thiếu trường: ${missing.join(', ')}`, 422, true);
+        return parsed;
       } catch (e) {
         lastError = e;
         if (e instanceof AiError && !e.retryable) break;
@@ -184,5 +194,5 @@ export function createAiClient(env: { get(name: string): string | undefined } = 
   // Không đặt model mặc định trong code: tên model OpenAI đổi theo thời gian, chọn bằng spike (PLAN P0.4).
   const vision = env.get('OPENAI_MODEL_VISION');
   if (!vision) throw new AiError('Chưa cấu hình OPENAI_MODEL_VISION', 500);
-  return new OpenAiClient(key, vision, env.get('OPENAI_MODEL_TEXT') ?? vision);
+  return new OpenAiClient(key, vision, env.get('OPENAI_MODEL_TEXT') || vision, fetch, env.get('OPENAI_BASE_URL') || DEFAULT_BASE_URL);
 }

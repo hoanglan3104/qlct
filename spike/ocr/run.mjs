@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const key = process.env.OPENAI_API_KEY;
+// Endpoint tương thích OpenAI khác (router, Gemini…) — giống OPENAI_BASE_URL của Edge Function.
+const baseUrl = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
 const models = (process.env.MODELS ?? '').split(',').map((m) => m.trim()).filter(Boolean);
 // Giá USD / 1 triệu token (input, output) của từng model — lấy từ trang giá OpenAI lúc chạy, ví dụ:
 //   PRICES='{"model-nho":[0.15,0.6],"model-lon":[2.5,10]}'
@@ -35,19 +37,19 @@ const images = readdirSync(imageDir).filter((f) => ['.jpg', '.jpeg', '.png'].inc
 
 // Dùng lại prompt + schema của Edge Function qua Deno sẽ phức tạp; sao chép tối thiểu ở đây và giữ đồng bộ tay.
 const CATEGORY_NAMES = ['Ăn uống', 'Mua sắm', 'Đi lại', 'Sinh hoạt', 'Nhà ở', 'Sức khỏe', 'Học tập', 'Giải trí', 'Hiếu hỉ', 'Khác'];
-const { receiptPrompt, receiptSchema } = await import('../../supabase/functions/_shared/ai_prompts.mjs');
+const { receiptPrompt, receiptSchema, withSchema } = await import('../../supabase/functions/_shared/ai_prompts.mjs');
 
 async function extract(model, file, kind) {
   const b64 = readFileSync(join(imageDir, file)).toString('base64');
   const mime = extname(file).toLowerCase() === '.png' ? 'image/png' : 'image/jpeg';
   const started = Date.now();
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+  const res = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
       messages: [
-        { role: 'system', content: receiptPrompt(kind, today) },
+        { role: 'system', content: withSchema(receiptPrompt(kind, today), receiptSchema(CATEGORY_NAMES)) },
         { role: 'user', content: [{ type: 'text', text: 'Đọc ảnh này.' }, { type: 'image_url', image_url: { url: `data:${mime};base64,${b64}`, detail: 'high' } }] },
       ],
       response_format: { type: 'json_schema', json_schema: { name: 'receipt_extraction', strict: true, schema: receiptSchema(CATEGORY_NAMES) } },

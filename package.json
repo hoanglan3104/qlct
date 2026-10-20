@@ -14,6 +14,7 @@
     "spike:ocr": "node spike/ocr/run.mjs",
     "test:integration": "node scripts/test-functions.mjs",
     "test:all": "npm run test:functions && npm run test:rls && npm run test:integration",
+    "smoke:cloud": "node scripts/smoke-cloud.mjs",
     "check:functions": "deno check --node-modules-dir=none supabase/functions/*/index.ts"
   },
   "devDependencies": {

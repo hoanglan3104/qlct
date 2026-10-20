@@ -131,6 +131,9 @@ function loadEnvProduction() {
   }
   const provider = vars.AI_PROVIDER || 'openai';
   if (provider === 'openai' && !vars.OPENAI_API_KEY) fail(`Thiếu OPENAI_API_KEY trong ${rel(ENV_PROD)} (hoặc đặt AI_PROVIDER=fake để chạy không có AI thật).`);
+  if (provider === 'openai' && (!vars.OPENAI_MODEL_VISION || !vars.OPENAI_MODEL_TEXT)) {
+    fail(`Thiếu OPENAI_MODEL_VISION / OPENAI_MODEL_TEXT trong ${rel(ENV_PROD)} — code không đặt model mặc định (DESIGN D6); chọn theo spike PLAN P0.4.`);
+  }
   if (provider === 'fake') console.log('  ⚠ AI_PROVIDER=fake: quét hoá đơn và nhận xét dùng AI giả.');
   if (!vars.FIREBASE_SERVICE_ACCOUNT) console.log('  ⚠ Chưa có FIREBASE_SERVICE_ACCOUNT: không gửi push, thông báo vẫn có trong app.');
   if ((vars.EMAIL_PROVIDER || 'log') === 'log') console.log('  ⚠ EMAIL_PROVIDER=log: email chỉ ghi vào log.');
