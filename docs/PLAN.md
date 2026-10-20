@@ -385,8 +385,9 @@ App:
   (NFR-3), tìm key trong APK và git history (NFR-5), tắt mạng ở từng màn (NFR-7), font scale 1.3
   (NFR-8), dark mode (NFR-9).
   ↳ Đã đo: khởi động nguội 2,3–2,6 s (NFR-2), quét key trong APK + git history (NFR-5), cuộn 2.000 giao dịch
-  (NFR-3: giật 2,64 %, p95 14 ms; danh sách tải theo trang 200 dòng). **Còn:** máy API 26, tắt mạng, font scale
-  1.3, dark mode. Android Lint: 0 lỗi `NewApi` (đã sửa thanh điều hướng trên Android 8.0).
+  (NFR-3: giật 2,64 %, p95 14 ms; danh sách tải theo trang 200 dòng). 2026-10-21: font scale 1,4 (NFR-8) và dark mode
+  (NFR-9) đã kiểm trên máy với cả 3 bộ giao diện. **Còn:** máy API 26 (NFR-1); tắt mạng (NFR-7) tạm bỏ theo quyết định
+  2026-10-21. Android Lint: 0 lỗi `NewApi` (đã sửa thanh điều hướng trên Android 8.0).
 - [x] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
   và số dư OpenAI (R2, R3).
   ↳ 2026-10-20: dữ liệu demo đã nạp lên project thật (447 giao dịch, quỹ "Nhà mình"; mật khẩu demo riêng trong
