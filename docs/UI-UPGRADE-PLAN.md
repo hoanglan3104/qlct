@@ -99,13 +99,18 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 
 ### Phase U2 — Tổng quan và Giao dịch
 
-- [ ] **U2.1** [FE] Màn **Tổng quan** (mới): hero tổng số dư + thu / chi tháng + 2 nút (Thêm giao dịch, Xem báo cáo); thẻ ngân sách (còn lại, đã chi, %, hạn mức an toàn hôm nay); ghi chép nhanh 3 cách; cơ cấu chi tiêu (thanh ngang theo danh mục); thẻ "Nếp nhận thấy" (1 câu từ nhận xét tháng đã cache); giao dịch gần đây (5 dòng); thẻ quỹ chung (số dư, % mục tiêu, Mở quỹ).
-  ↳ Bản đầu (làm cùng U1.5 để tab không rỗng): hero số dư sổ đang xem + thu / chi + 2 nút, thẻ ngân sách + hạn mức an toàn hôm nay (có unit test), ghi chép nhanh 3 cách, 5 giao dịch gần đây. **Còn:** cơ cấu chi tiêu, "Nếp nhận thấy", thẻ quỹ chung, tổng số dư mọi sổ (U2.2).
-- [ ] **U2.2** [BE/FE] RPC `total_balance()` + test RLS; hạn mức an toàn hôm nay tính ở app (ẩn khi chưa đặt ngân sách).
-- [ ] **U2.3** [FE] Màn **Giao dịch**: 3 ô Chi · Thu · Số giao dịch, ô tìm kiếm luôn hiện, chip danh mục cuộn ngang (Tất cả + danh mục có trong kỳ), trạng thái rỗng "Không tìm thấy giao dịch · Xóa bộ lọc". Giữ vuốt xoá + Hoàn tác, phân trang (NFR-3), băng mất mạng.
-- [ ] **U2.4** [FE] Sheet **Thêm giao dịch** dạng tab Nhập tay / Hóa đơn / Sản phẩm: tab Hóa đơn có khung xem ảnh, nút "Trích xuất bằng AI", trạng thái "Đang đọc hóa đơn…", rồi form xác nhận ngay trong sheet.
-- [ ] **U2.5** [FE] Hiện **mức tin cậy %** sau khi AI đọc (từ `uncertain_fields`); ô chưa chắc vẫn tô vàng (F1.2 AC5).
-- [ ] **U2.6** [FE] Sheet **Chi tiết giao dịch** thay màn chi tiết hiện tại (giữ Sửa, Xoá, lịch sử thay đổi).
+- [x] **U2.1** [FE] Màn **Tổng quan** (mới): hero tổng số dư + thu / chi tháng + 2 nút (Thêm giao dịch, Xem báo cáo); thẻ ngân sách (còn lại, đã chi, %, hạn mức an toàn hôm nay); ghi chép nhanh 3 cách; cơ cấu chi tiêu (thanh ngang theo danh mục); thẻ "Nếp nhận thấy" (1 câu từ nhận xét tháng đã cache); giao dịch gần đây (5 dòng); thẻ quỹ chung (số dư, % mục tiêu, Mở quỹ).
+  ↳ Bản đầu (làm cùng U1.5 để tab không rỗng): hero số dư sổ đang xem + thu / chi + 2 nút, thẻ ngân sách + hạn mức an toàn hôm nay (có unit test), ghi chép nhanh 3 cách, 5 giao dịch gần đây. Thêm sau: cơ cấu chi tiêu (4 danh mục, chạm → giao dịch của danh mục), "Nếp nhận thấy" dựng từ số liệu (danh mục lớn nhất + chi cả tháng theo nhịp hiện tại so ngân sách, không gọi AI), thẻ quỹ chung.
+- [x] **U2.2** [BE/FE] RPC `total_balance()` + test RLS; hạn mức an toàn hôm nay tính ở app (ẩn khi chưa đặt ngân sách).
+  ↳ **Không làm RPC:** cộng tiền cá nhân với tiền quỹ chung dễ hiểu nhầm, nên hero là số dư sổ đang xem, quỹ có thẻ riêng. Hạn mức an toàn + ước tính chi cả tháng có unit test.
+- [x] **U2.3** [FE] Màn **Giao dịch**: 3 ô Chi · Thu · Số giao dịch, ô tìm kiếm luôn hiện, chip danh mục cuộn ngang (Tất cả + danh mục có trong kỳ), trạng thái rỗng "Không tìm thấy giao dịch · Xóa bộ lọc". Giữ vuốt xoá + Hoàn tác, phân trang (NFR-3), băng mất mạng.
+  ↳ Khi lọc và đã tải đủ, cả 3 ô theo bộ lọc; chưa tải đủ thì Chi / Thu là tổng cả kỳ. Danh mục đóng góp chỉ hiện trong quỹ. Kiểm trên máy: lọc Ăn uống → 2.759.000 đ / 44 giao dịch.
+- [x] **U2.4** [FE] Sheet **Thêm giao dịch** dạng tab Nhập tay / Hóa đơn / Sản phẩm: tab Hóa đơn có khung xem ảnh, nút "Trích xuất bằng AI", trạng thái "Đang đọc hóa đơn…", rồi form xác nhận ngay trong sheet.
+  ↳ Làm gọn: tab Nhập tay chọn Chi / Thu / Đóng góp rồi mở form đầy đủ; tab Hóa đơn bấm Chụp ảnh / Chọn ảnh là mở thẳng camera / thư viện (màn quét nhận tham số `launch`); tab Sản phẩm → ảnh nhãn giá hoặc so sánh giá. Form xác nhận vẫn là màn riêng (không nhét vào sheet).
+- [x] **U2.5** [FE] Hiện **mức tin cậy %** sau khi AI đọc (từ `uncertain_fields`); ô chưa chắc vẫn tô vàng (F1.2 AC5).
+  ↳ % = trường chắc chắn / 8 trường AI đọc; có unit test.
+- [x] **U2.6** [FE] Sheet **Chi tiết giao dịch** thay màn chi tiết hiện tại (giữ Sửa, Xoá, lịch sử thay đổi).
+  ↳ Đích `<dialog>` trong `nav_graph` (ID cũ); thanh tiêu đề / thanh tab không đổi khi sheet mở.
 
 **Xong khi:** từ Tổng quan tới lúc lưu một khoản chi ≤ 3 lần chạm (F1.1 AC6); quét hóa đơn chạy đủ luồng trong sheet.
 
