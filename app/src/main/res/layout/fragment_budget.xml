@@ -35,7 +35,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Ngân sách áp dụng cho mọi tháng. App báo khi chi chạm 80% và khi vượt 100%."
+                    android:text="Ngân sách áp dụng cho mọi tháng. App báo khi chi chạm ngưỡng cảnh báo (mặc định 80%, đổi trong Thông báo → Tuỳ chỉnh) và khi vượt 100%."
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant" />
 
