@@ -215,6 +215,25 @@ Hệ quả trực tiếp của D1. Supabase là các HTTP API chuẩn, nên app 
   nút nổi che số dư và màn "Khác" bị cắt; app quản lý chi tiêu dùng một tay, chiều dọc là đủ.
   **Đánh đổi:** không hỗ trợ máy tính bảng nằm ngang.
 
+### D14. Giao diện theo mockup `docs/ui-redesign/index.html` ✅ (Tan duyệt, 2026-10-20)
+
+- Ưu tiên thao tác trước, thẩm mỹ sau: chạm dễ bằng một tay, đọc lướt được số tiền, **màu đỏ chỉ dùng để cảnh báo**
+  (khoản chi hiện màu chữ thường; vượt ngân sách mới đỏ).
+- Token Material 3 sáng / tối trong `res/values(-night)/colors.xml`, màu riêng cho từng danh mục; font
+  **Be Vietnam Pro** (OFL, `third_party/fonts/`) nhúng trong `res/font/`, cỡ chữ theo sp (NFR-8); icon danh mục
+  là vector Material Rounded theo cột `categories.icon`.
+- Giao dịch: nút chọn sổ / quỹ trên thanh tiêu đề, thẻ số dư có thanh ngân sách tháng, hàng kỳ ‹ Tháng › + sheet
+  Lọc, nhóm theo ngày thành thẻ, vuốt trái để xoá + Hoàn tác, băng mất mạng thay cho lỗi cả màn (NFR-7), một nút
+  Thêm mở sheet (Quét hóa đơn nổi bật nhất).
+- Form: số tiền to ở giữa + chip +000 / 50k / 100k / 200k, lưới danh mục, nút Lưu bám trên bàn phím.
+- Thống kê: ô Thu / Chi so kỳ trước; biểu đồ vẫn có cột thu và chi cạnh nhau (F4.1 AC2) nhưng chỉ tô màu nhóm
+  đang chọn; danh mục dạng danh sách có thanh phần trăm thay biểu đồ tròn.
+- Phân tích: mỗi loại một thẻ; bất thường so sánh "Khoản này × N Thường chi"; dự báo có thanh khoảng thấp–cao.
+- Quỹ: 3 ô Đóng góp · Chi từ quỹ · Mời, "Hoạt động gần đây", thao tác quản trị trong menu ⋮ (Rời / Xoá quỹ tách nhóm).
+- Lộ trình: phương án tốt nhất dạng timeline, phương án khác một dòng kèm chênh lệch; giữ dòng nói rõ giá mẫu.
+- **Chưa làm** so với mockup: skeleton khi tải (vẫn dùng vòng quay kéo xuống); chip số tiền là mức cố định
+  50k / 100k / 200k, chưa theo mức hay dùng; lưới danh mục theo `sort_order`, chưa sắp theo tần suất.
+
 ## 3. App Android
 
 ### 3.1 Thư viện

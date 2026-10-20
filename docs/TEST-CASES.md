@@ -164,6 +164,16 @@ hoá đơn giả 152.000 đ / 4 món:
 | `monthly-insight` với AI thật | ✅ 3,9 s, qua kiểm tra số liệu |
 | Xoá tài khoản | ✅ |
 
+Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `demo.an`):
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Danh sách, thống kê tải từ cloud | ✅ |
+| Nhận xét tháng do AI thật viết, có đề xuất ngân sách | ✅ số liệu qua kiểm tra đối chiếu |
+| Quỹ chung: khoản chi Bình ghi (giả lập máy thứ hai bằng service key) hiện trên máy An | ✅ sau ~7 s (polling 5 s) |
+| Quét hoá đơn từ thư viện, AI tự nhận loại ảnh | ✅ AI đọc 4,8 s (server); tổng, ngày, giờ đúng; danh mục "Mua sắm" |
+| Lưu giao dịch từ ảnh | ✅ `source = receipt`, đủ 4 món |
+
 ## Kịch bản demo (PLAN Mục 6)
 
 | # | Kịch bản | Kết quả |
