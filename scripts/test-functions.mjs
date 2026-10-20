@@ -95,6 +95,15 @@ check(`Phát hiện ≥ 4/5 khoản bất thường cài sẵn (thấy ${hits})`
 check('Báo nhầm ≤ 2 khoản mỗi tháng', Object.values(falseByMonth).every((n) => n <= 2), falseByMonth);
 check('Mỗi khoản bất thường có lý do dễ hiểu', found.every((a) => /^Cao gấp [\d,]+ lần mức thường chi cho /.test(a.reason)), found.map((a) => a.reason));
 
+// --- Dự báo 3 mốc cuối tháng (UI-UPGRADE-PLAN U3.4) ---
+r = await api.rpc(demo.token, 'forecast_months', { p_ledger: demoLedger });
+const fm = rows(r);
+check('Dự báo 3 mốc: tháng này theo nhịp + 2 tháng sau', fm.length === 3 && fm[0].method === 'pace' && fm.slice(1).every((x) => x.method === 'moving_average'), fm);
+check('Mỗi mốc có thấp ≤ giữa ≤ cao', fm.every((x) => x.low <= x.mid && x.mid <= x.high), fm);
+check('Càng xa khoảng càng rộng', fm.length === 3 && fm[2].high - fm[2].low >= fm[1].high - fm[1].low, fm);
+r = await api.rpc(U.token, 'forecast_months', { p_ledger: demoLedger });
+check('Người ngoài không dự báo được sổ khác', rows(r).length === 0, r);
+
 r = await fn(demo.token, 'monthly-insight', { ledgerId: demoLedger, month: prev });
 const insight = r.data?.insight;
 check('Có nhận xét cho tháng trước', r.status === 200 && r.data?.status === 'ok' && insight?.content?.length > 20, r);

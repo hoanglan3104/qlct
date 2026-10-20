@@ -68,98 +68,89 @@
                     app:tint="@color/text" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Qlct.Card"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="18dp"
-                    app:contentPaddingBottom="12dp"
-                    app:contentPaddingLeft="14dp"
-                    app:contentPaddingRight="14dp"
-                    app:contentPaddingTop="12dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/Qlct.TileLabel"
-                            android:text="Tổng thu"
-                            app:drawableStartCompat="@drawable/ic_south_west_small" />
-
-                        <TextView
-                            android:id="@+id/total_income"
-                            style="@style/Qlct.TileValue" />
-
-                        <TextView
-                            android:id="@+id/income_delta"
-                            style="@style/Qlct.TileDelta" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Qlct.Card"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="18dp"
-                    app:contentPaddingBottom="12dp"
-                    app:contentPaddingLeft="14dp"
-                    app:contentPaddingRight="14dp"
-                    app:contentPaddingTop="12dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/Qlct.TileLabel"
-                            android:text="Tổng chi"
-                            app:drawableStartCompat="@drawable/ic_north_east_small" />
-
-                        <TextView
-                            android:id="@+id/total_expense"
-                            style="@style/Qlct.TileValue" />
-
-                        <TextView
-                            android:id="@+id/expense_delta"
-                            style="@style/Qlct.TileDelta" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-
+            <!-- Dòng tiền (U3.1): tổng chi số to, % so kỳ trước, cột thu và chi cạnh nhau (F4.1 AC2) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Qlct.Card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/cash_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Dòng tiền"
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                        <TextView
+                            android:id="@+id/expense_delta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/surface_2"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="2dp"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/total_expense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="@style/TextAppearance.Qlct.Number"
+                        android:textSize="28sp" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Thu chi theo kỳ"
-                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        android:text="Tổng chi tiêu"
+                        android:textAppearance="@style/TextAppearance.Qlct.Caption" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/total_income"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="6dp"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/text_2"
+                            android:textSize="12.5sp"
+                            app:drawableStartCompat="@drawable/dot_income" />
+
+                        <TextView
+                            android:id="@+id/income_delta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="6dp"
+                            android:gravity="center_vertical"
+                            android:text="Chi tiêu"
+                            android:textColor="@color/text_2"
+                            android:textSize="12.5sp"
+                            app:drawableStartCompat="@drawable/dot_expense" />
+                    </LinearLayout>
 
                     <com.github.mikephil.charting.charts.BarChart
                         android:id="@+id/bar_chart"
                         android:layout_width="match_parent"
-                        android:layout_height="190dp"
+                        android:layout_height="180dp"
                         android:layout_marginTop="8dp" />
 
                     <TextView
@@ -185,11 +176,26 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Chi theo danh mục"
-                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Cơ cấu danh mục"
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mix_suggest"
+                            style="@style/Widget.Material3.Button.TextButton.Icon"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gợi ý"
+                            app:icon="@drawable/ic_auto_awesome" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/category_empty"
@@ -209,6 +215,83 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- So sánh 6 tháng (U3.3) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Qlct.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Qlct.Eyebrow"
+                        android:text="6 THÁNG GẦN ĐÂY" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="So sánh chi tiêu"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                    <com.github.mikephil.charting.charts.BarChart
+                        android:id="@+id/six_chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="170dp"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/six_note"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/text_2"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Dự báo 3 mốc (U3.4) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/forecast_card"
+                style="@style/Qlct.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Qlct.Eyebrow"
+                        android:text="DỰ BÁO" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ba mốc tới"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                    <LinearLayout
+                        android:id="@+id/forecast_months"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Tháng này tính theo nhịp chi từ đầu tháng; các tháng sau theo trung bình trượt 3 tháng gần nhất. Đây là ước tính, không phải cam kết."
+                        android:textAppearance="@style/TextAppearance.Qlct.Caption" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <com.google.android.material.card.MaterialCardView
                 style="@style/Qlct.Card"
                 android:layout_width="match_parent"
@@ -223,7 +306,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="So sánh hai tháng"
+                        android:text="So sánh hai tháng bất kỳ"
                         android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                     <LinearLayout
@@ -261,6 +344,52 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:stretchColumns="0" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Nhận xét AI (U3.5) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/ai_card"
+                style="@style/Qlct.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/brand_container">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="6dp"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
+                        android:gravity="center_vertical"
+                        android:text="Nhận xét AI"
+                        android:textColor="@color/on_brand_container"
+                        android:textSize="12.5sp"
+                        app:drawableStartCompat="@drawable/ic_auto_awesome"
+                        app:drawableTint="@color/on_brand_container" />
+
+                    <TextView
+                        android:id="@+id/ai_note"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/on_brand_container"
+                        android:textSize="13.5sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/open_ai"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-12dp"
+                        android:text="Mở trợ lý Nếp"
+                        android:textColor="@color/on_brand_container" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

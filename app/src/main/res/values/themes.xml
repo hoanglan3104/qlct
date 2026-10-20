@@ -305,6 +305,16 @@
         <item name="android:textColor">@color/text</item>
     </style>
 
+    <!-- Nhãn nhỏ viết hoa trên tiêu đề thẻ ("6 THÁNG GẦN ĐÂY", "DỰ BÁO") -->
+    <style name="Qlct.Eyebrow" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">@color/brand</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
     <!-- Ô số liệu (Thống kê, thói quen) -->
     <style name="Qlct.TileLabel" parent="">
         <item name="android:layout_width">wrap_content</item>

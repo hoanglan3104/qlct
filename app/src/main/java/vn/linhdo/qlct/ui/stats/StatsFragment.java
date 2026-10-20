@@ -65,6 +65,12 @@ public class StatsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         vm = new ViewModelProvider(this).get(StatsViewModel.class);
         Charts.styleBar(b.barChart);
+        Charts.styleBar(b.sixChart);
+        b.sixChart.getXAxis().setCenterAxisLabels(false);
+        b.sixChart.getLegend().setEnabled(false);
+        b.sixChart.setTouchEnabled(false);
+        b.mixSuggest.setOnClickListener(v -> ((vn.linhdo.qlct.ui.main.MainActivity) requireActivity()).selectTab(R.id.insightFragment));
+        b.openAi.setOnClickListener(v -> ((vn.linhdo.qlct.ui.main.MainActivity) requireActivity()).selectTab(R.id.insightFragment));
 
         b.granularity.setOnCheckedStateChangeListener((g, ids) -> {
             if (ids.isEmpty()) return;
@@ -100,10 +106,19 @@ public class StatsFragment extends Fragment {
 
         vm.ledger().observe(getViewLifecycleOwner(), vm::onLedger);
         vm.loading().observe(getViewLifecycleOwner(), l -> b.refresh.setRefreshing(l));
-        vm.range().observe(getViewLifecycleOwner(), r -> b.period.setText(r.label));
+        vm.range().observe(getViewLifecycleOwner(), r -> {
+            b.period.setText(r.label);
+            b.cashTitle.setText("Dòng tiền · " + r.label);
+        });
         vm.periods().observe(getViewLifecycleOwner(), this::showPeriods);
         vm.byCategory().observe(getViewLifecycleOwner(), this::showCategories);
         vm.previous().observe(getViewLifecycleOwner(), prev -> showDeltas());
+        vm.sixMonths().observe(getViewLifecycleOwner(), this::showSixMonths);
+        vm.forecastMonths().observe(getViewLifecycleOwner(), this::showForecastMonths);
+        vm.aiNote().observe(getViewLifecycleOwner(), note -> {
+            Ui.visible(b.aiCard, note != null);
+            if (note != null) b.aiNote.setText(note);
+        });
         vm.compareMonths().observe(getViewLifecycleOwner(), m -> {
             b.month1.setText("Tháng " + DateUtils.month(m[0]));
             b.month2.setText("Tháng " + DateUtils.month(m[1]));
@@ -146,7 +161,7 @@ public class StatsFragment extends Fragment {
         }
         totalIncome = income;
         totalExpense = expense;
-        b.totalIncome.setText(Money.format(income));
+        b.totalIncome.setText("Thu nhập " + Money.format(income));
         b.totalExpense.setText(Money.format(expense));
         b.selected.setText("Chạm vào cột để xem số tiền chính xác");
         showDeltas();
@@ -212,20 +227,104 @@ public class StatsFragment extends Fragment {
     private void showDeltas() {
         long[] prev = vm.previous().getValue();
         if (b == null || prev == null) return;
-        delta(b.incomeDelta, totalIncome, prev[0], false);
         delta(b.expenseDelta, totalExpense, prev[1], true);
+    }
+
+    /** Chi theo tháng, 6 tháng gần nhất; tháng này tô màu thương hiệu, các tháng khác trung tính (U3.3). */
+    private void showSixMonths(List<PeriodStat> list) {
+        if (b == null) return;
+        if (list.isEmpty()) {
+            b.sixChart.clear();
+            b.sixNote.setText("");
+            return;
+        }
+        List<BarEntry> entries = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        List<Integer> colors = new ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+            PeriodStat p = list.get(i);
+            entries.add(new BarEntry(i, p.expense));
+            labels.add("T" + LocalDate.parse(p.bucket.substring(0, 10)).getMonthValue());
+            colors.add(ContextCompat.getColor(requireContext(), i == list.size() - 1 ? R.color.chart_expense : R.color.chart_idle));
+        }
+        BarDataSet set = new BarDataSet(entries, "Chi");
+        set.setColors(colors);
+        set.setDrawValues(false);
+        BarData data = new BarData(set);
+        data.setBarWidth(0.55f);
+        b.sixChart.setData(data);
+        b.sixChart.getXAxis().setValueFormatter(new IndexAxisValueFormatter(labels));
+        b.sixChart.getXAxis().setLabelCount(labels.size());
+        b.sixChart.invalidate();
+        if (list.size() >= 2) {
+            PeriodStat cur = list.get(list.size() - 1);
+            PeriodStat last = list.get(list.size() - 2);
+            LocalDate today = DateUtils.today();
+            String head = "Tháng " + today.getMonthValue() + " (đến " + String.format(Locale.ROOT, "%02d/%02d", today.getDayOfMonth(), today.getMonthValue()) + ")";
+            if (last.expense == 0) {
+                b.sixNote.setText(head + " chi " + Money.format(cur.expense) + "; tháng trước chưa có khoản chi.");
+            } else {
+                double pct = (cur.expense - last.expense) * 100.0 / last.expense;
+                String p = String.format(Locale.ROOT, "%.1f", Math.abs(pct)).replace('.', ',');
+                b.sixNote.setText(head + (pct >= 0 ? " cao hơn" : " thấp hơn") + " tháng " + LocalDate.parse(last.bucket.substring(0, 10)).getMonthValue()
+                        + " khoảng " + p + "% (" + Money.format(cur.expense) + " so với " + Money.format(last.expense) + ").");
+            }
+        }
+    }
+
+    /** 3 mốc cuối tháng: mức giữa số to, khoảng thấp–cao bên dưới (U3.4). */
+    private void showForecastMonths(List<vn.linhdo.qlct.data.model.ForecastMonth> list) {
+        if (b == null) return;
+        b.forecastMonths.removeAllViews();
+        Ui.visible(b.forecastCard, !list.isEmpty());
+        for (int i = 0; i < list.size(); i++) {
+            vn.linhdo.qlct.data.model.ForecastMonth f = list.get(i);
+            LocalDate d = LocalDate.parse(f.monthEnd.substring(0, 10));
+            android.widget.LinearLayout col = new android.widget.LinearLayout(requireContext());
+            col.setOrientation(android.widget.LinearLayout.VERTICAL);
+            col.setBackgroundResource(R.drawable.bg_banner);
+            col.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(),
+                    i == 0 ? R.color.brand_container : R.color.surface_2)));
+            col.setPadding(dp(10), dp(10), dp(10), dp(10));
+            TextView date = new TextView(requireContext());
+            date.setText(String.format(Locale.ROOT, "%02d/%02d", d.getDayOfMonth(), d.getMonthValue()));
+            date.setTextSize(11.5f);
+            date.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            TextView mid = new TextView(requireContext());
+            mid.setText(Money.compact(f.mid));
+            mid.setTextSize(18);
+            mid.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.outfit_bold));
+            mid.setTextColor(ContextCompat.getColor(requireContext(), R.color.text));
+            TextView range = new TextView(requireContext());
+            range.setText(Money.compact(f.low) + " – " + Money.compact(f.high));
+            range.setTextSize(11);
+            range.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            col.addView(date);
+            col.addView(mid);
+            col.addView(range);
+            col.setContentDescription("Cuối ngày " + date.getText() + ": khoảng " + Money.format(f.mid)
+                    + ", từ " + Money.format(f.low) + " đến " + Money.format(f.high));
+            android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+            if (i > 0) lp.leftMargin = dp(8);
+            b.forecastMonths.addView(col, lp);
+        }
     }
 
     private void delta(TextView view, long now, long before, boolean lowerIsBetter) {
         if (before == 0) {
             view.setText(now == 0 ? "" : "Kỳ trước chưa có");
             view.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.surface_2)));
+            Ui.visible(view, now != 0);
             return;
         }
+        Ui.visible(view, true);
         long pct = Math.round((now - before) * 100.0 / before);
         boolean good = lowerIsBetter ? pct < 0 : pct > 0;
-        view.setText((pct < 0 ? "▼ " : pct > 0 ? "▲ " : "= ") + Math.abs(pct) + "% so với kỳ trước");
+        view.setText((pct < 0 ? "▼ " : pct > 0 ? "▲ " : "= ") + Math.abs(pct) + "% so kỳ trước");
         view.setTextColor(ContextCompat.getColor(requireContext(), pct == 0 ? R.color.text_2 : good ? R.color.income : R.color.warn));
+        view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(),
+                pct == 0 ? R.color.surface_2 : good ? R.color.brand_container : R.color.warn_bg)));
     }
 
     /** Danh sách danh mục có thanh phần trăm thay cho biểu đồ tròn: đọc được tên và số, không cần chú thích màu. */

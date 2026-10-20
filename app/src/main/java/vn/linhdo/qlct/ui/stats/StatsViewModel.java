@@ -54,6 +54,7 @@ public class StatsViewModel extends ViewModel {
     }
 
     private final StatsRepository stats;
+    private final vn.linhdo.qlct.data.repo.InsightRepository insights;
     private final LedgerRepository ledgers;
     private final AppExecutors executors;
 
@@ -62,6 +63,11 @@ public class StatsViewModel extends ViewModel {
     private final MutableLiveData<List<CategoryStat>> byCategory = new MutableLiveData<>(new ArrayList<>());
     /** Tổng {thu, chi} của kỳ liền trước, để ô Thu / Chi ghi tăng giảm (docs/ui-redesign "Thống kê"). */
     private final MutableLiveData<long[]> previous = new MutableLiveData<>();
+    /** 6 tháng gần nhất (tháng này tính đến hôm nay) cho "So sánh chi tiêu" (U3.3). */
+    private final MutableLiveData<List<PeriodStat>> sixMonths = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<List<vn.linhdo.qlct.data.model.ForecastMonth>> forecastMonths = new MutableLiveData<>(new ArrayList<>());
+    /** Nhận xét AI của tháng này (đã cache ở server), null nếu chưa đủ dữ liệu / lỗi (U3.5). */
+    private final MutableLiveData<String> aiNote = new MutableLiveData<>();
     private final MutableLiveData<List<MonthCompare>> compare = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<LocalDate[]> compareMonths = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
@@ -74,7 +80,8 @@ public class StatsViewModel extends ViewModel {
     private String ledgerId;
 
     @Inject
-    public StatsViewModel(StatsRepository stats, LedgerRepository ledgers, AppExecutors executors) {
+    public StatsViewModel(StatsRepository stats, LedgerRepository ledgers, vn.linhdo.qlct.data.repo.InsightRepository insights, AppExecutors executors) {
+        this.insights = insights;
         this.stats = stats;
         this.ledgers = ledgers;
         this.executors = executors;
@@ -87,6 +94,9 @@ public class StatsViewModel extends ViewModel {
     public LiveData<List<PeriodStat>> periods() { return periods; }
     public LiveData<List<CategoryStat>> byCategory() { return byCategory; }
     public LiveData<long[]> previous() { return previous; }
+    public LiveData<List<PeriodStat>> sixMonths() { return sixMonths; }
+    public LiveData<List<vn.linhdo.qlct.data.model.ForecastMonth>> forecastMonths() { return forecastMonths; }
+    public LiveData<String> aiNote() { return aiNote; }
     public LiveData<List<MonthCompare>> compare() { return compare; }
     public LiveData<LocalDate[]> compareMonths() { return compareMonths; }
     public LiveData<Boolean> loading() { return loading; }
@@ -186,6 +196,15 @@ public class StatsViewModel extends ViewModel {
                 previous.postValue(new long[]{inc, exp});
                 byCategory.postValue(stats.byCategory(id, r.from, r.to, "expense"));
                 compare.postValue(stats.compareMonths(id, month1, month2));
+                LocalDate today = DateUtils.today();
+                sixMonths.postValue(stats.byPeriod(id, "month", DateUtils.startOfMonth(today).minusMonths(5), today));
+                forecastMonths.postValue(insights.forecastMonths(id));
+                try {
+                    vn.linhdo.qlct.data.repo.InsightRepository.MonthlyInsight mi = insights.monthly(id, DateUtils.startOfMonth(today));
+                    aiNote.postValue(mi != null && "ok".equals(mi.status) && mi.insight != null ? mi.insight.content : null);
+                } catch (ApiException e) {
+                    aiNote.postValue(null); // nhận xét chỉ là phần thêm của Báo cáo; lỗi AI không chặn số liệu
+                }
             } catch (ApiException e) {
                 message.postValue(new Event<>(e.getMessage()));
             } finally {
@@ -200,6 +219,15 @@ public class StatsViewModel extends ViewModel {
         executors.io(() -> {
             try {
                 compare.postValue(stats.compareMonths(id, month1, month2));
+                LocalDate today = DateUtils.today();
+                sixMonths.postValue(stats.byPeriod(id, "month", DateUtils.startOfMonth(today).minusMonths(5), today));
+                forecastMonths.postValue(insights.forecastMonths(id));
+                try {
+                    vn.linhdo.qlct.data.repo.InsightRepository.MonthlyInsight mi = insights.monthly(id, DateUtils.startOfMonth(today));
+                    aiNote.postValue(mi != null && "ok".equals(mi.status) && mi.insight != null ? mi.insight.content : null);
+                } catch (ApiException e) {
+                    aiNote.postValue(null); // nhận xét chỉ là phần thêm của Báo cáo; lỗi AI không chặn số liệu
+                }
             } catch (ApiException e) {
                 message.postValue(new Event<>(e.getMessage()));
             }
