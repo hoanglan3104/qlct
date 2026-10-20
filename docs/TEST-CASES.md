@@ -143,12 +143,12 @@ bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
 | NFR-1 | Android 8.0+ | `minSdk 26`; chạy trên Android 11. Android Lint (`lintDebug`): 0 lỗi `NewApi` sau khi sửa theme thanh điều hướng | 🟡 chưa chạy trên máy Android 8 |
 | NFR-2 | Mở app ≤ 3 giây | MÁY `am start -W`: 2.313–2.578 ms (lần đầu sau khi cài chậm hơn) | ✅ |
 | NFR-3 | 2.000 giao dịch cuộn không giật | MÁY: `scripts/seed-perf.mjs` (2.000 giao dịch), lọc "Tất cả", vuốt nhanh 35 lần tới giao dịch #1 (tải theo trang 200 dòng). `dumpsys gfxinfo`: 3.290 khung hình, giật 2,64 %, p50 8 ms, p95 14 ms, p99 19 ms; bộ nhớ ~120 MB; không crash | ✅ |
-| NFR-4 | Quyền kiểm ở server | RLS (62 kiểm tra) | ✅ |
+| NFR-4 | Quyền kiểm ở server | RLS (68 kiểm tra) | ✅ |
 | NFR-5 | Không có secret trong APK / repo | Giải nén APK: chỉ có anon key (role `anon`); git history sạch | ✅ |
 | NFR-6 | Không lưu đủ số tài khoản; ảnh chỉ thành viên mở được | FN + RLS | ✅ |
 | NFR-7 | Mất mạng không crash, giữ form | Code (`ApiException.network()`) | ⬜ chưa tắt mạng thử (cần đổi cài đặt máy) |
-| NFR-8 | Cỡ chữ lớn không cắt chữ | Đã sửa màn "Khác" không cuộn được (thấy khi máy xoay ngang) | ⬜ chưa đổi font scale |
-| NFR-9 | Dark mode | Có `values-night/` | ⬜ chưa bật dark mode trên máy |
+| NFR-8 | Cỡ chữ lớn không cắt chữ | MÁY font scale 1,4: 5 tab, sheet Thêm giao dịch, chi tiết, chọn giao diện ở cả 3 bộ màu; số tiền trong ô hẹp tự co chữ (autosize) | ✅ |
+| NFR-9 | Dark mode | MÁY: bật chế độ tối, 3 bộ màu × 5 tab + sheet. Tắt ép tối của MIUI (`forceDarkAllowed=false`, `values-v29`) vì nó đảo màu nút trắng và chip | ✅ |
 
 ## Trên Supabase thật (2026-10-20)
 
@@ -176,7 +176,10 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | Giao diện mới (DESIGN D14) ở dark mode: 9 màn chính | ✅ đã sửa nhãn bị cắt, chip xuống dòng, nút sắp xếp bị cắt, ô thói quen lệch, dấu "~" dễ đọc thành dấu trừ |
 | Vuốt trái để xoá → Snackbar "Hoàn tác" (F1.1 AC4) | ✅ xoá cập nhật số dư + số giao dịch; Hoàn tác khôi phục đúng dòng |
 | Giao diện mới ở light mode | ✅ 16 màn; ảnh trong `screenshots/` (trừ 00-đăng nhập) đã chụp lại bằng giao diện mới |
+| Giao diện Nếp ở light mode, cỡ chữ mặc định | ✅ 20 ảnh trong `screenshots/` chụp lại (2026-10-21), trừ 00-đăng nhập |
 | Xoá từ màn chi tiết → Hoàn tác; lịch sử ghi "An xoá", "An khôi phục" | ✅ |
+| Giao diện Nếp (DESIGN D15): đổi bộ Emerald → Indigo & Mint → Sage từ icon bảng màu | ✅ áp ngay (Activity `recreate()`), giữ tab đang xem; mở lại app vẫn giữ bộ đã chọn |
+| 3 bộ giao diện ở sáng và tối, cỡ chữ 1,4 | ✅ 5 tab + sheet; đã sửa hero Sage tối quá sát nền |
 
 ## Kịch bản demo (PLAN Mục 6)
 
@@ -203,3 +206,4 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | AI trả JSON hỏng → 502 thay vì 422 | Rà soát code | `AiError` có `retryable`; test DENO |
 | Xoá tài khoản bị chặn vì khoá ngoại | Seed lại dữ liệu demo | `created_by` → null khi xoá tài khoản; test RLS |
 | Android 8.0: nút điều hướng trắng trên nền sáng, gần như không thấy (`windowLightNavigationBar` cần API 27) | Android Lint `NewApi` | Theme tách `values-v27`; API 26 dùng nền đen |
+| Chế độ tối: nút "Thêm giao dịch" trên hero thành viên đen, chip "so kỳ trước" nền sáng chữ mờ | MÁY (MIUI ép tối app) | `android:forceDarkAllowed=false` trong `values-v29` (app có bản tối riêng) |

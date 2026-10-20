@@ -100,17 +100,27 @@ README mục "Cấu trúc repo"; DESIGN 3.2 (package app), DESIGN Mục 8 (repo)
 
 ### 4.2 Giao diện
 
+Giao diện "Nếp" (DESIGN D15): 5 tab Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo; Ngân sách, Thông báo,
+Cài đặt và Đi chợ mở từ trang Tài khoản (chạm lời chào "Chào …"). Ảnh chụp trên Redmi Note 8 (Android 11),
+chế độ sáng, cỡ chữ mặc định, bộ màu Emerald, dữ liệu demo 3 tháng (tài khoản `demo.an`).
+
 | Màn hình | Ảnh |
 |---|---|
-| Đăng nhập | ![](screenshots/00-dang-nhap.png) |
+| Đăng nhập (giao diện trước đợt Nếp) | ![](screenshots/00-dang-nhap.png) |
+| Tổng quan: số dư, ngân sách + hạn mức an toàn hôm nay, ghi chép nhanh, cơ cấu chi, "Nếp nhận thấy" | ![](screenshots/01-tong-quan.png) ![](screenshots/01b-tong-quan-duoi.png) |
 | Giao dịch (sổ cá nhân) | ![](screenshots/02-giao-dich-ca-nhan.png) |
-| Thống kê | ![](screenshots/03-thong-ke.png) |
-| Phân tích AI, dự báo, thói quen | ![](screenshots/04-phan-tich.png) ![](screenshots/05-phan-tich-du-bao.png) ![](screenshots/06-phan-tich-thoi-quen.png) |
+| Báo cáo: dòng tiền, cơ cấu danh mục | ![](screenshots/03-thong-ke.png) |
+| Nếp AI: nhận xét tháng, nhịp 7 ngày, cần chú ý, gợi ý ngân sách, khoản bất thường | ![](screenshots/04-phan-tich.png) ![](screenshots/05-phan-tich-du-bao.png) ![](screenshots/06-phan-tich-thoi-quen.png) |
+| Tài khoản | ![](screenshots/07-khac.png) |
 | Ngân sách | ![](screenshots/08-ngan-sach.png) |
 | Thông báo, Cài đặt | ![](screenshots/09-thong-bao.png) ![](screenshots/10-cai-dat.png) |
-| So sánh giá & lộ trình | ![](screenshots/11-lo-trinh.png) ![](screenshots/12-lo-trinh-ket-qua.png) |
-| Quỹ chung | ![](screenshots/13-quy-chung.png) ![](screenshots/14-giao-dich-quy.png) |
+| So sánh giá & lộ trình (thanh ưu tiên tiền ↔ thời gian) | ![](screenshots/11-lo-trinh.png) ![](screenshots/12-lo-trinh-ket-qua.png) |
+| Quỹ chung: mục tiêu tháng, % góp của thành viên; giao dịch quỹ | ![](screenshots/13-quy-chung.png) ![](screenshots/14-giao-dich-quy.png) |
 | Chi tiết + lịch sử sửa, giao dịch đã xoá | ![](screenshots/15-chi-tiet-lich-su.png) ![](screenshots/16-giao-dich-da-xoa.png) |
+| Chọn giao diện; bộ Indigo & Mint và Sage | ![](screenshots/17-chon-giao-dien.png) ![](screenshots/18-giao-dien-indigo.png) ![](screenshots/19-giao-dien-sage.png) |
+
+Cả 3 bộ màu có bản sáng và tối, theo chế độ của máy (NFR-9). Chữ dùng Plus Jakarta Sans, số tiền dùng Outfit
+(Outfit thiếu dấu tiếng Việt nên không dùng cho chữ, DESIGN D15).
 
 **[BỔ SUNG:]** ảnh màn quét hóa đơn và màn xác nhận khi đã có ảnh hóa đơn thật + key OpenAI.
 

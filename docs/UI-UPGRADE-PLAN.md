@@ -158,8 +158,9 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 - [x] **U6.2** [OPS] Chạy lại 42 unit test + test RLS / Edge Function; Lint 0 lỗi `NewApi`.
   ↳ Unit 51/51, RLS 68/68, tích hợp Edge Function 34/34, Deno 29/29; Lint 0 lỗi (sửa 2 lỗi `Orientation`), 0 `NewApi`.
 - [ ] **U6.3** [OPS] Kiểm trên Redmi Note 8: sáng / tối, cỡ chữ lớn (NFR-8), mất mạng (NFR-7), 2.000 giao dịch (NFR-3), cả 3 bộ giao diện.
-  ↳ Đã kiểm (cỡ chữ 1,4): cả 3 bộ ở sáng và tối, 5 tab + sheet Thêm giao dịch, chi tiết, chọn giao diện. Sửa: MIUI tự ép tối app làm nút trắng trên hero thành đen và chip "so kỳ trước" thành sáng, nên `values-v29` đặt `forceDarkAllowed=false` (app đã có bản tối riêng); nâng sáng gradient hero Sage tối. Còn: mất mạng (NFR-7), 2.000 giao dịch (NFR-3).
-- [ ] **U6.4** [DOC] Chụp lại `docs/screenshots/`, cập nhật BAO-CAO (mục giao diện), slide "Giao diện chạy trên máy thật", TEST-CASES.
+  ↳ Đã kiểm (cỡ chữ 1,4): cả 3 bộ ở sáng và tối, 5 tab + sheet Thêm giao dịch, chi tiết, chọn giao diện. Sửa: MIUI tự ép tối app làm nút trắng trên hero thành đen và chip "so kỳ trước" thành sáng, nên `values-v29` đặt `forceDarkAllowed=false` (app đã có bản tối riêng); nâng sáng gradient hero Sage tối. Mất mạng (NFR-7): bỏ kiểm trong đợt này theo quyết định 2026-10-21. Còn: đo lại 2.000 giao dịch (NFR-3) với tài khoản `demo.nhieu` (cần đăng nhập trên máy).
+- [x] **U6.4** [DOC] Chụp lại `docs/screenshots/`, cập nhật BAO-CAO (mục giao diện), slide "Giao diện chạy trên máy thật", TEST-CASES.
+  ↳ 20 ảnh mới (sáng, cỡ chữ mặc định, Emerald; thêm 01b, 17 chọn giao diện, 18 Indigo, 19 Sage), giữ 00-đăng nhập cũ. BAO-CAO 4.2 viết lại theo 5 tab; slide ảnh giao diện dùng 5 tab mới, slide kiểm thử cập nhật số test (68 / 51 / 63). Sửa câu "báo khi chạm 80%" ở màn Ngân sách vì ngưỡng giờ mỗi người tự đặt.
 
 **Xong khi:** đủ Definition of Done của `PLAN.md` Mục 2 với giao diện mới.
 
