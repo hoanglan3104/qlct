@@ -140,11 +140,14 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 
 ### Phase U5 — Quỹ chung, ngân sách, thông báo
 
-- [ ] **U5.1** [BE] Migration `ledgers.monthly_goal` + RLS (chủ quỹ sửa) + test RLS.
-- [ ] **U5.2** [FE] Màn **Quỹ chung**: số dư + mục tiêu tháng (thanh %), thành viên kèm % góp, hoạt động gần đây; sheet **Đóng góp vào quỹ** (giữ loại `contribution`, BR-4).
-- [ ] **U5.3** [FE] Thẻ **Quyền & thông báo** theo QU5 (mặc định: thông báo mọi giao dịch → `notify_prefs.fund_tx`; ai được mời → chỉ hiển thị, quyền thật vẫn do RLS); dòng "Lịch sử giao dịch được lưu đầy đủ".
-- [ ] **U5.4** [FE] Sheet **Chỉnh ngân sách** thay dialog hiện tại (tổng + theo danh mục).
-- [ ] **U5.5** [BE/FE] **Trung tâm thông báo** + tuỳ chỉnh kênh; ngưỡng cảnh báo kéo được (`profiles.budget_alert_pct`, `evaluate_budget()` dùng ngưỡng riêng) + test; "Báo cáo tuần" nếu chốt làm.
+- [x] **U5.1** [BE] Migration `ledgers.monthly_goal` + RLS (chủ quỹ sửa) + test RLS.
+  ↳ `20261020000300_fund_goal_alert_threshold.sql` (đã lên cloud), cùng migration với ngưỡng cảnh báo U5.5; 6 check RLS mới (68/68).
+- [x] **U5.2** [FE] Màn **Quỹ chung**: số dư + mục tiêu tháng (thanh %), thành viên kèm % góp, hoạt động gần đây; sheet **Đóng góp vào quỹ** (giữ loại `contribution`, BR-4).
+  ↳ Mục tiêu: dòng trong hero (số dư / mục tiêu), chủ quỹ chạm hoặc menu ⋮ để đặt / bỏ. % góp = đóng góp / tổng đóng góp kỳ đang xem. Đóng góp vẫn mở form đầy đủ (đã có chip số tiền nhanh) thay vì sheet riêng.
+- [x] **U5.3** [FE] Thẻ **Quyền & thông báo** theo QU5 (mặc định: thông báo mọi giao dịch → `notify_prefs.fund_tx`; ai được mời → chỉ hiển thị, quyền thật vẫn do RLS); dòng "Lịch sử giao dịch được lưu đầy đủ".
+- [x] **U5.4** [FE] Sheet **Chỉnh ngân sách** thay dialog hiện tại (tổng + theo danh mục).
+- [x] **U5.5** [BE/FE] **Trung tâm thông báo** + tuỳ chỉnh kênh; ngưỡng cảnh báo kéo được (`profiles.budget_alert_pct`, `evaluate_budget()` dùng ngưỡng riêng) + test; "Báo cáo tuần" nếu chốt làm.
+  ↳ Nút "Tuỳ chỉnh" ở màn Thông báo mở sheet: ngưỡng 50–95% (lưu `profiles.budget_alert_pct`, `evaluate_budget()` xét theo từng thành viên), 4 loại + 2 kênh. **Không làm** báo cáo tuần (chưa có trong REQUIREMENTS).
 
 **Xong khi:** F3.1–F3.4, F5.1a, F5.2 vẫn pass; test RLS mới đạt.
 
