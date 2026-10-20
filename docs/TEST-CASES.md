@@ -173,6 +173,10 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | Quỹ chung: khoản chi Bình ghi (giả lập máy thứ hai bằng service key) hiện trên máy An | ✅ sau ~7 s (polling 5 s) |
 | Quét hoá đơn từ thư viện, AI tự nhận loại ảnh | ✅ AI đọc 4,8 s (server); tổng, ngày, giờ đúng; danh mục "Mua sắm" |
 | Lưu giao dịch từ ảnh | ✅ `source = receipt`, đủ 4 món |
+| Giao diện mới (DESIGN D14) ở dark mode: 9 màn chính | ✅ đã sửa nhãn bị cắt, chip xuống dòng, nút sắp xếp bị cắt, ô thói quen lệch, dấu "~" dễ đọc thành dấu trừ |
+| Vuốt trái để xoá → Snackbar "Hoàn tác" (F1.1 AC4) | ✅ xoá cập nhật số dư + số giao dịch; Hoàn tác khôi phục đúng dòng |
+| Giao diện mới ở light mode | ✅ 16 màn; ảnh trong `screenshots/` (trừ 00-đăng nhập) đã chụp lại bằng giao diện mới |
+| Xoá từ màn chi tiết → Hoàn tác; lịch sử ghi "An xoá", "An khôi phục" | ✅ |
 
 ## Kịch bản demo (PLAN Mục 6)
 
