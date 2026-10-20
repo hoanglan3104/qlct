@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Material 3 DayNight: tự theo chế độ sáng / tối của hệ thống (NFR-9). -->
-    <style name="Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand</item>
         <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorPrimaryContainer">@color/brand_container</item>
@@ -17,10 +17,12 @@
         <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
         <item name="colorOutline">@color/outline</item>
         <item name="android:statusBarColor">@color/surface</item>
-        <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
-        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <!-- API 26 chưa có windowLightNavigationBar: nút điều hướng luôn trắng nên giữ nền tối (NFR-1). -->
+        <item name="android:navigationBarColor">@android:color/black</item>
     </style>
+
+    <style name="Theme.Qlct" parent="Base.Theme.Qlct" />
 
     <style name="Qlct.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardCornerRadius">16dp</item>
