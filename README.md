@@ -130,7 +130,8 @@ Bảng kết quả ghi ở `spike/ocr/results/`. Chọn model rẻ nhất đạt
 
 ## Đưa backend lên Supabase thật (free tier)
 
-Script `scripts/deploy-supabase.mjs` làm hết, chạy lại được nhiều lần. Phần **bạn phải tự làm** là tài khoản và key:
+Script `scripts/deploy-supabase.mjs` làm hết, chạy lại được nhiều lần, **không cần Docker** (Docker chỉ cần cho
+Supabase local). Phần **bạn phải tự làm** là tài khoản và key:
 
 1. Đăng ký supabase.com, rồi đăng nhập CLI (mở trình duyệt):
 

@@ -78,7 +78,7 @@ withTempFile('secrets.env', secretLines.join('\n') + '\n', (file) =>
   cli(['secrets', 'set', '--project-ref', ref, '--env-file', file]));
 
 step('Deploy Edge Function');
-cli(['functions', 'deploy', '--project-ref', ref]);
+cli(['functions', 'deploy', '--project-ref', ref, '--use-api']); // đóng gói trên server, không cần Docker
 
 // ---------- 5. Key cho app ----------
 step('Lấy API key');
