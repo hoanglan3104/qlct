@@ -35,6 +35,8 @@ public class FundViewModel extends ViewModel {
     private final MutableLiveData<Balance> balance = new MutableLiveData<>();
     private final MutableLiveData<List<MemberSummary>> members = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> syncedAt = new MutableLiveData<>("");
+    /** 5 giao dịch mới nhất của quỹ, có tên người ghi (docs/ui-redesign "Hoạt động gần đây"). */
+    private final MutableLiveData<List<vn.linhdo.qlct.data.model.Transaction>> recent = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<Event<String>> message = new MutableLiveData<>();
     private final MutableLiveData<Event<Invite>> invite = new MutableLiveData<>();
@@ -61,6 +63,7 @@ public class FundViewModel extends ViewModel {
     public LiveData<Balance> balance() { return balance; }
     public LiveData<List<MemberSummary>> members() { return members; }
     public LiveData<String> syncedAt() { return syncedAt; }
+    public LiveData<List<vn.linhdo.qlct.data.model.Transaction>> recent() { return recent; }
     public LiveData<Boolean> loading() { return loading; }
     public LiveData<Event<String>> message() { return message; }
     public LiveData<Event<Invite>> invite() { return invite; }
@@ -128,6 +131,9 @@ public class FundViewModel extends ViewModel {
                 to = DateUtils.endOfMonth(today);
         }
         members.postValue(ledgers.memberSummary(l.id, from, to));
+        TransactionRepository.Filter f = new TransactionRepository.Filter();
+        f.limit = 5;
+        recent.postValue(transactions.list(l.id, f));
         lastUpdate = transactions.latestUpdate(l.id);
         syncedAt.postValue("Đồng bộ lúc " + LocalTime.now(DateUtils.VN).withNano(0));
     }

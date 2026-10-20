@@ -80,6 +80,7 @@ public class TransactionFormFragment extends Fragment {
     private String suggestedCategoryId;
     private boolean amountTypedByUser;
     private boolean filling;
+    private CategoryGridAdapter grid;
 
     @Nullable
     @Override
@@ -98,6 +99,7 @@ public class TransactionFormFragment extends Fragment {
                 args.getString("attachmentPath"), source, type);
 
         MoneyInputWatcher.attach(b.amount);
+        setupAmountChips();
         b.amount.addTextChangedListener(new SimpleWatcher(() -> {
             if (!filling) amountTypedByUser = true;
         }));
@@ -233,7 +235,43 @@ public class TransactionFormFragment extends Fragment {
 
     // --- Danh mục + gợi ý (F1.4) ---
 
+    /** "+000" nhân 1000; các chip mức tiền đặt thẳng số tiền. */
+    private void setupAmountChips() {
+        b.chip000.setOnClickListener(v -> {
+            Long cur = MoneyInputWatcher.value(b.amount);
+            if (cur == null || cur <= 0) return;
+            setAmount(cur * 1000);
+        });
+        b.chip50k.setOnClickListener(v -> setAmount(50_000));
+        b.chip100k.setOnClickListener(v -> setAmount(100_000));
+        b.chip200k.setOnClickListener(v -> setAmount(200_000));
+    }
+
+    private void setAmount(long amount) {
+        amountTypedByUser = true;
+        b.amount.setText(Money.group(amount));
+        if (b.amount.getText() != null) b.amount.setSelection(b.amount.getText().length());
+    }
+
     private void setupCategory() {
+        grid = new CategoryGridAdapter(new CategoryGridAdapter.Listener() {
+            @Override
+            public void pick(Category c) {
+                categoryId = c.id;
+                categoryPickedByUser = true;
+                b.categoryHint.setText("");
+                b.category.setText(c.name, false);
+            }
+
+            @Override
+            public void more() {
+                showAllCategories();
+            }
+        });
+        b.categoryGrid.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(requireContext(), 4));
+        b.categoryGrid.setAdapter(grid);
+        // Mọi chỗ đổi danh mục đều đặt chữ vào ô dropdown (ẩn) → vẽ lại lưới theo categoryId.
+        b.category.addTextChangedListener(new SimpleWatcher(this::renderGrid));
         b.category.setOnItemClickListener((parent, v, position, id) -> {
             if (position == categories.size()) {
                 b.category.setText(categoryName(categoryId), false);
@@ -246,8 +284,33 @@ public class TransactionFormFragment extends Fragment {
         });
     }
 
+    private void renderGrid() {
+        if (grid != null) grid.submit(categories, categoryId);
+    }
+
+    /** "Khác…": toàn bộ danh mục + thêm danh mục mới. */
+    private void showAllCategories() {
+        String[] names = new String[categories.size() + 1];
+        for (int i = 0; i < categories.size(); i++) names[i] = categories.get(i).name;
+        names[categories.size()] = NEW_CATEGORY;
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Chọn danh mục")
+                .setItems(names, (d, which) -> {
+                    if (which == categories.size()) {
+                        askNewCategory();
+                        return;
+                    }
+                    categoryId = categories.get(which).id;
+                    categoryPickedByUser = true;
+                    b.categoryHint.setText("");
+                    b.category.setText(categories.get(which).name, false);
+                })
+                .show();
+    }
+
     private void showCategories(List<Category> list) {
         categories = list;
+        renderGrid();
         List<String> names = new ArrayList<>();
         for (Category c : list) names.add(c.name);
         names.add(NEW_CATEGORY);
@@ -323,7 +386,7 @@ public class TransactionFormFragment extends Fragment {
         categoryId = r.categoryId;
         if (!manual) suggestedCategoryId = r.categoryId;
         b.category.setText(categoryName(r.categoryId), false);
-        b.categoryHint.setText(manual || nothingTyped ? "" : hintFor(r.source));
+        b.categoryHint.setText(manual || nothingTyped ? "" : "✦ " + hintFor(r.source));
     }
 
     private static String hintFor(String source) {
@@ -460,7 +523,7 @@ public class TransactionFormFragment extends Fragment {
             // Server đã chạy đủ chuỗi phân loại (kể cả gợi ý AI) — không để gợi ý cục bộ ghi đè.
             categoryPickedByUser = true;
             b.category.setText(categoryName(categoryId), false);
-            b.categoryHint.setText(hintFor(e.categorySource == null ? "ai" : e.categorySource));
+            b.categoryHint.setText("✦ " + hintFor(e.categorySource == null ? "ai" : e.categorySource));
         }
 
         // Tô vàng trường AI không chắc chắn (F1.2 AC5).
@@ -471,7 +534,10 @@ public class TransactionFormFragment extends Fragment {
         mark(e, "counterparty", b.counterpartyLayout);
         mark(e, "note", b.noteLayout);
         if (e.isLowConfidence("items")) b.itemsTitle.setBackgroundResource(R.drawable.bg_warning_field);
-        if (e.isLowConfidence("suggestedCategoryId")) mark(e, "suggestedCategoryId", b.categoryLayout);
+        if (e.isLowConfidence("suggestedCategoryId")) {
+            b.categoryGrid.setBackgroundResource(R.drawable.bg_warning_field);
+            b.categoryHint.setText("AI chưa chắc chắn — hãy kiểm tra lại");
+        }
     }
 
     private void mark(Extraction e, String field, TextInputLayout layout) {
@@ -506,7 +572,12 @@ public class TransactionFormFragment extends Fragment {
         f.itemsVisible = b.itemsSection.getVisibility() == View.VISIBLE;
         f.items = readItems();
         b.amountLayout.setError(f.amount == null || f.amount <= 0 ? "Nhập số tiền" : null);
-        b.categoryLayout.setError(f.categoryId == null ? "Chọn danh mục" : null);
+        if (f.categoryId == null) {
+            b.categoryHint.setText("Chọn danh mục");
+            b.categoryHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.danger));
+        } else {
+            b.categoryHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand));
+        }
         if (b.storeLocation.getVisibility() == View.VISIBLE && b.storeLocation.isChecked() && hasLocationPermission()) {
             saveWithLocation(f);
         } else {

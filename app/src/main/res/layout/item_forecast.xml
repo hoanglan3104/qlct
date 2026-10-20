@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dự báo một danh mục: tên, thanh ngang theo mức giữa, số ~giữa. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="4dp">
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="88dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/be_vietnam_pro_semibold"
+        android:maxLines="1"
+        android:textColor="@color/text"
+        android:textSize="12.5sp" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_weight="1"
+        android:max="100"
+        app:trackColor="@color/surface_3"
+        app:trackCornerRadius="6dp"
+        app:trackThickness="6dp" />
+
+    <TextView
+        android:id="@+id/value"
+        android:layout_width="76dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/be_vietnam_pro_bold"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textColor="@color/text"
+        android:textSize="12.5sp" />
+</LinearLayout>

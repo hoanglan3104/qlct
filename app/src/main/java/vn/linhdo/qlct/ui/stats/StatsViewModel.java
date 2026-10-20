@@ -60,6 +60,8 @@ public class StatsViewModel extends ViewModel {
     private final MutableLiveData<Range> range = new MutableLiveData<>();
     private final MutableLiveData<List<PeriodStat>> periods = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<List<CategoryStat>> byCategory = new MutableLiveData<>(new ArrayList<>());
+    /** Tổng {thu, chi} của kỳ liền trước, để ô Thu / Chi ghi tăng giảm (docs/ui-redesign "Thống kê"). */
+    private final MutableLiveData<long[]> previous = new MutableLiveData<>();
     private final MutableLiveData<List<MonthCompare>> compare = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<LocalDate[]> compareMonths = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
@@ -84,6 +86,7 @@ public class StatsViewModel extends ViewModel {
     public LiveData<Range> range() { return range; }
     public LiveData<List<PeriodStat>> periods() { return periods; }
     public LiveData<List<CategoryStat>> byCategory() { return byCategory; }
+    public LiveData<long[]> previous() { return previous; }
     public LiveData<List<MonthCompare>> compare() { return compare; }
     public LiveData<LocalDate[]> compareMonths() { return compareMonths; }
     public LiveData<Boolean> loading() { return loading; }
@@ -148,6 +151,20 @@ public class StatsViewModel extends ViewModel {
         }
     }
 
+    /** Kỳ liền trước kỳ đang xem (cùng độ chi tiết). */
+    Range previousRange() {
+        LocalDate keep = anchor;
+        switch (granularity) {
+            case DAY: anchor = anchor.minusWeeks(1); break;
+            case WEEK: anchor = anchor.minusMonths(1); break;
+            case MONTH: anchor = anchor.minusYears(1); break;
+            default: anchor = anchor.minusYears(5);
+        }
+        Range r = computeRange();
+        anchor = keep;
+        return r;
+    }
+
     private static String short_(LocalDate d) {
         return String.format(java.util.Locale.ROOT, "%02d/%02d", d.getDayOfMonth(), d.getMonthValue());
     }
@@ -155,11 +172,18 @@ public class StatsViewModel extends ViewModel {
     public void load() {
         if (ledgerId == null) return;
         Range r = range.getValue();
+        Range p = previousRange(); // tính trên luồng chính: previousRange() tạm đổi anchor
         final String id = ledgerId;
         loading.setValue(true);
         executors.io(() -> {
             try {
                 periods.postValue(stats.byPeriod(id, r.rpcGranularity(), r.from, r.to));
+                long inc = 0, exp = 0;
+                for (PeriodStat ps : stats.byPeriod(id, p.rpcGranularity(), p.from, p.to)) {
+                    inc += ps.income + ps.contribution;
+                    exp += ps.expense;
+                }
+                previous.postValue(new long[]{inc, exp});
                 byCategory.postValue(stats.byCategory(id, r.from, r.to, "expense"));
                 compare.postValue(stats.compareMonths(id, month1, month2));
             } catch (ApiException e) {

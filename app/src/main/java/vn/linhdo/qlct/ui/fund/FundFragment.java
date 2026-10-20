@@ -30,7 +30,9 @@ import vn.linhdo.qlct.data.model.Invite;
 import vn.linhdo.qlct.data.model.Ledger;
 import vn.linhdo.qlct.data.model.MemberSummary;
 import vn.linhdo.qlct.databinding.FragmentFundBinding;
+import vn.linhdo.qlct.databinding.ItemActionTileBinding;
 import vn.linhdo.qlct.databinding.ItemMemberBinding;
+import vn.linhdo.qlct.ui.transaction.TransactionAdapter;
 import vn.linhdo.qlct.ui.common.Ui;
 import vn.linhdo.qlct.ui.main.MainActivity;
 
@@ -53,24 +55,20 @@ public class FundFragment extends Fragment {
         b.refresh.setOnRefreshListener(vm::load);
         b.createFund.setOnClickListener(v -> ((MainActivity) requireActivity()).showCreateFund());
         b.joinFund.setOnClickListener(v -> ((MainActivity) requireActivity()).showJoin());
-        b.invite.setOnClickListener(v -> vm.createInvite());
-        b.contribute.setOnClickListener(v -> {
+        // Ba ô hành động chính; đóng góp dùng màu xanh dương để khác khoản thu cá nhân.
+        tile(b.contribute, R.drawable.ic_add_circle, R.color.info, "Đóng góp", v -> openForm("contribution", "Đóng góp vào quỹ"));
+        tile(b.spend, R.drawable.ic_remove_circle, R.color.brand, "Chi từ quỹ", v -> openForm("expense", "Chi từ quỹ"));
+        tile(b.invite, R.drawable.ic_person_add, R.color.brand, "Mời", v -> vm.createInvite());
+        b.seeAll.setOnClickListener(v -> NavHostFragment.findNavController(this).navigate(R.id.transactionsFragment));
+        recentAdapter = new TransactionAdapter(t -> {
             Bundle args = new Bundle();
-            args.putString("type", "contribution");
-            args.putString("title", "Đóng góp vào quỹ");
-            NavHostFragment.findNavController(this).navigate(R.id.transactionFormFragment, args);
+            args.putString("transactionId", t.id);
+            NavHostFragment.findNavController(this).navigate(R.id.transactionDetailFragment, args);
         });
-        b.deleted.setOnClickListener(v -> {
-            Bundle args = new Bundle();
-            args.putString("title", "Giao dịch đã xoá");
-            args.putBoolean("deletedOnly", true);
-            NavHostFragment.findNavController(this).navigate(R.id.filteredTransactionsFragment, args);
-        });
-        b.leave.setOnClickListener(v -> Ui.confirm(requireContext(), "Rời quỹ?",
-                "Giao dịch bạn đã ghi vẫn ở lại trong quỹ và vẫn ghi tên bạn.", "Rời quỹ", vm::leave));
-        b.deleteFund.setOnClickListener(v -> Ui.confirm(requireContext(), "Xoá quỹ?",
-                "Toàn bộ giao dịch của quỹ sẽ bị xoá vĩnh viễn với mọi thành viên. Không hoàn tác được.", "Xoá quỹ", vm::deleteFund));
-        b.rename.setOnClickListener(v -> rename());
+        recentAdapter.setShowCreator(true);
+        b.recent.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(requireContext()));
+        b.recent.setAdapter(recentAdapter);
+        requireActivity().addMenuProvider(adminMenu, getViewLifecycleOwner());
 
         vm.ledger().observe(getViewLifecycleOwner(), this::showLedger);
         vm.allLedgers().observe(getViewLifecycleOwner(), this::showFundList);
@@ -78,6 +76,10 @@ public class FundFragment extends Fragment {
         vm.balance().observe(getViewLifecycleOwner(), this::showBalance);
         vm.members().observe(getViewLifecycleOwner(), this::showMembers);
         vm.syncedAt().observe(getViewLifecycleOwner(), b.syncStatus::setText);
+        vm.recent().observe(getViewLifecycleOwner(), list -> {
+            recentAdapter.submitList(TransactionAdapter.group(list));
+            Ui.visible(b.recentEmpty, list.isEmpty());
+        });
         vm.invite().observe(getViewLifecycleOwner(), e -> {
             Invite inv = e.take();
             if (inv != null) shareInvite(inv);
@@ -119,11 +121,83 @@ public class FundFragment extends Fragment {
         if (!shared) return;
         boolean owner = l.isOwner();
         b.fundDesc.setText((l.description == null || l.description.isEmpty() ? "" : l.description + "\n") + (owner ? "Bạn là chủ quỹ" : "Bạn là thành viên"));
-        Ui.visible(b.invite, owner);
-        Ui.visible(b.rename, owner);
-        Ui.visible(b.deleteFund, owner);
+        Ui.visible(b.invite.getRoot(), owner);
+        requireActivity().invalidateMenu();
         vm.load();
     }
+
+    private TransactionAdapter recentAdapter;
+
+    private void tile(ItemActionTileBinding t, int icon, int color, String label, View.OnClickListener onClick) {
+        int c = androidx.core.content.ContextCompat.getColor(requireContext(), color);
+        t.actionIcon.setImageResource(icon);
+        t.actionIcon.setImageTintList(android.content.res.ColorStateList.valueOf(c));
+        t.actionIcon.setBackgroundTintList(android.content.res.ColorStateList.valueOf((c & 0x00FFFFFF) | 0x26000000));
+        t.actionLabel.setText(label);
+        t.action.setOnClickListener(onClick);
+    }
+
+    private void openForm(String type, String title) {
+        Bundle args = new Bundle();
+        args.putString("type", type);
+        args.putString("title", title);
+        NavHostFragment.findNavController(this).navigate(R.id.transactionFormFragment, args);
+    }
+
+    /**
+     * Menu ⋮ của quỹ: thao tác thường ở nhóm trên; "Rời quỹ" và "Xoá quỹ" tách nhóm dưới đường kẻ,
+     * Xoá quỹ chữ đỏ + hộp thoại xác nhận (docs/ui-redesign "Quỹ chung").
+     */
+    private final androidx.core.view.MenuProvider adminMenu = new androidx.core.view.MenuProvider() {
+        @Override
+        public void onCreateMenu(@NonNull android.view.Menu menu, @NonNull android.view.MenuInflater inflater) {
+            Ledger l = vm == null ? null : vm.ledger().getValue();
+            if (l == null || !l.isShared()) return;
+            boolean owner = l.isOwner();
+            menu.add(1, 10, 10, "Giao dịch đã xoá");
+            if (owner) {
+                menu.add(1, 11, 11, "Đổi tên quỹ");
+                menu.add(1, 12, 12, "Quản lý mã mời");
+            }
+            menu.add(2, 20, 20, "Rời quỹ");
+            if (owner) {
+                android.text.SpannableString red = new android.text.SpannableString("Xoá quỹ");
+                red.setSpan(new android.text.style.ForegroundColorSpan(
+                        androidx.core.content.ContextCompat.getColor(requireContext(), R.color.danger)), 0, red.length(), 0);
+                menu.add(2, 21, 21, red);
+            }
+            androidx.core.view.MenuCompat.setGroupDividerEnabled(menu, true);
+        }
+
+        @Override
+        public boolean onMenuItemSelected(@NonNull android.view.MenuItem item) {
+            switch (item.getItemId()) {
+                case 10: {
+                    Bundle args = new Bundle();
+                    args.putString("title", "Giao dịch đã xoá");
+                    args.putBoolean("deletedOnly", true);
+                    NavHostFragment.findNavController(FundFragment.this).navigate(R.id.filteredTransactionsFragment, args);
+                    return true;
+                }
+                case 11:
+                    rename();
+                    return true;
+                case 12:
+                    vm.loadInvites();
+                    return true;
+                case 20:
+                    Ui.confirm(requireContext(), "Rời quỹ?",
+                            "Giao dịch bạn đã ghi vẫn ở lại trong quỹ và vẫn ghi tên bạn.", "Rời quỹ", vm::leave);
+                    return true;
+                case 21:
+                    Ui.confirm(requireContext(), "Xoá quỹ?",
+                            "Toàn bộ giao dịch của quỹ sẽ bị xoá vĩnh viễn với mọi thành viên. Không hoàn tác được.", "Xoá quỹ", vm::deleteFund);
+                    return true;
+                default:
+                    return false;
+            }
+        }
+    };
 
     private void showFundList(List<Ledger> ledgers) {
         b.fundList.removeAllViews();
@@ -145,8 +219,8 @@ public class FundFragment extends Fragment {
 
     private void showBalance(Balance bal) {
         if (bal == null) return;
-        Ui.balance(b.fundBalance, bal.balance);
-        b.fundTotals.setText("Tổng đóng góp " + Money.format(bal.contribution) + " · tổng chi " + Money.format(bal.expense)
+        b.fundBalance.setText(Money.format(bal.balance));
+        b.fundTotals.setText("Đóng góp " + Money.format(bal.contribution) + " · đã chi " + Money.format(bal.expense)
                 + (bal.income > 0 ? " · thu khác " + Money.format(bal.income) : ""));
     }
 

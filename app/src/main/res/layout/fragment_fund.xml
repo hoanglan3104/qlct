@@ -13,7 +13,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="16dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="24dp">
 
             <!-- Đang xem sổ cá nhân: danh sách quỹ + tạo / tham gia -->
             <LinearLayout
@@ -59,7 +61,7 @@
                     android:text="Tham gia bằng mã mời" />
             </LinearLayout>
 
-            <!-- Đang xem một quỹ chung -->
+            <!-- Đang xem một quỹ chung (docs/ui-redesign "Quỹ chung"). Đổi tên / mã mời / đã xoá / rời / xoá quỹ ở menu ⋮. -->
             <LinearLayout
                 android:id="@+id/shared_section"
                 android:layout_width="match_parent"
@@ -71,7 +73,9 @@
                     style="@style/Qlct.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="?attr/colorPrimaryContainer">
+                    app:cardBackgroundColor="@color/hero"
+                    app:cardCornerRadius="24dp"
+                    app:contentPadding="18dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -82,111 +86,142 @@
                             android:id="@+id/fund_desc"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnPrimaryContainer" />
+                            android:textColor="@color/on_hero_2"
+                            android:textSize="12.5sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/be_vietnam_pro_medium"
                             android:text="Số dư quỹ"
-                            android:textColor="?attr/colorOnPrimaryContainer" />
+                            android:textColor="@color/on_hero_2"
+                            android:textSize="12.5sp" />
 
                         <TextView
                             android:id="@+id/fund_balance"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                            android:textStyle="bold" />
+                            android:textAppearance="?attr/textAppearanceDisplaySmall"
+                            android:textColor="@color/on_hero" />
 
                         <TextView
                             android:id="@+id/fund_totals"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="?attr/colorOnPrimaryContainer" />
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/on_hero"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/sync_status"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textAppearance="?attr/textAppearanceLabelSmall"
-                            android:textColor="?attr/colorOnPrimaryContainer" />
+                            android:textColor="@color/on_hero_2"
+                            android:textSize="11.5sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Ba hành động chính thành 3 ô lớn -->
                 <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/contribute"
+                        layout="@layout/item_action_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/spend"
+                        layout="@layout/item_action_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/invite"
+                        layout="@layout/item_action_tile"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Qlct.Card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/contribute"
-                        style="@style/Widget.Material3.Button.Icon"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Đóng góp"
-                        app:icon="@drawable/ic_wallet" />
+                        android:orientation="vertical">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/invite"
-                        style="@style/Widget.Material3.Button.TonalButton.Icon"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="Mời"
-                        app:icon="@drawable/ic_share" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/members_title"
+                            style="@style/Qlct.CardTitle"
+                            android:layout_width="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:minHeight="40dp"
+                            android:text="Thành viên · tháng này"
+                            app:drawableStartCompat="@drawable/ic_group" />
 
-                <TextView
-                    android:id="@+id/members_title"
-                    style="@style/Qlct.SectionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Thành viên · tháng này" />
+                        <LinearLayout
+                            android:id="@+id/members"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
+                <!-- Hoạt động gần đây: ai vừa chi gì — minh bạch là điểm chính của quỹ chung -->
                 <LinearLayout
-                    android:id="@+id/members"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/deleted"
-                    style="@style/Widget.Material3.Button.TextButton.Icon"
-                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Giao dịch đã xoá"
-                    app:icon="@drawable/ic_history" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/rename"
-                    style="@style/Widget.Material3.Button.TextButton.Icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Đổi tên quỹ"
-                    app:icon="@drawable/ic_edit" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingStart="4dp"
+                        android:text="Hoạt động gần đây"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/leave"
-                    style="@style/Widget.Material3.Button.TextButton.Icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Rời quỹ"
-                    app:icon="@drawable/ic_logout" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/see_all"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Xem tất cả" />
+                </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/delete_fund"
-                    style="@style/Widget.Material3.Button.TextButton.Icon"
-                    android:layout_width="wrap_content"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Xoá quỹ"
-                    android:textColor="?attr/colorError"
-                    app:icon="@drawable/ic_delete"
-                    app:iconTint="?attr/colorError" />
+                    android:layout_marginHorizontal="-16dp"
+                    android:nestedScrollingEnabled="false" />
+
+                <TextView
+                    android:id="@+id/recent_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="Chưa có giao dịch nào trong quỹ."
+                    android:textColor="@color/text_2"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

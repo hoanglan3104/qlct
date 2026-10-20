@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ô thói quen: nhãn nhỏ + số liệu ngắn. Rộng nửa thẻ (GridLayout 2 cột). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_columnWeight="1"
+    android:layout_margin="4dp"
+    android:background="@drawable/bg_banner"
+    android:backgroundTint="@color/surface_2"
+    android:orientation="vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp">
+
+    <TextView
+        android:id="@+id/label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/be_vietnam_pro_semibold"
+        android:textColor="@color/text_2"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/be_vietnam_pro_bold"
+        android:maxLines="2"
+        android:textColor="@color/text"
+        android:textSize="14sp" />
+</LinearLayout>

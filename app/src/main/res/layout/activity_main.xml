@@ -10,11 +10,79 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <!-- Màn chính: nút chọn sổ / quỹ (avatar + tên + mũi tên) thay cho tiêu đề; màn con: tiêu đề thường.
+             Cao theo nội dung để cỡ chữ lớn không cắt chữ (NFR-8). -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:subtitleTextAppearance="?attr/textAppearanceLabelMedium" />
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
+            app:titleTextAppearance="?attr/textAppearanceTitleLarge">
+
+            <LinearLayout
+                android:id="@+id/ledger_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:background="@drawable/bg_ledger_chip"
+                android:clickable="true"
+                android:contentDescription="Đổi sổ hoặc quỹ đang xem"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingVertical="6dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="10dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/ledger_icon"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_avatar"
+                    android:backgroundTint="@color/brand_container"
+                    android:importantForAccessibility="no"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_person"
+                    app:tint="@color/on_brand_container" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ledger_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxWidth="200dp"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Qlct.TitleSmall"
+                        android:textColor="@color/text" />
+
+                    <TextView
+                        android:id="@+id/ledger_hint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="Đổi sổ / quỹ"
+                        android:textColor="@color/text_2"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_expand_more"
+                    app:tint="@color/text_2" />
+            </LinearLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host"
@@ -24,6 +92,12 @@
             android:layout_weight="1"
             app:defaultNavHost="true"
             app:navGraph="@navigation/nav_graph" />
+
+        <View
+            android:id="@+id/bottom_nav_line"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/outline" />
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_nav"

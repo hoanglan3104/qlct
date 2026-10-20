@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tab Phân tích (docs/ui-redesign "Phân tích"): mỗi loại phân tích một thẻ có tiêu đề + icon. Dữ liệu và RPC giữ nguyên. -->
 <androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/refresh"
@@ -7,30 +8,31 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical">
 
-                <ImageButton android:id="@+id/prev" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng trước" android:src="@drawable/ic_chevron_left" />
-                <TextView android:id="@+id/month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textAppearance="?attr/textAppearanceTitleMedium" />
-                <ImageButton android:id="@+id/next" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng sau" android:src="@drawable/ic_chevron_right" />
+                <ImageButton android:id="@+id/prev" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng trước" android:src="@drawable/ic_chevron_left" app:tint="@color/text" />
+                <TextView android:id="@+id/month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="@font/be_vietnam_pro_bold" android:gravity="center" android:textColor="@color/text" android:textSize="15sp" />
+                <ImageButton android:id="@+id/next" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng sau" android:src="@drawable/ic_chevron_right" app:tint="@color/text" />
             </LinearLayout>
 
             <!-- Nhận xét AI (F4.4) + đề xuất (F2.2) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Qlct.Card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorPrimaryContainer">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -38,41 +40,97 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="8dp"
+                        style="@style/Qlct.CardTitle"
                         android:text="Nhận xét tháng này"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnPrimaryContainer"
-                        app:drawableStartCompat="@drawable/ic_insight" />
+                        app:drawableStartCompat="@drawable/ic_auto_awesome" />
 
                     <com.google.android.material.progressindicator.LinearProgressIndicator
                         android:id="@+id/insight_progress"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="4dp"
                         android:indeterminate="true"
-                        android:visibility="gone" />
+                        android:visibility="gone"
+                        app:trackCornerRadius="4dp" />
 
                     <TextView
                         android:id="@+id/insight"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:lineSpacingExtra="4dp"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:textColor="?attr/colorOnPrimaryContainer" />
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="2dp"
+                        android:textColor="@color/text"
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/insight_source"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textAppearance="?attr/textAppearanceLabelSmall"
-                        android:textColor="?attr/colorOnPrimaryContainer" />
+                        android:layout_marginTop="10dp"
+                        android:drawablePadding="4dp"
+                        android:fontFamily="@font/be_vietnam_pro_semibold"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/text_2"
+                        android:textSize="11.5sp"
+                        app:drawableStartCompat="@drawable/ic_check_circle_small"
+                        app:drawableTint="@color/brand" />
 
                     <LinearLayout
                         android:id="@+id/suggestions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Khoản chi bất thường (F4.5): mỗi khoản một thẻ "Khoản này / Thường chi" -->
+            <LinearLayout
+                android:id="@+id/anomalies"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Dự báo (F2.1) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Qlct.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Qlct.CardTitle"
+                        android:text="Dự báo chi tháng tới"
+                        app:drawableStartCompat="@drawable/ic_trending_up" />
+
+                    <TextView
+                        android:id="@+id/forecast_total"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/text" />
+
+                    <vn.linhdo.qlct.ui.common.RangeBarView
+                        android:id="@+id/forecast_range"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/forecast_range_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_2"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:id="@+id/forecast_list"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -80,64 +138,52 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Bất thường (F5.1b) -->
-            <TextView
-                style="@style/Qlct.SectionTitle"
+            <!-- Thói quen (F2.1 / F5.3): 4 ô số liệu ngắn + chi theo thứ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Qlct.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:drawablePadding="8dp"
-                android:text="Khoản chi bất thường"
-                app:drawableStartCompat="@drawable/ic_warning" />
+                android:layout_marginTop="12dp">
 
-            <LinearLayout
-                android:id="@+id/anomalies"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-            <!-- Dự báo (F4.5) -->
-            <TextView
-                style="@style/Qlct.SectionTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Dự báo chi tháng tới" />
+                    <TextView
+                        style="@style/Qlct.CardTitle"
+                        android:text="Thói quen · 3 tháng gần nhất"
+                        app:drawableStartCompat="@drawable/ic_insights" />
 
-            <TextView
-                android:id="@+id/forecast_total"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textAppearance="?attr/textAppearanceBodyLarge" />
+                    <TextView
+                        android:id="@+id/habits"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/text_2"
+                        android:visibility="gone" />
 
-            <LinearLayout
-                android:id="@+id/forecast_list"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                    <GridLayout
+                        android:id="@+id/habit_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:columnCount="2"
+                        android:useDefaultMargins="false">
 
-            <!-- Thói quen (F2.1, F5.3) -->
-            <TextView
-                style="@style/Qlct.SectionTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Thói quen chi tiêu · 3 tháng gần nhất" />
+                        <include android:id="@+id/habit_total" layout="@layout/item_habit_tile" />
+                        <include android:id="@+id/habit_day" layout="@layout/item_habit_tile" />
+                        <include android:id="@+id/habit_hour" layout="@layout/item_habit_tile" />
+                        <include android:id="@+id/habit_place" layout="@layout/item_habit_tile" />
+                    </GridLayout>
 
-            <TextView
-                android:id="@+id/habits"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:lineSpacingExtra="6dp"
-                android:textAppearance="?attr/textAppearanceBodyMedium" />
-
-            <com.github.mikephil.charting.charts.BarChart
-                android:id="@+id/weekday_chart"
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:layout_marginTop="8dp" />
+                    <com.github.mikephil.charting.charts.BarChart
+                        android:id="@+id/weekday_chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:layout_marginTop="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

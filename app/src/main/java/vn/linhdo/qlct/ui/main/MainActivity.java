@@ -7,7 +7,10 @@ import android.text.InputType;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.OptIn;
+import androidx.core.view.MenuProvider;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -19,6 +22,8 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.badge.BadgeDrawable;
+import com.google.android.material.badge.BadgeUtils;
+import com.google.android.material.badge.ExperimentalBadgeUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -60,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
     private NavController nav;
     private boolean onTopLevel = true;
     private boolean imeVisible;
+    private BadgeDrawable toolbarBadge;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -79,9 +85,28 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(b.toolbar, nav, config);
         NavigationUI.setupWithNavController(b.bottomNav, nav);
         nav.addOnDestinationChangedListener((controller, destination, args) -> {
-            updateTitle(destination);
             onTopLevel = TOP_LEVEL.contains(destination.getId());
+            updateTitle(destination);
             updateBottomNav();
+            invalidateOptionsMenu();
+        });
+        addMenuProvider(new MenuProvider() {
+            @Override
+            public void onCreateMenu(@NonNull android.view.Menu menu, @NonNull android.view.MenuInflater inflater) {
+                if (onTopLevel) inflater.inflate(R.menu.main_top, menu);
+            }
+
+            @Override
+            public void onPrepareMenu(@NonNull android.view.Menu menu) {
+                b.toolbar.post(MainActivity.this::attachToolbarBadge);
+            }
+
+            @Override
+            public boolean onMenuItemSelected(@NonNull android.view.MenuItem item) {
+                if (item.getItemId() != R.id.action_notifications) return false;
+                nav.navigate(R.id.notificationsFragment);
+                return true;
+            }
         });
         // Bàn phím mở thì ẩn thanh tab để form còn đủ chỗ (máy màn nhỏ).
         ViewCompat.setOnApplyWindowInsetsListener(b.getRoot(), (v, insets) -> {
@@ -91,10 +116,7 @@ public class MainActivity extends AppCompatActivity {
             return ViewCompat.onApplyWindowInsets(v, insets);
         });
 
-        b.toolbar.setOnClickListener(v -> {
-            NavDestination d = nav.getCurrentDestination();
-            if (d != null && TOP_LEVEL.contains(d.getId())) showLedgerPicker();
-        });
+        b.ledgerChip.setOnClickListener(v -> showLedgerPicker());
 
         vm.current().observe(this, ledger -> {
             if (nav.getCurrentDestination() != null) updateTitle(nav.getCurrentDestination());
@@ -103,6 +125,7 @@ public class MainActivity extends AppCompatActivity {
             BadgeDrawable badge = b.bottomNav.getOrCreateBadge(R.id.moreFragment);
             badge.setVisible(count != null && count > 0);
             if (count != null) badge.setNumber(count);
+            attachToolbarBadge();
         });
         vm.message().observe(this, e -> {
             String msg = e.take();
@@ -155,14 +178,30 @@ public class MainActivity extends AppCompatActivity {
         Ui.visible(b.bottomNav, onTopLevel && !imeVisible);
     }
 
+    /** Màn chính: nút chọn sổ thay cho tiêu đề (docs/ui-redesign "Giao dịch"); màn con: tiêu đề của màn. */
     private void updateTitle(NavDestination destination) {
-        if (TOP_LEVEL.contains(destination.getId())) {
+        boolean top = TOP_LEVEL.contains(destination.getId());
+        Ui.visible(b.ledgerChip, top);
+        b.toolbar.setSubtitle(null);
+        if (top) {
             Ledger l = vm.current().getValue();
-            b.toolbar.setTitle(l == null ? getString(R.string.app_name) : l.name);
-            b.toolbar.setSubtitle(l == null ? null : l.isShared() ? "Quỹ chung · bấm để đổi sổ" : "Bấm để đổi sổ / quỹ");
-        } else {
-            b.toolbar.setSubtitle(null);
+            b.toolbar.setTitle("");
+            b.ledgerName.setText(l == null ? getString(R.string.app_name) : l.name);
+            b.ledgerHint.setText(l != null && l.isShared() ? (l.isOwner() ? "Quỹ chung · chủ quỹ" : "Quỹ chung") : "Đổi sổ / quỹ");
+            b.ledgerIcon.setImageResource(l != null && l.isShared() ? R.drawable.ic_group : R.drawable.ic_person);
         }
+    }
+
+    /** Số thông báo chưa đọc trên icon chuông (chỉ có ở màn chính). */
+    @OptIn(markerClass = ExperimentalBadgeUtils.class)
+    private void attachToolbarBadge() {
+        if (b == null || b.toolbar.getMenu().findItem(R.id.action_notifications) == null) return;
+        Integer count = vm.unread().getValue();
+        if (toolbarBadge == null) toolbarBadge = BadgeDrawable.create(this);
+        BadgeUtils.detachBadgeDrawable(toolbarBadge, b.toolbar, R.id.action_notifications);
+        if (count == null || count <= 0) return;
+        toolbarBadge.setNumber(count);
+        BadgeUtils.attachBadgeDrawable(toolbarBadge, b.toolbar, R.id.action_notifications);
     }
 
     /** Đổi sổ đang xem, tạo quỹ chung mới, hoặc tham gia bằng mã (F3.1 AC4). */

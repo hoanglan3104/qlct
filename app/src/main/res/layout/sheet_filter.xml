@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sheet Lọc: kỳ, loại, danh mục (F1.1 AC5). Đổi lựa chọn là áp dụng ngay. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingBottom="24dp">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Lọc giao dịch"
+        android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+    <TextView
+        style="@style/Qlct.SheetLabel"
+        android:text="Thời gian" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/period_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip android:id="@+id/chip_this_month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Tháng này" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_last_month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tháng trước" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_all_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tất cả" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_custom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chọn ngày…" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        style="@style/Qlct.SheetLabel"
+        android:text="Loại" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/type_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip android:id="@+id/chip_expense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chi" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thu" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_contribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đóng góp" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        style="@style/Qlct.SheetLabel"
+        android:text="Danh mục" />
+
+    <com.google.android.material.chip.Chip
+        android:id="@+id/chip_category"
+        style="@style/Widget.Material3.Chip.Assist"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checkable="true"
+        android:text="Tất cả danh mục"
+        app:chipIcon="@drawable/ic_expand_more"
+        app:chipIconTint="@color/text_2" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/clear_filters"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Bỏ lọc" />
+</LinearLayout>

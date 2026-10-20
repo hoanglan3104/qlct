@@ -1,35 +1,343 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material 3 DayNight: tự theo chế độ sáng / tối của hệ thống (NFR-9). -->
+    <!-- Material 3 DayNight: tự theo chế độ sáng / tối của hệ thống (NFR-9). Token: docs/ui-redesign. -->
     <style name="Base.Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand</item>
-        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
         <item name="colorPrimaryContainer">@color/brand_container</item>
         <item name="colorOnPrimaryContainer">@color/on_brand_container</item>
+        <!-- Chip đang chọn, chỉ báo thanh điều hướng: dùng primary container như mockup. -->
         <item name="colorSecondary">@color/secondary</item>
-        <item name="colorSecondaryContainer">@color/secondary_container</item>
-        <item name="colorTertiary">@color/tertiary</item>
-        <item name="colorError">@color/error</item>
-        <item name="android:colorBackground">@color/surface</item>
-        <item name="colorSurface">@color/surface</item>
-        <item name="colorOnSurface">@color/on_surface</item>
-        <item name="colorSurfaceVariant">@color/surface_variant</item>
-        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorSecondaryContainer">@color/brand_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_brand_container</item>
+        <item name="colorTertiary">@color/info</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorErrorContainer">@color/danger_bg</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/text</item>
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorSurfaceVariant">@color/surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/text_2</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_2</item>
         <item name="colorOutline">@color/outline</item>
-        <item name="android:statusBarColor">@color/surface</item>
+        <item name="colorOutlineVariant">@color/outline</item>
+        <item name="colorSurfaceInverse">@color/snackbar_bg</item>
+        <item name="colorOnSurfaceInverse">@color/snackbar_text</item>
+        <item name="colorPrimaryInverse">@color/snackbar_action</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
         <!-- API 26 chưa có windowLightNavigationBar: nút điều hướng luôn trắng nên giữ nền tối (NFR-1). -->
         <item name="android:navigationBarColor">@android:color/black</item>
+
+        <!-- Chữ: Be Vietnam Pro, cỡ theo sp để co giãn theo cỡ chữ hệ thống (NFR-8). -->
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Qlct.Display</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Qlct.Amount</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Qlct.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Qlct.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Qlct.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Qlct.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Qlct.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Qlct.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Qlct.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Qlct.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Qlct.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Qlct.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Qlct.LabelSmall</item>
+
+        <!-- Bo góc 12 / 16 / 20 / 28 dp -->
+        <item name="shapeAppearanceCornerSmall">@style/Shape.Qlct.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/Shape.Qlct.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/Shape.Qlct.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Qlct.ExtraLarge</item>
+
+        <item name="materialCardViewStyle">@style/Qlct.Card</item>
+        <item name="bottomNavigationStyle">@style/Qlct.BottomNav</item>
+        <item name="textInputStyle">@style/Qlct.TextField</item>
+        <item name="chipStyle">@style/Qlct.Chip</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Qlct.BottomSheet</item>
+        <item name="materialButtonStyle">@style/Qlct.Button</item>
     </style>
 
     <style name="Theme.Qlct" parent="Base.Theme.Qlct" />
 
+    <!-- Kiểu chữ -->
+    <style name="TextAppearance.Qlct.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="lineHeight">36sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.Amount" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="lineHeight">48sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="lineHeight">28sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="lineHeight">26sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="lineHeight">20sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">23sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">13sp</item>
+        <item name="lineHeight">18sp</item>
+        <item name="android:textColor">@color/text_2</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- Dòng giao dịch: tên 15 / 600, phụ 13 / 400, số tiền 15 / 700 -->
+    <style name="TextAppearance.Qlct.RowTitle" parent="TextAppearance.Qlct.TitleSmall">
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.RowAmount" parent="TextAppearance.Qlct.TitleSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+
+    <style name="TextAppearance.Qlct.Caption" parent="TextAppearance.Qlct.BodySmall" />
+
+    <!-- Hình dạng -->
+    <style name="Shape.Qlct.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Shape.Qlct.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="Shape.Qlct.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Shape.Qlct.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="Shape.Qlct.ExtraLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <!-- Thành phần -->
     <style name="Qlct.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">16dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
         <item name="contentPadding">16dp</item>
     </style>
 
-    <style name="Qlct.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textStyle">bold</item>
+    <!-- Nhóm giao dịch theo ngày: thẻ không đệm, các dòng tự đệm. -->
+    <style name="Qlct.Card.Group">
+        <item name="cardCornerRadius">18dp</item>
+        <item name="contentPadding">0dp</item>
+    </style>
+
+    <style name="Qlct.SectionTitle" parent="TextAppearance.Qlct.TitleMedium" />
+
+    <!-- Tiêu đề thẻ có icon màu thương hiệu (Phân tích, Quỹ) -->
+    <style name="Qlct.CardTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.Qlct.TitleSmall</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="drawableTint">@color/brand</item>
+    </style>
+
+    <style name="Qlct.VsLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="Qlct.VsValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Ô số liệu (Thống kê, thói quen) -->
+    <style name="Qlct.TileLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textSize">12sp</item>
+        <item name="drawableTint">@color/text_2</item>
+    </style>
+
+    <style name="Qlct.TileValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Qlct.TileDelta" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+
+    <style name="Qlct.SheetLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Qlct.LabelLarge</item>
+        <item name="android:textColor">@color/text_2</item>
+    </style>
+
+    <style name="Qlct.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Qlct.LabelMedium</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Qlct.LabelMedium</item>
+    </style>
+
+    <style name="Qlct.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeColor">@color/text_3</item>
+    </style>
+
+    <style name="Qlct.TextField.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeColor">@color/text_3</item>
+    </style>
+
+    <style name="Qlct.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">10dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <!-- Chip đang chọn nhận ra bằng màu nền; bỏ dấu ✓ để hàng chip không xuống dòng. -->
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textColor">@color/chip_text</item>
+    </style>
+
+    <style name="Qlct.Chip.Action" parent="Widget.Material3.Chip.Assist">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="chipCornerRadius">10dp</item>
+        <item name="chipBackgroundColor">@color/surface</item>
+        <item name="chipStrokeColor">@color/outline</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <!-- Nút trong nhóm Chi / Thu / Đóng góp -->
+    <style name="Qlct.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="backgroundTint">@color/segment_bg</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="strokeColor">@color/outline</item>
+    </style>
+
+    <style name="Qlct.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="ThemeOverlay.Qlct.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Qlct.BottomSheet</item>
+    </style>
+
+    <style name="Qlct.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
     </style>
 </resources>

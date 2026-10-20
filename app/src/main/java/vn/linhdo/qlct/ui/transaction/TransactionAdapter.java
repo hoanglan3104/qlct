@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Money;
 import vn.linhdo.qlct.data.model.Transaction;
@@ -29,10 +30,11 @@ public class TransactionAdapter extends ListAdapter<Object, RecyclerView.ViewHol
         void open(Transaction t);
     }
 
-    /** Tiêu đề một ngày kèm tổng chi trong ngày. */
+    /** Tiêu đề một ngày kèm tổng chi và tổng ròng (thu − chi) trong ngày. */
     public static final class Day {
         final LocalDate date;
         long expense;
+        long net;
 
         Day(LocalDate date) {
             this.date = date;
@@ -40,12 +42,12 @@ public class TransactionAdapter extends ListAdapter<Object, RecyclerView.ViewHol
 
         @Override
         public boolean equals(Object o) {
-            return o instanceof Day && ((Day) o).date.equals(date) && ((Day) o).expense == expense;
+            return o instanceof Day && ((Day) o).date.equals(date) && ((Day) o).expense == expense && ((Day) o).net == net;
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(date, expense);
+            return Objects.hash(date, expense, net);
         }
     }
 
@@ -74,9 +76,17 @@ public class TransactionAdapter extends ListAdapter<Object, RecyclerView.ViewHol
                 out.add(day);
             }
             if (Transaction.EXPENSE.equals(t.type)) day.expense += t.amount;
+            day.net += t.isIncoming() ? t.amount : -t.amount;
             out.add(t);
         }
         return out;
+    }
+
+    /** Giao dịch ở vị trí trong ConcatAdapter (đã trừ phần đầu), null nếu là tiêu đề ngày. */
+    public Transaction transactionAt(int position) {
+        if (position < 0 || position >= getItemCount()) return null;
+        Object o = getItem(position);
+        return o instanceof Transaction ? (Transaction) o : null;
     }
 
     @Override
@@ -97,23 +107,38 @@ public class TransactionAdapter extends ListAdapter<Object, RecyclerView.ViewHol
         Object item = getItem(position);
         if (holder instanceof DayHolder) {
             Day d = (Day) item;
-            ((DayHolder) holder).b.day.setText(DateUtils.dayHeader(d.date));
-            ((DayHolder) holder).b.dayTotal.setText(d.expense > 0 ? "Chi " + Money.format(d.expense) : "");
+            ((DayHolder) holder).b.day.setText(dayTitle(d.date));
+            ((DayHolder) holder).b.dayTotal.setText(d.net == 0 ? "" : Money.signed(Math.abs(d.net), d.net > 0));
         } else {
             Transaction t = (Transaction) item;
             ItemTransactionBinding b = ((RowHolder) holder).b;
             String cat = t.categoryName();
-            b.avatar.setText(Ui.categoryGlyph(t.category));
+            Ui.categoryTile(b.icon, b.avatar, t.category);
             b.title.setText(t.title());
+            // Thẻ nhóm ngày: bo góc dòng đầu / cuối, kẻ mảnh giữa các dòng.
+            boolean first = position == 0 || getItem(position - 1) instanceof Day;
+            boolean last = position == getItemCount() - 1 || getItem(position + 1) instanceof Day;
+            b.rowFrame.setBackgroundResource(first && last ? R.drawable.bg_row_single
+                    : first ? R.drawable.bg_row_top : last ? R.drawable.bg_row_bottom : R.drawable.bg_row_mid);
+            Ui.visible(b.divider, !first);
             StringBuilder sub = new StringBuilder(cat);
             String time = DateUtils.time(t.occurredAt);
             if (time != null) sub.append(" · ").append(time);
             if (showCreator) sub.append(" · ").append(t.creatorName());
-            if (t.source != null && !"manual".equals(t.source)) sub.append(" · 📷");
             b.subtitle.setText(sub);
             Ui.amount(b.amount, t);
-            b.getRoot().setOnClickListener(v -> onClick.open(t));
+            boolean scanned = t.source != null && !"manual".equals(t.source);
+            Ui.visible(b.badge, scanned);
+            if (scanned) b.badge.setText("✦ Từ ảnh");
+            b.row.setOnClickListener(v -> onClick.open(t));
         }
+    }
+
+    /** "Hôm nay · Thứ ba 20/10", "Chủ nhật 18/10". */
+    static String dayTitle(LocalDate date) {
+        String day = DateUtils.weekday(date.getDayOfWeek()) + " " + String.format(java.util.Locale.ROOT, "%02d/%02d", date.getDayOfMonth(), date.getMonthValue());
+        String relative = DateUtils.dayHeader(date);
+        return relative.startsWith("Hôm") ? relative + " · " + day : day;
     }
 
     static final class DayHolder extends RecyclerView.ViewHolder {

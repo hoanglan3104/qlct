@@ -41,6 +41,9 @@ public class TransactionListViewModel extends ViewModel {
         public Balance balance = new Balance();
         public long monthIncome;
         public long monthExpense;
+        /** Ngân sách tháng (tổng, hoặc cộng các danh mục nếu không đặt tổng); 0 = chưa đặt. */
+        public long budget;
+        public long budgetSpent;
     }
 
     private final LedgerRepository ledgers;
@@ -52,9 +55,15 @@ public class TransactionListViewModel extends ViewModel {
     private final MutableLiveData<UiState<List<Object>>> items = new MutableLiveData<>(UiState.loading(null));
     private final MutableLiveData<Summary> summary = new MutableLiveData<>();
     private final MutableLiveData<Event<String>> message = new MutableLiveData<>();
+    /** Đang mất mạng: giờ của lần tải thành công gần nhất, null = đang online (NFR-7). */
+    private final MutableLiveData<String> offlineSince = new MutableLiveData<>();
+    private final MutableLiveData<Event<Transaction>> deleted = new MutableLiveData<>();
+    private String lastLoadedAt;
 
     final TransactionRepository.Filter filter = new TransactionRepository.Filter();
     private Period period = Period.THIS_MONTH;
+    /** Tháng đang xem khi lướt ‹ › (docs/ui-redesign "Hàng kỳ"); null = khoảng ngày tự chọn hoặc tất cả. */
+    private LocalDate month = DateUtils.startOfMonth(DateUtils.today());
     private boolean fixedRange;
     private String ledgerId;
     private boolean shared;
@@ -86,6 +95,27 @@ public class TransactionListViewModel extends ViewModel {
 
     public LiveData<Summary> summary() {
         return summary;
+    }
+
+    public LiveData<String> offlineSince() {
+        return offlineSince;
+    }
+
+    /** Vừa xoá bằng vuốt → màn hiện Snackbar "Hoàn tác" (F1.1 AC4). */
+    public LiveData<Event<Transaction>> deleted() {
+        return deleted;
+    }
+
+    public void delete(Transaction t) {
+        executors.io(() -> {
+            try {
+                transactions.softDelete(t.id);
+                deleted.postValue(new Event<>(t));
+            } catch (ApiException e) {
+                message.postValue(new Event<>(e.getMessage()));
+            }
+            executors.main(this::load);
+        });
     }
 
     public LiveData<Event<String>> message() {
@@ -130,9 +160,41 @@ public class TransactionListViewModel extends ViewModel {
         return period;
     }
 
+    /** Tháng đang xem, hoặc null khi xem tất cả / khoảng ngày tự chọn. */
+    public LocalDate month() {
+        return month;
+    }
+
+    /** ‹ › trên hàng kỳ: lùi / tiến một tháng. */
+    public void shiftMonth(int delta) {
+        if (fixedRange) return;
+        LocalDate base = month != null ? month : DateUtils.startOfMonth(DateUtils.today());
+        LocalDate next = base.plusMonths(delta);
+        if (next.isAfter(DateUtils.startOfMonth(DateUtils.today()))) return;
+        showMonth(next);
+    }
+
+    private void showMonth(LocalDate first) {
+        LocalDate thisMonth = DateUtils.startOfMonth(DateUtils.today());
+        month = first;
+        period = first.equals(thisMonth) ? Period.THIS_MONTH : first.equals(thisMonth.minusMonths(1)) ? Period.LAST_MONTH : Period.CUSTOM;
+        filter.from = first;
+        filter.to = DateUtils.endOfMonth(first);
+        resetPaging();
+        load();
+    }
+
+    /** Đã tải hết danh sách theo bộ lọc chưa (để ghi "N giao dịch" hay "N+"). */
+    public boolean endReached() {
+        synchronized (loaded) {
+            return endReached;
+        }
+    }
+
     /** Khoảng ngày tự chọn (F1.1 AC5). */
     public void setCustomRange(LocalDate from, LocalDate to) {
         if (fixedRange) return;
+        month = null;
         period = Period.CUSTOM;
         filter.from = from;
         filter.to = to;
@@ -143,6 +205,8 @@ public class TransactionListViewModel extends ViewModel {
     public void setPeriod(Period p) {
         if (fixedRange || p == period || p == Period.CUSTOM) return;
         period = p;
+        LocalDate thisMonth = DateUtils.startOfMonth(DateUtils.today());
+        month = p == Period.THIS_MONTH ? thisMonth : p == Period.LAST_MONTH ? thisMonth.minusMonths(1) : null;
         applyPeriod();
         resetPaging();
         load();
@@ -208,12 +272,28 @@ public class TransactionListViewModel extends ViewModel {
                 List<Transaction> list = transactions.list(id, filter);
                 Balance b = ledgers.balance(id);
                 LocalDate today = DateUtils.today();
-                List<PeriodStat> month = stats.byPeriod(id, "month", DateUtils.startOfMonth(today), today);
+                List<PeriodStat> monthStats = stats.byPeriod(id, "month", DateUtils.startOfMonth(today), today);
                 Summary s = new Summary();
                 s.balance = b;
-                if (!month.isEmpty()) {
-                    s.monthIncome = month.get(0).income + month.get(0).contribution;
-                    s.monthExpense = month.get(0).expense;
+                if (!monthStats.isEmpty()) {
+                    s.monthIncome = monthStats.get(0).income + monthStats.get(0).contribution;
+                    s.monthExpense = monthStats.get(0).expense;
+                }
+                try {
+                    long total = 0, totalSpent = 0, sum = 0, sumSpent = 0;
+                    for (vn.linhdo.qlct.data.model.BudgetStatus bs : stats.budgetStatus(id, DateUtils.startOfMonth(today))) {
+                        if (bs.categoryId == null) {
+                            total = bs.amount;
+                            totalSpent = bs.spent;
+                        } else {
+                            sum += bs.amount;
+                            sumSpent += bs.spent;
+                        }
+                    }
+                    s.budget = total > 0 ? total : sum;
+                    s.budgetSpent = total > 0 ? totalSpent : sumSpent;
+                } catch (ApiException ignored) {
+                    // Ngân sách chỉ để hiện thanh tiến độ; lỗi thì ẩn thanh, không chặn danh sách.
                 }
                 lastUpdate = transactions.latestUpdate(id);
                 if (gen != generation) return; // đã có lần tải mới hơn
@@ -224,8 +304,14 @@ public class TransactionListViewModel extends ViewModel {
                     endReached = list.size() < filter.limit;
                 }
                 items.postValue(UiState.success(TransactionAdapter.group(list)));
+                lastLoadedAt = java.time.LocalTime.now().withNano(0).toString().substring(0, 5);
+                offlineSince.postValue(null);
             } catch (ApiException e) {
-                if (gen == generation) items.postValue(UiState.error(e.getMessage(), prev == null ? null : prev.data));
+                if (gen != generation) return;
+                // Mất mạng mà đã có dữ liệu: giữ danh sách, chỉ báo băng nhỏ thay vì lỗi cả màn.
+                boolean keep = e.isNetwork() && prev != null && prev.data != null;
+                if (e.isNetwork()) offlineSince.postValue(lastLoadedAt == null ? "" : lastLoadedAt);
+                items.postValue(keep ? UiState.success(prev.data) : UiState.error(e.getMessage(), prev == null ? null : prev.data));
             }
         });
     }

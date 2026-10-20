@@ -25,7 +25,7 @@ public final class Ui {
         v.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
-    /** Số tiền có dấu và màu theo chiều tiền: chi đỏ, thu xanh lá, đóng góp xanh dương. */
+    /** Số tiền có dấu và màu theo chiều tiền: chi màu chữ thường (đỏ chỉ để cảnh báo), thu xanh lá, đóng góp xanh dương. */
     public static void amount(TextView view, Transaction t) {
         view.setText(Money.signed(t.amount, t.isIncoming()));
         int color = Transaction.EXPENSE.equals(t.type) ? R.color.money_out
@@ -63,8 +63,71 @@ public final class Ui {
         });
     }
 
+    /** Icon vector cho danh mục theo cột categories.icon (BR-7); 0 nếu danh mục tự tạo không có icon. */
+    @androidx.annotation.DrawableRes
+    public static int categoryIcon(vn.linhdo.qlct.data.model.Category c) {
+        String icon = c == null || c.icon == null ? "" : c.icon;
+        switch (icon) {
+            case "restaurant": return R.drawable.ic_cat_restaurant;
+            case "shopping_bag": return R.drawable.ic_cat_shopping_bag;
+            case "directions_car": return R.drawable.ic_cat_directions_car;
+            case "bolt": return R.drawable.ic_cat_bolt;
+            case "home": return R.drawable.ic_cat_home;
+            case "favorite": return R.drawable.ic_cat_favorite;
+            case "school": return R.drawable.ic_cat_school;
+            case "sports_esports": return R.drawable.ic_cat_sports_esports;
+            case "redeem": return R.drawable.ic_cat_redeem;
+            case "payments": return R.drawable.ic_cat_payments;
+            case "emoji_events": return R.drawable.ic_cat_emoji_events;
+            case "card_giftcard": return R.drawable.ic_cat_card_giftcard;
+            case "savings": return R.drawable.ic_cat_savings;
+            case "more_horiz": return R.drawable.ic_cat_more_horiz;
+            default: return 0;
+        }
+    }
+
+    /** Màu riêng của danh mục (docs/ui-redesign "Màu danh mục"). */
+    @androidx.annotation.ColorRes
+    public static int categoryColor(vn.linhdo.qlct.data.model.Category c) {
+        String icon = c == null || c.icon == null ? "" : c.icon;
+        switch (icon) {
+            case "restaurant": return R.color.c_food;
+            case "directions_car": return R.color.c_move;
+            case "home": return R.color.c_home;
+            case "shopping_bag": return R.color.c_shop;
+            case "bolt": return R.color.c_life;
+            case "favorite": return R.color.c_health;
+            case "sports_esports": return R.color.c_fun;
+            case "school": return R.color.c_study;
+            case "redeem":
+            case "card_giftcard": return R.color.c_gift;
+            case "payments":
+            case "emoji_events":
+            case "savings": return R.color.c_income;
+            default: return R.color.c_other;
+        }
+    }
+
+    /** Ô icon danh mục: icon màu danh mục trên nền cùng màu 15%. Danh mục tự tạo → chữ cái đầu. */
+    public static void categoryTile(android.widget.ImageView icon, TextView letter, vn.linhdo.qlct.data.model.Category c) {
+        int color = ContextCompat.getColor(icon.getContext(), categoryColor(c));
+        android.content.res.ColorStateList soft = android.content.res.ColorStateList.valueOf((color & 0x00FFFFFF) | 0x26000000);
+        int res = categoryIcon(c);
+        visible(icon, res != 0);
+        if (letter != null) visible(letter, res == 0);
+        if (res != 0) {
+            icon.setImageResource(res);
+            icon.setImageTintList(android.content.res.ColorStateList.valueOf(color));
+            icon.setBackgroundTintList(soft);
+        } else if (letter != null) {
+            letter.setText(categoryGlyph(c));
+            letter.setTextColor(color);
+            letter.setBackgroundTintList(soft);
+        }
+    }
+
     /**
-     * Biểu tượng cho danh mục, theo cột categories.icon của danh mục mặc định (BR-7).
+     * Biểu tượng chữ cho danh mục, theo cột categories.icon của danh mục mặc định (BR-7).
      * Danh mục người dùng tự tạo không có icon → chữ cái đầu.
      */
     public static String categoryGlyph(vn.linhdo.qlct.data.model.Category c) {

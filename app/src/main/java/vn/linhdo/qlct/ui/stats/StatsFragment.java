@@ -40,7 +40,9 @@ import vn.linhdo.qlct.core.Money;
 import vn.linhdo.qlct.data.model.CategoryStat;
 import vn.linhdo.qlct.data.model.MonthCompare;
 import vn.linhdo.qlct.data.model.PeriodStat;
+import vn.linhdo.qlct.data.model.Category;
 import vn.linhdo.qlct.databinding.FragmentStatsBinding;
+import vn.linhdo.qlct.databinding.ItemCategoryStatBinding;
 import vn.linhdo.qlct.ui.common.Charts;
 import vn.linhdo.qlct.ui.common.Ui;
 
@@ -63,7 +65,6 @@ public class StatsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         vm = new ViewModelProvider(this).get(StatsViewModel.class);
         Charts.styleBar(b.barChart);
-        Charts.stylePie(b.pieChart);
 
         b.granularity.setOnCheckedStateChangeListener((g, ids) -> {
             if (ids.isEmpty()) return;
@@ -87,22 +88,14 @@ public class StatsFragment extends Fragment {
                 StatsViewModel.Range r = vm.range().getValue();
                 b.selected.setText(StatsViewModel.bucketTitle(r.granularity, p.bucket)
                         + ": thu " + Money.format(p.income + p.contribution) + " · chi " + Money.format(p.expense));
+                colorBars(i);
             }
 
             @Override
             public void onNothingSelected() {
                 b.selected.setText("Chạm vào cột để xem số tiền chính xác");
+                colorBars(-1);
             }
-        });
-        b.pieChart.setOnChartValueSelectedListener(new OnChartValueSelectedListener() {
-            @Override
-            public void onValueSelected(Entry e, Highlight h) {
-                int i = (int) h.getX();
-                if (i >= 0 && i < currentCategories.size()) openCategory(currentCategories.get(i));
-            }
-
-            @Override
-            public void onNothingSelected() {}
         });
 
         vm.ledger().observe(getViewLifecycleOwner(), vm::onLedger);
@@ -110,6 +103,7 @@ public class StatsFragment extends Fragment {
         vm.range().observe(getViewLifecycleOwner(), r -> b.period.setText(r.label));
         vm.periods().observe(getViewLifecycleOwner(), this::showPeriods);
         vm.byCategory().observe(getViewLifecycleOwner(), this::showCategories);
+        vm.previous().observe(getViewLifecycleOwner(), prev -> showDeltas());
         vm.compareMonths().observe(getViewLifecycleOwner(), m -> {
             b.month1.setText("Tháng " + DateUtils.month(m[0]));
             b.month2.setText("Tháng " + DateUtils.month(m[1]));
@@ -150,21 +144,25 @@ public class StatsFragment extends Fragment {
             income += p.income + p.contribution;
             expense += p.expense;
         }
-        b.totalIncome.setText("Tổng thu\n" + Money.format(income));
-        b.totalExpense.setText("Tổng chi\n" + Money.format(expense));
+        totalIncome = income;
+        totalExpense = expense;
+        b.totalIncome.setText(Money.format(income));
+        b.totalExpense.setText(Money.format(expense));
         b.selected.setText("Chạm vào cột để xem số tiền chính xác");
+        showDeltas();
 
         if (income == 0 && expense == 0) {
             b.barChart.clear();
             return;
         }
-        BarDataSet a = new BarDataSet(inc, "Thu");
-        a.setColor(ContextCompat.getColor(requireContext(), R.color.chart_income));
-        a.setDrawValues(false);
-        BarDataSet c = new BarDataSet(exp, "Chi");
-        c.setColor(ContextCompat.getColor(requireContext(), R.color.chart_expense));
-        c.setDrawValues(false);
-        BarData data = new BarData(a, c);
+        // Cột thu và chi cạnh nhau (F4.1 AC2); chỉ nhóm cột đang chọn được tô màu (docs/ui-redesign).
+        incomeSet = new BarDataSet(inc, "Thu");
+        incomeSet.setDrawValues(false);
+        expenseSet = new BarDataSet(exp, "Chi");
+        expenseSet.setDrawValues(false);
+        expenseSet.setValueTextColor(ContextCompat.getColor(requireContext(), R.color.brand));
+        expenseSet.setValueFormatter(Charts.MONEY_AXIS);
+        BarData data = new BarData(incomeSet, expenseSet);
         float groupSpace = 0.2f;
         float barSpace = 0.02f;
         data.setBarWidth(0.38f);
@@ -174,44 +172,82 @@ public class StatsFragment extends Fragment {
         b.barChart.getXAxis().setAxisMaximum(list.size());
         b.barChart.getXAxis().setLabelCount(Math.min(list.size(), 12));
         b.barChart.groupBars(0f, groupSpace, barSpace);
+        b.barChart.getLegend().setEnabled(false);
+        // Mặc định chọn kỳ gần nhất có dữ liệu: chỉ nhóm cột đó có màu và hiện số tiền.
+        int last = -1;
+        for (int i = 0; i < list.size(); i++) {
+            PeriodStat p = list.get(i);
+            if (p.income + p.contribution + p.expense > 0) last = i;
+        }
+        if (last >= 0) b.barChart.highlightValue(last + 0.5f, 1, true);
+        else colorBars(-1);
         b.barChart.animateY(400);
+    }
+
+    private BarDataSet incomeSet;
+    private BarDataSet expenseSet;
+    private long totalIncome;
+    private long totalExpense;
+
+    /** Cột trung tính; nhóm đang chọn: thu xanh lá, chi màu thương hiệu kèm số tiền. */
+    private void colorBars(int selected) {
+        if (incomeSet == null || expenseSet == null || b == null) return;
+        int idle = ContextCompat.getColor(requireContext(), R.color.chart_idle);
+        int inc = ContextCompat.getColor(requireContext(), R.color.chart_income);
+        int exp = ContextCompat.getColor(requireContext(), R.color.chart_expense);
+        List<Integer> ic = new ArrayList<>();
+        List<Integer> ec = new ArrayList<>();
+        for (int i = 0; i < incomeSet.getEntryCount(); i++) {
+            boolean on = selected < 0 || i == selected;
+            ic.add(selected >= 0 && on ? inc : on ? (inc & 0x00FFFFFF) | 0x66000000 : idle);
+            ec.add(on ? exp : idle);
+        }
+        incomeSet.setColors(ic);
+        expenseSet.setColors(ec);
+        expenseSet.setDrawValues(selected >= 0);
         b.barChart.invalidate();
     }
 
+    /** "▼ 12% so với kỳ trước": chi giảm là tốt (xanh), chi tăng ghi màu cảnh báo; luôn kèm mũi tên + chữ. */
+    private void showDeltas() {
+        long[] prev = vm.previous().getValue();
+        if (b == null || prev == null) return;
+        delta(b.incomeDelta, totalIncome, prev[0], false);
+        delta(b.expenseDelta, totalExpense, prev[1], true);
+    }
+
+    private void delta(TextView view, long now, long before, boolean lowerIsBetter) {
+        if (before == 0) {
+            view.setText(now == 0 ? "" : "Kỳ trước chưa có");
+            view.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            return;
+        }
+        long pct = Math.round((now - before) * 100.0 / before);
+        boolean good = lowerIsBetter ? pct < 0 : pct > 0;
+        view.setText((pct < 0 ? "▼ " : pct > 0 ? "▲ " : "= ") + Math.abs(pct) + "% so với kỳ trước");
+        view.setTextColor(ContextCompat.getColor(requireContext(), pct == 0 ? R.color.text_2 : good ? R.color.income : R.color.warn));
+    }
+
+    /** Danh sách danh mục có thanh phần trăm thay cho biểu đồ tròn: đọc được tên và số, không cần chú thích màu. */
     private void showCategories(List<CategoryStat> list) {
         currentCategories = list;
         b.categoryList.removeAllViews();
-        if (list.isEmpty()) {
-            b.pieChart.clear();
-            return;
-        }
-        long total = 0;
-        List<PieEntry> entries = new ArrayList<>();
+        Ui.visible(b.categoryEmpty, list.isEmpty());
         for (CategoryStat c : list) {
-            entries.add(new PieEntry(c.amount, c.categoryName));
-            total += c.amount;
-        }
-        PieDataSet set = new PieDataSet(entries, "");
-        set.setColors(Charts.PALETTE);
-        set.setDrawValues(false);
-        set.setSliceSpace(2f);
-        b.pieChart.setData(new PieData(set));
-        b.pieChart.setCenterText("Tổng chi\n" + Money.format(total));
-        b.pieChart.animateY(400);
-        b.pieChart.invalidate();
-
-        for (int i = 0; i < list.size(); i++) {
-            CategoryStat c = list.get(i);
-            TextView row = new TextView(requireContext());
-            row.setText(String.format(Locale.ROOT, "●  %s — %s (%s%%, %d giao dịch)", c.categoryName, Money.format(c.amount),
-                    c.percent == null ? "0" : String.valueOf(c.percent).replace('.', ','), c.txCount));
-            row.setTextColor(Charts.PALETTE[i % Charts.PALETTE.length]);
-            row.setPadding(0, dp(6), 0, dp(6));
-            TypedValue tv = new TypedValue();
-            requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true);
-            row.setBackgroundResource(tv.resourceId);
-            row.setOnClickListener(v -> openCategory(c));
-            b.categoryList.addView(row);
+            ItemCategoryStatBinding row = ItemCategoryStatBinding.inflate(getLayoutInflater(), b.categoryList, false);
+            Category cat = new Category();
+            cat.id = c.categoryId;
+            cat.name = c.categoryName;
+            cat.icon = c.icon;
+            Ui.categoryTile(row.icon, row.avatar, cat);
+            row.name.setText(c.categoryName);
+            row.amount.setText(Money.format(c.amount));
+            double pct = c.percent == null ? 0 : c.percent;
+            row.detail.setText(String.valueOf(c.percent == null ? "0" : String.valueOf(pct).replace('.', ',')) + "% · " + c.txCount + " giao dịch");
+            row.bar.setProgressCompat((int) Math.round(pct), false);
+            row.bar.setIndicatorColor(ContextCompat.getColor(requireContext(), Ui.categoryColor(cat)));
+            row.row.setOnClickListener(v -> openCategory(c));
+            b.categoryList.addView(row.getRoot());
         }
     }
 
@@ -233,8 +269,9 @@ public class StatsFragment extends Fragment {
         long t1 = 0;
         long t2 = 0;
         for (MonthCompare m : rows) {
-            String pct = m.pct == null ? (m.amount2 > 0 ? "mới" : "—") : (m.pct > 0 ? "+" : "") + Math.round(m.pct) + "%";
-            int color = m.diff > 0 ? R.color.money_out : m.diff < 0 ? R.color.money_in : 0;
+            String pct = m.pct == null ? (m.amount2 > 0 ? "mới" : "—")
+                    : (m.pct > 0 ? "▲ " : m.pct < 0 ? "▼ " : "") + Math.abs(Math.round(m.pct)) + "%";
+            int color = m.diff > 0 ? R.color.warn : m.diff < 0 ? R.color.income : R.color.text_2;
             b.compareTable.addView(row(false, m.categoryName, Money.compact(m.amount1), Money.compact(m.amount2), pct, color));
             t1 += m.amount1;
             t2 += m.amount2;
@@ -251,7 +288,8 @@ public class StatsFragment extends Fragment {
             tv.setText(cells[i]);
             tv.setPadding(dp(4), dp(6), dp(4), dp(6));
             if (i > 0) tv.setGravity(Gravity.END);
-            if (bold) tv.setTypeface(tv.getTypeface(), android.graphics.Typeface.BOLD);
+            tv.setTextColor(ContextCompat.getColor(requireContext(), bold ? R.color.text : R.color.text));
+            if (bold) tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.be_vietnam_pro_bold));
             if (i == 3 && colorRes != 0) tv.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
             tr.addView(tv);
         }

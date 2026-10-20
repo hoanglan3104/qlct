@@ -33,6 +33,8 @@ import vn.linhdo.qlct.core.Money;
 import vn.linhdo.qlct.data.model.PriceResult;
 import vn.linhdo.qlct.databinding.FragmentShoppingBinding;
 import vn.linhdo.qlct.databinding.ItemPlanBinding;
+import vn.linhdo.qlct.databinding.ItemPlanOtherBinding;
+import vn.linhdo.qlct.databinding.ItemPlanStopBinding;
 import vn.linhdo.qlct.domain.ShoppingOptimizer;
 import vn.linhdo.qlct.ui.common.MoneyInputWatcher;
 import vn.linhdo.qlct.ui.common.Ui;
@@ -235,25 +237,49 @@ public class ShoppingFragment extends Fragment {
         else if (r.bestSingleStore != null && !r.plans.isEmpty() && r.plans.get(0) == r.bestSingleStore) sum.append("Mua hết ở một cửa hàng là có lợi nhất.");
         b.planSummary.setText(sum.toString().trim());
 
-        for (int i = 0; i < r.plans.size(); i++) {
-            ShoppingOptimizer.Plan p = r.plans.get(i);
-            ItemPlanBinding card = ItemPlanBinding.inflate(getLayoutInflater(), b.plans, false);
-            card.title.setText("Phương án " + (i + 1) + " · " + (p.isSingleStore() ? "mua ở 1 cửa hàng" : "kết hợp " + p.stops.size() + " cửa hàng"));
-            StringBuilder stops = new StringBuilder();
-            for (int s = 0; s < p.stops.size(); s++) {
-                ShoppingOptimizer.Stop st = p.stops.get(s);
-                stops.append(s + 1).append(". ").append(st.storeName).append(" — ").append(Money.format(st.subtotal())).append('\n');
-                for (ShoppingOptimizer.Purchase pu : st.purchases) {
-                    stops.append("    • ").append(pu.productName).append(": ").append(Money.format(pu.price)).append('\n');
-                }
+        Ui.visible(b.planNote, !r.plans.isEmpty());
+        if (r.plans.isEmpty()) return;
+        // Phương án tốt nhất nổi bật: tổng tiền lớn + timeline; các phương án khác một dòng kèm chênh lệch.
+        ShoppingOptimizer.Plan best = r.plans.get(0);
+        ItemPlanBinding card = ItemPlanBinding.inflate(getLayoutInflater(), b.plans, false);
+        card.title.setText(best.isSingleStore() ? "Mua ở 1 cửa hàng" : "Kết hợp " + best.stops.size() + " cửa hàng");
+        card.total.setText(Money.format(best.totalCost()));
+        card.totals.setText(String.format(Locale.ROOT, "Tiền hàng %s · đi lại %s (%s km) · khoảng %d phút",
+                Money.format(best.goodsCost), Money.format(best.travelCost), String.valueOf(best.distanceKm).replace('.', ','), best.minutes));
+        for (int s = 0; s < best.stops.size(); s++) {
+            ShoppingOptimizer.Stop st = best.stops.get(s);
+            ItemPlanStopBinding stop = ItemPlanStopBinding.inflate(getLayoutInflater(), card.timeline, false);
+            stop.number.setText(String.valueOf(s + 1));
+            stop.store.setText(st.storeName);
+            stop.subtotal.setText(Money.format(st.subtotal()));
+            StringBuilder items = new StringBuilder();
+            for (ShoppingOptimizer.Purchase pu : st.purchases) {
+                if (items.length() > 0) items.append('\n');
+                items.append(pu.productName).append(" · ").append(Money.format(pu.price));
             }
-            if (!p.missingItems.isEmpty()) stops.append("Thiếu: ").append(String.join(", ", p.missingItems));
-            card.stops.setText(stops.toString().trim());
-            card.totals.setText(String.format(Locale.ROOT, "Tiền hàng %s · đi lại %s (%s km)\nKhoảng %d phút · Tổng %s",
-                    Money.format(p.goodsCost), Money.format(p.travelCost), String.valueOf(p.distanceKm).replace('.', ','),
-                    p.minutes, Money.format(p.totalCost())));
-            card.directions.setOnClickListener(v -> openDirections(p));
-            b.plans.addView(card.getRoot());
+            stop.purchases.setText(items);
+            Ui.visible(stop.line, s < best.stops.size() - 1);
+            card.timeline.addView(stop.getRoot());
+        }
+        Ui.visible(card.stops, !best.missingItems.isEmpty());
+        if (!best.missingItems.isEmpty()) card.stops.setText("Thiếu: " + String.join(", ", best.missingItems));
+        card.directions.setOnClickListener(v -> openDirections(best));
+        b.plans.addView(card.getRoot());
+
+        for (int i = 1; i < r.plans.size(); i++) {
+            ShoppingOptimizer.Plan p = r.plans.get(i);
+            ItemPlanOtherBinding row = ItemPlanOtherBinding.inflate(getLayoutInflater(), b.plans, false);
+            List<String> names = new java.util.ArrayList<>();
+            for (ShoppingOptimizer.Stop st : p.stops) names.add(st.storeName);
+            row.title.setText("Phương án " + (i + 1) + " · " + String.join(" → ", names));
+            row.detail.setText(String.format(Locale.ROOT, "%s km · khoảng %d phút%s", String.valueOf(p.distanceKm).replace('.', ','), p.minutes,
+                    p.missingItems.isEmpty() ? "" : " · thiếu " + p.missingItems.size() + " món"));
+            row.total.setText(Money.format(p.totalCost()));
+            long diff = p.totalCost() - best.totalCost();
+            row.diff.setText(diff > 0 ? "+" + Money.format(diff) : diff < 0 ? "−" + Money.format(-diff) : "bằng nhau");
+            row.row.setContentDescription(row.title.getText() + ", tổng " + Money.format(p.totalCost()) + ", đắt hơn " + Money.format(Math.max(0, diff)) + ". Chạm để chỉ đường.");
+            row.row.setOnClickListener(v -> openDirections(p));
+            b.plans.addView(row.getRoot());
         }
     }
 

@@ -1,20 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cuộn được để màn ngang / cỡ chữ lớn (NFR-8) vẫn bấm được mục cuối. -->
+<!-- Tab Khác (docs/ui-redesign "Khác"): thẻ tài khoản ở đầu, dòng 56 dp có icon, nhóm theo mục đích.
+     Cuộn được để màn ngang / cỡ chữ lớn (NFR-8) vẫn bấm được mục cuối. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="8dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="24dp">
 
-    <com.google.android.material.button.MaterialButton android:id="@+id/budget" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Ngân sách" app:icon="@drawable/ic_wallet" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/shopping" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="So sánh giá &amp; lộ trình mua sắm" app:icon="@drawable/ic_cart" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/notifications" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Thông báo" app:icon="@drawable/ic_notification" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/switch_ledger" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Đổi sổ / quỹ đang xem" app:icon="@drawable/ic_group" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/settings" style="@style/Widget.Material3.Button.TextButton.Icon" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="start|center_vertical" android:text="Cài đặt" app:icon="@drawable/ic_person" />
-</LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/account"
+            style="@style/Qlct.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/account_avatar"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_avatar"
+                    android:fontFamily="@font/be_vietnam_pro_bold"
+                    android:gravity="center"
+                    android:textColor="@color/on_brand_container"
+                    android:textSize="18sp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/account_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                    <TextView
+                        android:id="@+id/account_email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Qlct.Caption" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/text_3" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/Qlct.SheetLabel"
+            android:layout_marginStart="4dp"
+            android:text="Quản lý tiền" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row_single"
+            android:orientation="vertical">
+
+            <include android:id="@+id/budget" layout="@layout/item_more_row" />
+            <include android:id="@+id/shopping" layout="@layout/item_more_row" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Qlct.SheetLabel"
+            android:layout_marginStart="4dp"
+            android:text="Sổ và tài khoản" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row_single"
+            android:orientation="vertical">
+
+            <include android:id="@+id/notifications" layout="@layout/item_more_row" />
+            <include android:id="@+id/switch_ledger" layout="@layout/item_more_row" />
+            <include android:id="@+id/settings" layout="@layout/item_more_row" />
+        </LinearLayout>
+    </LinearLayout>
 </ScrollView>
