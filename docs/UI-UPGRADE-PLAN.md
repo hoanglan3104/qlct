@@ -153,9 +153,12 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 
 ### Phase U6 — Bộ giao diện phụ, kiểm tra, tài liệu
 
-- [ ] **U6.1** [FE] Bộ **Indigo & Mint** và **Sage** (theme overlay, bản sáng + tối) + sheet "Giao diện & Phong cách"; lưu lựa chọn trong máy, áp ngay không cần khởi động lại.
-- [ ] **U6.2** [OPS] Chạy lại 42 unit test + test RLS / Edge Function; Lint 0 lỗi `NewApi`.
+- [x] **U6.1** [FE] Bộ **Indigo & Mint** và **Sage** (theme overlay, bản sáng + tối) + sheet "Giao diện & Phong cách"; lưu lựa chọn trong máy, áp ngay không cần khởi động lại.
+  ↳ 34 màu đổi theo bộ thành thuộc tính `?attr/q_*` (layout, drawable, color state list); Java tra qua `Palette.color()`. `Theme.Qlct.Indigo` / `.Sage` ghi đè các thuộc tính đó, bản tối tự dựng trong `values-night/colors_palettes.xml`. Màu cảnh báo (vượt, sắp chạm) và màu danh mục giữ nguyên ở cả 3 bộ để ý nghĩa không đổi. Mở bằng icon bảng màu trên thanh tiêu đề; chạm một bộ thì `recreate()` (giữ màn đang xem). Sage giữ Plus Jakarta Sans cho chữ vì Outfit thiếu dấu tiếng Việt.
+- [x] **U6.2** [OPS] Chạy lại 42 unit test + test RLS / Edge Function; Lint 0 lỗi `NewApi`.
+  ↳ Unit 51/51, RLS 68/68, tích hợp Edge Function 34/34, Deno 29/29; Lint 0 lỗi (sửa 2 lỗi `Orientation`), 0 `NewApi`.
 - [ ] **U6.3** [OPS] Kiểm trên Redmi Note 8: sáng / tối, cỡ chữ lớn (NFR-8), mất mạng (NFR-7), 2.000 giao dịch (NFR-3), cả 3 bộ giao diện.
+  ↳ Đã kiểm (cỡ chữ 1,4): cả 3 bộ ở sáng và tối, 5 tab + sheet Thêm giao dịch, chi tiết, chọn giao diện. Sửa: MIUI tự ép tối app làm nút trắng trên hero thành đen và chip "so kỳ trước" thành sáng, nên `values-v29` đặt `forceDarkAllowed=false` (app đã có bản tối riêng); nâng sáng gradient hero Sage tối. Còn: mất mạng (NFR-7), 2.000 giao dịch (NFR-3).
 - [ ] **U6.4** [DOC] Chụp lại `docs/screenshots/`, cập nhật BAO-CAO (mục giao diện), slide "Giao diện chạy trên máy thật", TEST-CASES.
 
 **Xong khi:** đủ Definition of Done của `PLAN.md` Mục 2 với giao diện mới.
