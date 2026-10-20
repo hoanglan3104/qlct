@@ -96,6 +96,10 @@ public class TransactionListFragment extends Fragment {
             boolean periodFree = args.getString("from") == null && !args.getBoolean("deletedOnly");
             Ui.visible(header.periodRow, periodFree);
             Ui.visible(filterSheet.chipCategory, false);
+            // Danh sách lọc trống: chỉ ghi "không có", không mời quét hóa đơn.
+            b.emptyTitle.setText("Không có giao dịch nào");
+            Ui.visible(b.emptyHint, false);
+            Ui.visible(b.emptyScan, false);
         } else {
             requireActivity().addMenuProvider(searchMenu, getViewLifecycleOwner());
         }
@@ -134,7 +138,7 @@ public class TransactionListFragment extends Fragment {
             b.refresh.setRefreshing(s.loading && s.data != null);
             List<Object> data = s.data != null ? s.data : new ArrayList<>();
             adapter.submitList(data);
-            Ui.visible(b.empty, !s.loading && data.isEmpty() && s.error == null && !filteredMode);
+            Ui.visible(b.empty, !s.loading && data.isEmpty() && s.error == null);
             if (s.error != null) Ui.snack(b.getRoot(), s.error);
             updatePeriodRow(data);
         });

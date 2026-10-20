@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ô thói quen: nhãn nhỏ + số liệu ngắn. Rộng nửa thẻ (GridLayout 2 cột). -->
+<!-- Ô thói quen: nhãn nhỏ + số liệu ngắn. Hai ô một hàng, chia đều. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="0dp"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_columnWeight="1"
     android:layout_margin="4dp"
     android:background="@drawable/bg_banner"
     android:backgroundTint="@color/surface_2"

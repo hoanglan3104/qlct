@@ -196,7 +196,7 @@ public class InsightFragment extends Fragment {
         for (Forecast f : list) if (f.categoryId != null) maxHigh = Math.max(maxHigh, f.high);
         for (Forecast f : list) {
             if (f.categoryId == null) {
-                b.forecastTotal.setText("~" + Money.format(f.mid));
+                b.forecastTotal.setText(Money.format(f.mid));
                 Ui.visible(b.forecastRange, true);
                 b.forecastRange.set(f.low, f.mid, f.high, Math.round(f.high * 1.15));
                 b.forecastRangeLabel.setText("Thấp " + Money.format(f.low) + " · cao " + Money.format(f.high)
@@ -204,7 +204,7 @@ public class InsightFragment extends Fragment {
             } else {
                 ItemForecastBinding row = ItemForecastBinding.inflate(getLayoutInflater(), b.forecastList, false);
                 row.name.setText(f.categoryName);
-                row.value.setText("~" + Money.compact(f.mid));
+                row.value.setText(Money.compact(f.mid));
                 row.bar.setProgressCompat(maxHigh == 0 ? 0 : (int) Math.round(f.mid * 100.0 / maxHigh), false);
                 row.getRoot().setContentDescription(f.categoryName + ": khoảng " + Money.format(f.mid)
                         + ", từ " + Money.format(f.low) + " đến " + Money.format(f.high));

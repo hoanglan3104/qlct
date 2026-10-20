@@ -163,19 +163,23 @@
                         android:textColor="@color/text_2"
                         android:visibility="gone" />
 
-                    <GridLayout
+                    <LinearLayout
                         android:id="@+id/habit_grid"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:columnCount="2"
-                        android:useDefaultMargins="false">
+                        android:orientation="vertical">
 
-                        <include android:id="@+id/habit_total" layout="@layout/item_habit_tile" />
-                        <include android:id="@+id/habit_day" layout="@layout/item_habit_tile" />
-                        <include android:id="@+id/habit_hour" layout="@layout/item_habit_tile" />
-                        <include android:id="@+id/habit_place" layout="@layout/item_habit_tile" />
-                    </GridLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                            <include android:id="@+id/habit_total" layout="@layout/item_habit_tile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                            <include android:id="@+id/habit_day" layout="@layout/item_habit_tile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                            <include android:id="@+id/habit_hour" layout="@layout/item_habit_tile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                            <include android:id="@+id/habit_place" layout="@layout/item_habit_tile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                        </LinearLayout>
+                    </LinearLayout>
 
                     <com.github.mikephil.charting.charts.BarChart
                         android:id="@+id/weekday_chart"
