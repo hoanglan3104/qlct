@@ -11,13 +11,13 @@ kiểm thử. Glossary dùng chung nằm ở đầu [`REQUIREMENTS.md`](REQUIREM
 
 ## Trạng thái (2026-10-20)
 
-**85/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
+**87/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
 42 unit test Android, 27 unit test Edge Function, 62 kiểm tra phân quyền database, 27 kiểm tra tích hợp
 Edge Function — xem [`TEST-CASES.md`](TEST-CASES.md).
 
 Việc còn lại **cần người làm** (không làm được bằng code trong repo): ảnh hóa đơn thật + chạy spike (P0.3,
-P0.4, P3.11), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6), kiểm tra trên nhiều máy và
-push / email thật (P9.2–P9.4), tag bản nộp (P9.6).
+P0.4, P3.11), Firebase / Brevo (P6.4, P6.6), kiểm tra trên nhiều máy và push / email thật (P9.2, P9.3), tag bản
+nộp (P9.6). Backend đã chạy trên Supabase thật (P1.1, P9.4).
 Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 
 ---
@@ -121,7 +121,8 @@ Mục tiêu: chốt những gì còn mở và **thử phần rủi ro nhất (đ
   ↳ **Cần người làm:** chụp ảnh hóa đơn / bill thật. Có sẵn mẫu nhãn `spike/ocr/labels.example.json`.
 - [ ] **P0.4** [BE] Script spike gọi OpenAI vision + Structured Outputs trên bộ ảnh, so 2 model (nhỏ /
   lớn). Ghi bảng: đúng / sai từng trường, thời gian, chi phí / ảnh.
-  ↳ **Cần người làm:** script `spike/ocr/run.mjs` đã có; cần key OpenAI + bộ ảnh P0.3 để chạy.
+  ↳ Script `spike/ocr/run.mjs` đã có (hỗ trợ `OPENAI_BASE_URL`). Đã thử 5 model qua 9router trên **một ảnh giả**:
+  `cx/gpt-5.6-luna` 5/5 trường, 2,4 s → đang dùng (DESIGN D6). **Cần người làm:** bộ ảnh thật P0.3 để chạy spike.
 - [x] **P0.5** [BE] Kiểm tra free tier Supabase hiện hành: `pg_cron`, database webhook, chính sách tạm
   dừng project, giới hạn Edge Function (DESIGN Mục 10).
   ↳ Theo tài liệu Supabase (2026-10-20): 500k lượt gọi function / tháng, 2 s CPU / 150 s mỗi request, tạm dừng
@@ -141,10 +142,12 @@ Mục tiêu: đăng nhập được, gọi được Supabase từ app, quyền �
 
 Backend:
 
-- [ ] **P1.1** [BE] Tạo Supabase project; khởi tạo thư mục `supabase/` bằng Supabase CLI; secret
+- [x] **P1.1** [BE] Tạo Supabase project; khởi tạo thư mục `supabase/` bằng Supabase CLI; secret
   `OPENAI_API_KEY`.
-  ↳ Local đã xong (`supabase/`). Deploy tự động: `npm run deploy:supabase` (tạo project, migration, Vault, secret,
-  function). **Cần người làm:** đăng ký supabase.com, `npx supabase login`, điền key vào `.env.production`.
+  ↳ 2026-10-20: `npm run deploy:supabase` tạo project `qlct` (Singapore, ref trong `supabase/.deploy.local.json`):
+  8 migration, cấu hình auth, Vault, 9 secret, 4 Edge Function. AI qua 9router (`OPENAI_BASE_URL`, DESIGN D6).
+  `scripts/smoke-cloud.mjs` đạt trên cloud với AI thật: quét hoá đơn, thông báo vượt ngân sách qua `pg_net`
+  (`dispatch-notification` 200), nhận xét tháng.
 - [x] **P1.2** [BE] Migration đầu: extension `unaccent`; bảng `profiles`, `ledgers`, `ledger_members`,
   `categories`, `transactions` (đủ cột `version`, `deleted_at`, `updated_at`), `transaction_revisions`;
   check constraint và index ở DESIGN 4.2.
@@ -384,9 +387,12 @@ App:
   ↳ Đã đo: khởi động nguội 2,3–2,6 s (NFR-2), quét key trong APK + git history (NFR-5), cuộn 2.000 giao dịch
   (NFR-3: giật 2,64 %, p95 14 ms; danh sách tải theo trang 200 dòng). **Còn:** máy API 26, tắt mạng, font scale
   1.3, dark mode. Android Lint: 0 lỗi `NewApi` (đã sửa thanh điều hướng trên Android 8.0).
-- [ ] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
+- [x] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
   và số dư OpenAI (R2, R3).
-  ↳ **Cần người làm** trước buổi demo (project thật, số dư OpenAI). Dữ liệu demo: `npm run deploy:supabase -- --seed-demo`.
+  ↳ 2026-10-20: dữ liệu demo đã nạp lên project thật (447 giao dịch, quỹ "Nhà mình"; mật khẩu demo riêng trong
+  `supabase/.deploy.local.json`), APK trỏ project thật ở `dist/qlct-cloud-debug.apk` (không commit). AI qua
+  9router nên không có số dư OpenAI để kiểm. **Trước buổi demo:** mở dashboard xem project chưa bị tạm dừng (R3),
+  chạy lại `scripts/smoke-cloud.mjs`.
 - [x] **P9.5** [DOC] Hoàn thiện báo cáo (ghép các sơ đồ đã vẽ ở từng phase), slide, quay video demo.
   ↳ Báo cáo: [`BAO-CAO.md`](BAO-CAO.md). Slide 12 trang (artifact riêng). Video 3 phút 31 giây quay trên Redmi Note 8
   với backend local (`demo-video/qlct-demo.mp4`, không đưa vào git): giao dịch, thêm khoản chi tự phân loại,

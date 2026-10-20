@@ -51,7 +51,8 @@ cp supabase/functions/.env.example supabase/functions/.env
 ```
 
 Sửa `supabase/functions/.env`: dev không có key OpenAI thì để `AI_PROVIDER=fake` (AI trả kết quả mẫu cố định);
-có key thì đặt `AI_PROVIDER=openai`, `OPENAI_API_KEY`, `OPENAI_MODEL_VISION`, `OPENAI_MODEL_TEXT`.
+có key thì đặt `AI_PROVIDER=openai`, `OPENAI_API_KEY`, `OPENAI_MODEL_VISION`, `OPENAI_MODEL_TEXT` (và `OPENAI_BASE_URL`
+nếu dùng endpoint tương thích OpenAI khác OpenAI, ví dụ router hoặc Gemini).
 
 ```bash
 npm run functions:serve
@@ -114,6 +115,13 @@ npm run test:all
 `test:integration` (gọi thật các Edge Function, cần `npm run functions:serve` với `AI_PROVIDER=fake` và đã
 `npm run db:seed-demo`).
 
+Kiểm tra trọn luồng trên project đã deploy, với AI thật (tạo một user tạm rồi xoá): quét ảnh hoá đơn, thông báo vượt
+ngân sách qua `pg_net`, nhận xét tháng:
+
+```bash
+SUPABASE_URL=... SUPABASE_ANON_KEY=... SUPABASE_SERVICE_ROLE_KEY=... npm run smoke:cloud -- <ảnh-hoá-đơn.jpg>
+```
+
 ## Spike đọc hóa đơn (PLAN Phase 0)
 
 1. Chụp ≥ 15 hóa đơn và ≥ 15 bill chuyển khoản, **che số tài khoản**, đặt vào `spike/ocr/images/`
@@ -146,7 +154,8 @@ Supabase local). Phần **bạn phải tự làm** là tài khoản và key:
    npm run deploy:supabase
    ```
 
-3. Điền `OPENAI_API_KEY` vào file đó. Tuỳ chọn: `FIREBASE_SERVICE_ACCOUNT` (push) và `EMAIL_PROVIDER=brevo` +
+3. Điền `OPENAI_API_KEY`, `OPENAI_MODEL_VISION`, `OPENAI_MODEL_TEXT` vào file đó (dùng endpoint khác OpenAI thì thêm
+   `OPENAI_BASE_URL`, phải truy cập được từ Internet vì Edge Function chạy trên cloud). Tuỳ chọn: `FIREBASE_SERVICE_ACCOUNT` (push) và `EMAIL_PROVIDER=brevo` +
    `BREVO_API_KEY`, `EMAIL_FROM` (email). Để trống thì push tắt, email chỉ ghi log.
 4. Chạy lại, thêm `--app` để ghi URL + anon key của project vào `local.properties` (giá trị local cũ được giữ lại
    dạng comment), rồi build lại app:

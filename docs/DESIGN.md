@@ -104,6 +104,14 @@ Sổ cá nhân và quỹ chung dùng **cùng một bảng** `ledgers`, phân bi�
 
 - Dùng API key OpenAI trả theo lượt của Tan, gọi thẳng `api.openai.com` bằng SDK chính thức `openai`
   (npm) trong Edge Function. Không qua proxy trung gian (9router…).
+- ✏️ **Cập nhật 2026-10-20 (Tan đổi quyết định):** bản demo trên Supabase thật gọi qua **9router** (endpoint
+  tương thích OpenAI) bằng secret `OPENAI_BASE_URL`; để trống thì vẫn là `api.openai.com`. Model đang dùng:
+  `cx/gpt-5.6-luna` đọc ảnh, `cx/gpt-6-luna` viết nhận xét — chọn trên một ảnh hoá đơn giả (5/5 trường đúng),
+  **chưa** chạy spike trên ảnh thật (PLAN P0.4). Các model GPT-5.4/5.5, GPT-6 sol/astra bị router từ chối.
+  - Router **bỏ qua `response_format`**, nên schema được ghi thêm vào prompt hệ thống (`withSchema`) và
+    `ai.ts` kiểm tra đủ khoá bắt buộc; thiếu khoá thì xử lý như JSON hỏng (thử lại 1 lần → 422).
+  - ⚠️ Endpoint router hiện là `http://` (không mã hoá): key router và ảnh hoá đơn đi qua mạng ở dạng rõ. Chấp
+    nhận cho bài tập lớn; dùng thật thì phải đặt router sau HTTPS.
 - Mọi lời gọi AI đi qua một module `_shared/ai.ts` với hai hàm `extractReceipt(image, kindHint)` và
   `writeInsight(stats)` — Edge Function không gọi SDK trực tiếp, để test được bằng bản giả (Mục 9).
 - Secrets ở Supabase: `OPENAI_API_KEY`, `OPENAI_MODEL_VISION` (đọc ảnh), `OPENAI_MODEL_TEXT` (viết

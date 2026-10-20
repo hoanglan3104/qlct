@@ -150,6 +150,20 @@ bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
 | NFR-8 | Cỡ chữ lớn không cắt chữ | Đã sửa màn "Khác" không cuộn được (thấy khi máy xoay ngang) | ⬜ chưa đổi font scale |
 | NFR-9 | Dark mode | Có `values-night/` | ⬜ chưa bật dark mode trên máy |
 
+## Trên Supabase thật (2026-10-20)
+
+`scripts/smoke-cloud.mjs`, project `qlct` (Singapore), AI qua 9router (`cx/gpt-5.6-luna` / `cx/gpt-6-luna`), ảnh
+hoá đơn giả 152.000 đ / 4 món:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Đăng ký không cần xác nhận email (config push) | ✅ |
+| Tải ảnh lên Storage (bucket riêng tư) | ✅ |
+| `extract-receipt` với AI thật | ✅ 10,1 s (F1.2 AC7 ≤ 15 s — mới đo 1 ảnh); tổng, ngày, giờ, cửa hàng, 4 món đều đúng |
+| Vượt ngân sách → thông báo → `pg_net` gọi `dispatch-notification` | ✅ HTTP 200 |
+| `monthly-insight` với AI thật | ✅ 3,9 s, qua kiểm tra số liệu |
+| Xoá tài khoản | ✅ |
+
 ## Kịch bản demo (PLAN Mục 6)
 
 | # | Kịch bản | Kết quả |
