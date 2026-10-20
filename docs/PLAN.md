@@ -11,13 +11,13 @@ kiểm thử. Glossary dùng chung nằm ở đầu [`REQUIREMENTS.md`](REQUIREM
 
 ## Trạng thái (2026-10-20)
 
-**83/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
+**85/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
 42 unit test Android, 27 unit test Edge Function, 62 kiểm tra phân quyền database, 27 kiểm tra tích hợp
 Edge Function — xem [`TEST-CASES.md`](TEST-CASES.md).
 
 Việc còn lại **cần người làm** (không làm được bằng code trong repo): ảnh hóa đơn thật + chạy spike (P0.3,
-P0.4, P3.11), trả lời Q1, Q3 (P0.6), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6), cửa hàng
-thật gần trường (P8.1), kiểm tra trên nhiều máy và push / email thật (P9.2–P9.4), tag bản nộp (P9.6).
+P0.4, P3.11), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6), kiểm tra trên nhiều máy và
+push / email thật (P9.2–P9.4), tag bản nộp (P9.6).
 Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 
 ---
@@ -30,7 +30,7 @@ Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 | ✅ A4 | App Android viết bằng **Java** + XML View (Tan, 2026-10-19 — DESIGN D1) | Không dùng Compose; không có SDK Supabase cho Java → tự gọi REST (DESIGN D11) |
 | ✅ A5 | Backend là **Supabase**; Edge Functions viết bằng TypeScript (Tan, 2026-10-19 — DESIGN D2) | |
 | ✅ A6 | AI dùng **OpenAI API** bằng key có sẵn của Tan, không qua 9router (Tan, 2026-10-19 — DESIGN D6) | Dịch vụ duy nhất tốn tiền → cần budget limit (R2) |
-| ⚠️ A3 | Danh sách 5 nhóm tính năng là **ý tưởng tự đề xuất**, không phải đề bài bắt buộc | Nếu là đề bài bắt buộc → không được cắt tính năng nào, chỉ được làm bản tối thiểu (Mục 3) |
+| ❌ A3 | Danh sách 5 nhóm tính năng là **ý tưởng tự đề xuất**, không phải đề bài bắt buộc | **Sai** — Q1 trả lời là đề bài bắt buộc (2026-10-20). Không cắt tính năng nào; app đã làm đủ 5 nhóm nên không phải đổi gì |
 
 ---
 
@@ -127,8 +127,8 @@ Mục tiêu: chốt những gì còn mở và **thử phần rủi ro nhất (đ
   ↳ Theo tài liệu Supabase (2026-10-20): 500k lượt gọi function / tháng, 2 s CPU / 150 s mỗi request, tạm dừng
   sau 1 tuần không dùng — ghi ở DESIGN Mục 10, thiết kế hiện tại nằm trong giới hạn. `pg_cron` / `pg_net` chạy
   được trên local; trên project thật, `db push` của `npm run deploy:supabase` sẽ báo lỗi nếu thiếu.
-- [ ] **P0.6** Trả lời Q1–Q3 (Mục 7).
-  ↳ **Cần Linh / giảng viên trả lời** Q1–Q3.
+- [x] **P0.6** Trả lời Q1–Q3 (Mục 7).
+  ↳ Q1: bắt buộc hết; Q3: không bắt buộc; Q2 theo mặc định (gộp F5.3 vào F2.1). Xem Mục 7.
 
 **Cổng đi tiếp:** model được chọn đạt số tiền đúng ≥ 90%, ngày đúng ≥ 85% (REQUIREMENTS F1.2 AC8).
 Không đạt → F1.2 vẫn làm, nhưng ghi rõ trong báo cáo là "AI gợi ý điền form", và đưa số đo vào phần
@@ -351,9 +351,10 @@ App:
 
 Backend:
 
-- [ ] **P8.1** [OPS] Dữ liệu mẫu: 5–10 cửa hàng thật gần trường (tên, toạ độ) + bảng giá ~30 sản phẩm
+- [x] **P8.1** [OPS] Dữ liệu mẫu: 5–10 cửa hàng thật gần trường (tên, toạ độ) + bảng giá ~30 sản phẩm
   phổ biến, `is_sample = true` (DoD 5).
-  ↳ `supabase/seed_sample_prices.sql`: 7 cửa hàng × 30 sản phẩm, tên và giá hư cấu, toạ độ quanh Cầu Giấy. **Còn (tuỳ chọn):** thay bằng cửa hàng thật gần trường.
+  ↳ `supabase/seed_sample_prices.sql`: 7 cửa hàng × 30 sản phẩm, tên và giá hư cấu, toạ độ quanh Cầu Giấy. Cửa hàng thật gần trường: đã chốt
+  không cần (2026-10-20), giữ dữ liệu mẫu có ghi rõ "(dữ liệu mẫu)".
 - [x] **P8.2** [BE] RPC `search_prices(query)`: khớp `normalized_name`, mỗi cửa hàng lấy giá mới nhất,
   cờ giá cũ > 90 ngày (F2.3 AC1, AC3).
 
@@ -444,8 +445,8 @@ Viết trước để biết phải làm tới đâu. Mỗi kịch bản là m�
 
 ## 7. Câu hỏi mở
 
-| Mã | Câu hỏi | Ai trả lời | Chặn việc gì |
-|---|---|---|---|
-| Q1 | Danh sách tính năng có phải đề bài bắt buộc của giảng viên không? (A3) | Linh / giảng viên | Thứ tự cắt ở Mục 5 |
-| Q2 | "Phân tích thói quen sinh hoạt" khác gì "phân tích thói quen mua sắm"? Không có yêu cầu riêng thì gộp F5.3 vào F2.1 | Linh | P7.10 |
-| Q3 | Môn học có bắt buộc kiến trúc (MVVM…) hoặc mẫu báo cáo riêng không? | Giảng viên | Cấu trúc báo cáo (P9.5) |
+| Mã | Câu hỏi | Ai trả lời | Chặn việc gì | Trả lời |
+|---|---|---|---|---|
+| Q1 | Danh sách tính năng có phải đề bài bắt buộc của giảng viên không? (A3) | Linh / giảng viên | Thứ tự cắt ở Mục 5 | ✅ Bắt buộc hết (2026-10-20) → không cắt tính năng; app đã có đủ 5 nhóm |
+| Q2 | "Phân tích thói quen sinh hoạt" khác gì "phân tích thói quen mua sắm"? Không có yêu cầu riêng thì gộp F5.3 vào F2.1 | Linh | P7.10 | Chưa có yêu cầu riêng → theo mặc định, gộp vào F2.1 |
+| Q3 | Môn học có bắt buộc kiến trúc (MVVM…) hoặc mẫu báo cáo riêng không? | Giảng viên | Cấu trúc báo cáo (P9.5) | ✅ Không bắt buộc (2026-10-20) → giữ MVVM và cấu trúc `BAO-CAO.md` |
