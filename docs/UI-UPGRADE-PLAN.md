@@ -127,11 +127,14 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 
 ### Phase U4 — Nếp AI
 
-- [ ] **U4.1** [FE] Màn **Nếp AI**: tiêu đề trạng thái tháng ("Chi tiêu vẫn trong tầm kiểm soát." / "…đang vượt…" chọn theo số liệu), 2 ô còn ngân sách + dự báo cuối tháng. Giữ dòng "mọi con số đã được đối chiếu" (F4.4).
-- [ ] **U4.2** [BE/FE] RPC `weekly_rhythm()` + test; thẻ **Nhịp chi 7 ngày** (cột theo ngày, câu giải thích ngày cao nhất) và thẻ **Cần chú ý** (danh mục tăng nhanh nhất so tuần trước, nút "Điều chỉnh" mở sheet ngân sách).
-- [ ] **U4.3** [FE] Thẻ "Gợi ý của Nếp" đánh số 01–03 từ `suggestions` của nhận xét tháng (F2.2) + "Xem và chỉnh ngân sách"; giữ khoản chi bất thường (F4.5) thành một thẻ riêng.
-- [ ] **U4.4** [FE/BE] **Hỏi nhanh** theo QU6: 3 chip "Tiết kiệm thêm?", "Xu hướng tháng này", "Chi tiêu bất thường" → câu trả lời dạng thẻ dựng từ RPC (không bịa số).
-- [ ] **U4.5** [FE] Thẻ **Tối ưu đi chợ** → màn đi chợ mới: giỏ hàng, thanh ưu tiên tiền ↔ thời gian, phương án + lộ trình đề xuất, dòng "Giá minh họa". `ShoppingOptimizer` thêm trọng số thời gian + unit test.
+- [x] **U4.1** [FE] Màn **Nếp AI**: tiêu đề trạng thái tháng ("Chi tiêu vẫn trong tầm kiểm soát." / "…đang vượt…" chọn theo số liệu), 2 ô còn ngân sách + dự báo cuối tháng. Giữ dòng "mọi con số đã được đối chiếu" (F4.4).
+- [x] **U4.2** [BE/FE] RPC `weekly_rhythm()` + test; thẻ **Nhịp chi 7 ngày** (cột theo ngày, câu giải thích ngày cao nhất) và thẻ **Cần chú ý** (danh mục tăng nhanh nhất so tuần trước, nút "Điều chỉnh" mở sheet ngân sách).
+  ↳ Migration `20261020000200_weekly_rhythm.sql` (đã lên cloud) + 3 check tích hợp (34/34). "Cần chú ý" chỉ hiện khi một danh mục tăng ≥ 20.000 đ và ≥ 15% so 7 ngày trước.
+- [x] **U4.3** [FE] Thẻ "Gợi ý của Nếp" đánh số 01–03 từ `suggestions` của nhận xét tháng (F2.2) + "Xem và chỉnh ngân sách"; giữ khoản chi bất thường (F4.5) thành một thẻ riêng.
+- [x] **U4.4** [FE/BE] **Hỏi nhanh** theo QU6: 3 chip "Tiết kiệm thêm?", "Xu hướng tháng này", "Chi tiêu bất thường" → câu trả lời dạng thẻ dựng từ RPC (không bịa số).
+  ↳ Tiết kiệm: 2 nhóm chi linh hoạt lớn nhất trong dự báo (bỏ khoản cố định có khoảng < 5%) × 10%; Xu hướng: tháng này theo nhịp so tháng trước + nhóm tăng nhanh; Bất thường: số khoản + khoản lớn nhất.
+- [x] **U4.5** [FE] Thẻ **Tối ưu đi chợ** → màn đi chợ mới: giỏ hàng, thanh ưu tiên tiền ↔ thời gian, phương án + lộ trình đề xuất, dòng "Giá minh họa". `ShoppingOptimizer` thêm trọng số thời gian + unit test.
+  ↳ Thanh trượt 0–100 → 1 phút = 0–2.000 đ (mặc định 600 đ); thay nút Rẻ nhất / Nhanh nhất. Giữ màn đi chợ hiện có (giỏ = danh sách món).
 
 **Xong khi:** F2.1, F2.2, F2.4, F2.5, F4.4, F4.5 vẫn pass; không câu trả lời nào có số không có trong RPC.
 
