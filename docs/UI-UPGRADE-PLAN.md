@@ -116,11 +116,12 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 
 ### Phase U3 — Báo cáo
 
-- [ ] **U3.1** [FE] Màn **Báo cáo**: chọn Ngày / Tuần / Tháng / Năm, thẻ dòng tiền (tổng chi, % so kỳ trước, cột thu / chi — giữ F4.1 AC2).
-- [ ] **U3.2** [FE] Cơ cấu danh mục (giữ chạm → danh sách giao dịch, F4.2 AC2) + nút "Gợi ý" sang Nếp AI.
-- [ ] **U3.3** [FE] **So sánh 6 tháng** (cột theo tháng, ghi % so tháng trước); giữ so sánh 2 tháng bất kỳ (F4.3) ở chế độ chi tiết.
-- [ ] **U3.4** [BE/FE] **Dự báo 3 tháng** (31/10, 30/11, 31/12) — mở rộng `forecast_next_month()` + dòng "Đây là ước tính, không phải cam kết"; test thuật toán mở rộng.
-- [ ] **U3.5** [FE] Thẻ nhận xét AI cuối màn + "Mở trợ lý Nếp".
+- [x] **U3.1** [FE] Màn **Báo cáo**: chọn Ngày / Tuần / Tháng / Năm, thẻ dòng tiền (tổng chi, % so kỳ trước, cột thu / chi — giữ F4.1 AC2).
+- [x] **U3.2** [FE] Cơ cấu danh mục (giữ chạm → danh sách giao dịch, F4.2 AC2) + nút "Gợi ý" sang Nếp AI.
+- [x] **U3.3** [FE] **So sánh 6 tháng** (cột theo tháng, ghi % so tháng trước); giữ so sánh 2 tháng bất kỳ (F4.3) ở chế độ chi tiết.
+- [x] **U3.4** [BE/FE] **Dự báo 3 tháng** (31/10, 30/11, 31/12) — mở rộng `forecast_next_month()` + dòng "Đây là ước tính, không phải cam kết"; test thuật toán mở rộng.
+  ↳ Migration `20261020000100_forecast_months.sql` (đã đẩy lên cloud): mốc 1 = tháng này theo nhịp chi (thấp nhất = số đã chi), mốc 2–3 = trung bình trượt 3–2–1, khoảng rộng theo √k. 4 check mới trong `test-functions.mjs` (31/31 đạt).
+- [x] **U3.5** [FE] Thẻ nhận xét AI cuối màn + "Mở trợ lý Nếp".
 
 **Xong khi:** F4.1–F4.3 vẫn pass test case; tổng trên biểu đồ khớp danh sách (F4.1 AC3).
 
