@@ -35,9 +35,9 @@
         <!-- API 26 chưa có windowLightNavigationBar: nút điều hướng luôn trắng nên giữ nền tối (NFR-1). -->
         <item name="android:navigationBarColor">@android:color/black</item>
 
-        <!-- Chữ: Be Vietnam Pro, cỡ theo sp để co giãn theo cỡ chữ hệ thống (NFR-8). -->
-        <item name="fontFamily">@font/be_vietnam_pro</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <!-- Chữ: Plus Jakarta Sans, số tiền lớn Outfit; cỡ theo sp để co giãn theo cỡ chữ hệ thống (NFR-8). -->
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="textAppearanceDisplaySmall">@style/TextAppearance.Qlct.Display</item>
         <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Qlct.Amount</item>
         <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Qlct.Headline</item>
@@ -70,86 +70,94 @@
 
     <!-- Kiểu chữ -->
     <style name="TextAppearance.Qlct.Display" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="fontFamily">@font/outfit_extrabold</item>
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
         <item name="android:textSize">30sp</item>
         <item name="android:letterSpacing">-0.02</item>
         <item name="lineHeight">36sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.Amount" parent="TextAppearance.Material3.HeadlineLarge">
-        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="fontFamily">@font/outfit_extrabold</item>
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
         <item name="android:textSize">40sp</item>
         <item name="android:letterSpacing">-0.02</item>
         <item name="lineHeight">48sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.Headline" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
         <item name="android:textSize">22sp</item>
         <item name="lineHeight">28sp</item>
     </style>
 
+    <!-- Số tiền cỡ vừa (dự báo, còn lại, tổng phương án): Outfit, chỉ dùng cho chuỗi số (DESIGN D15). -->
+    <style name="TextAppearance.Qlct.Number" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/outfit_bold</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="lineHeight">30sp</item>
+    </style>
+
     <style name="TextAppearance.Qlct.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
         <item name="android:textSize">20sp</item>
         <item name="lineHeight">26sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
-        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
         <item name="android:textSize">16sp</item>
         <item name="lineHeight">22sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
-        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:textSize">15sp</item>
         <item name="lineHeight">20sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
-        <item name="fontFamily">@font/be_vietnam_pro</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">16sp</item>
         <item name="lineHeight">23sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
-        <item name="fontFamily">@font/be_vietnam_pro</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">14sp</item>
         <item name="lineHeight">20sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.BodySmall" parent="TextAppearance.Material3.BodySmall">
-        <item name="fontFamily">@font/be_vietnam_pro</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">13sp</item>
         <item name="lineHeight">18sp</item>
         <item name="android:textColor">@color/text_2</item>
     </style>
 
     <style name="TextAppearance.Qlct.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
-        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:textSize">14sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
-        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:textSize">12sp</item>
     </style>
 
     <style name="TextAppearance.Qlct.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
-        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:textSize">11sp</item>
     </style>
 
@@ -159,8 +167,8 @@
     </style>
 
     <style name="TextAppearance.Qlct.RowAmount" parent="TextAppearance.Qlct.TitleSmall">
-        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
     </style>
 
     <style name="TextAppearance.Qlct.Caption" parent="TextAppearance.Qlct.BodySmall" />
@@ -168,7 +176,7 @@
     <!-- Hình dạng -->
     <style name="Shape.Qlct.Small" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
+        <item name="cornerSize">14dp</item>
     </style>
 
     <style name="Shape.Qlct.Medium" parent="">
@@ -195,7 +203,8 @@
     <style name="Qlct.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/surface</item>
         <item name="cardCornerRadius">20dp</item>
-        <item name="cardElevation">0dp</item>
+        <!-- Bóng đổ nhẹ (docs/ui-upgrade, biến card-shadow). Màu bóng xanh chỉ có từ API 28 nên dùng bóng mặc định. -->
+        <item name="cardElevation">2dp</item>
         <item name="contentPadding">16dp</item>
     </style>
 
@@ -214,7 +223,7 @@
         <item name="android:drawablePadding">8dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:textAppearance">@style/TextAppearance.Qlct.TitleSmall</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
         <item name="android:textColor">@color/text</item>
         <item name="drawableTint">@color/brand</item>
     </style>
@@ -222,7 +231,7 @@
     <style name="Qlct.VsLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:textColor">@color/text_2</item>
         <item name="android:textSize">11sp</item>
     </style>
@@ -230,9 +239,43 @@
     <style name="Qlct.VsValue" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
         <item name="android:maxLines">1</item>
         <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Ô thu / chi trong thẻ hero -->
+    <style name="Qlct.HeroBox" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_hero_inner</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+
+    <style name="Qlct.HeroBoxLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/on_hero_2</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Số tự co cỡ chữ để luôn đủ "… đ" trong ô hẹp (cỡ chữ lớn, số tiền dài). -->
+    <style name="Qlct.HeroBoxValue" parent="">
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">11sp</item>
+        <item name="autoSizeMaxTextSize">16sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/on_hero</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -242,7 +285,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:drawablePadding">4dp</item>
         <item name="android:gravity">center_vertical</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:textColor">@color/text_2</item>
         <item name="android:textSize">12sp</item>
         <item name="drawableTint">@color/text_2</item>
@@ -252,7 +295,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">2dp</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
         <item name="android:maxLines">1</item>
         <item name="android:textColor">@color/text</item>
         <item name="android:textSize">18sp</item>
@@ -261,7 +304,7 @@
     <style name="Qlct.TileDelta" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
         <item name="android:textColor">@color/text_2</item>
         <item name="android:textSize">11.5sp</item>
     </style>

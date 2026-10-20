@@ -2,14 +2,16 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/transactionsFragment">
+    app:startDestination="@id/homeFragment">
 
-    <!-- 5 tab chính -->
+    <!-- 5 tab chính (DESIGN D15): Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo. ID cũ giữ nguyên cho deep link. -->
+    <fragment android:id="@+id/homeFragment" android:name="vn.linhdo.qlct.ui.home.HomeFragment" android:label="Tổng quan" />
     <fragment android:id="@+id/transactionsFragment" android:name="vn.linhdo.qlct.ui.transaction.TransactionListFragment" android:label="Giao dịch" />
-    <fragment android:id="@+id/statsFragment" android:name="vn.linhdo.qlct.ui.stats.StatsFragment" android:label="Thống kê" />
-    <fragment android:id="@+id/insightFragment" android:name="vn.linhdo.qlct.ui.insight.InsightFragment" android:label="Phân tích" />
+    <fragment android:id="@+id/insightFragment" android:name="vn.linhdo.qlct.ui.insight.InsightFragment" android:label="Nếp AI" />
     <fragment android:id="@+id/fundFragment" android:name="vn.linhdo.qlct.ui.fund.FundFragment" android:label="Quỹ chung" />
-    <fragment android:id="@+id/moreFragment" android:name="vn.linhdo.qlct.ui.more.MoreFragment" android:label="Khác" />
+    <fragment android:id="@+id/statsFragment" android:name="vn.linhdo.qlct.ui.stats.StatsFragment" android:label="Báo cáo" />
+    <!-- Trang tài khoản (trước là tab "Khác"): mở từ lời chào trên đầu màn chính (QU4) -->
+    <fragment android:id="@+id/moreFragment" android:name="vn.linhdo.qlct.ui.more.MoreFragment" android:label="Tài khoản" />
 
     <!-- Danh sách giao dịch đã lọc: từ biểu đồ (F4.2 AC2) hoặc theo thành viên quỹ (F3.2 AC3) -->
     <fragment android:id="@+id/filteredTransactionsFragment" android:name="vn.linhdo.qlct.ui.transaction.TransactionListFragment" android:label="{title}">

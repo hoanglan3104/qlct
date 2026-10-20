@@ -34,7 +34,7 @@
             android:id="@+id/option_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/be_vietnam_pro_bold"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textSize="15sp" />
 
         <TextView

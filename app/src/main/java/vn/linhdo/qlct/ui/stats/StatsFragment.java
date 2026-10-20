@@ -289,7 +289,7 @@ public class StatsFragment extends Fragment {
             tv.setPadding(dp(4), dp(6), dp(4), dp(6));
             if (i > 0) tv.setGravity(Gravity.END);
             tv.setTextColor(ContextCompat.getColor(requireContext(), bold ? R.color.text : R.color.text));
-            if (bold) tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.be_vietnam_pro_bold));
+            if (bold) tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.plus_jakarta_sans_bold));
             if (i == 3 && colorRes != 0) tv.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
             tr.addView(tv);
         }

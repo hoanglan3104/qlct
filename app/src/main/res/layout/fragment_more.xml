@@ -33,7 +33,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_avatar"
-                    android:fontFamily="@font/be_vietnam_pro_bold"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
                     android:gravity="center"
                     android:textColor="@color/on_brand_container"
                     android:textSize="18sp" />

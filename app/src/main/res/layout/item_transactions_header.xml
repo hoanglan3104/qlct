@@ -14,19 +14,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        app:cardBackgroundColor="@color/hero"
+        app:cardBackgroundColor="@color/hero_mid"
         app:cardCornerRadius="24dp"
-        app:contentPadding="18dp">
+        app:cardElevation="6dp"
+        app:contentPadding="0dp"
+        android:outlineSpotShadowColor="@color/brand">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:background="@drawable/bg_hero"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
                 android:text="Số dư"
                 android:textColor="@color/on_hero_2"
                 android:textSize="12.5sp" />
@@ -73,9 +77,10 @@
 
                     <TextView
                         android:id="@+id/month_income"
-                        android:layout_width="wrap_content"
+                        style="@style/Qlct.HeroBoxValue"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/be_vietnam_pro_bold"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:maxLines="1"
                         android:textColor="@color/on_hero"
                         android:textSize="15sp" />
@@ -108,9 +113,10 @@
 
                     <TextView
                         android:id="@+id/month_expense"
-                        android:layout_width="wrap_content"
+                        style="@style/Qlct.HeroBoxValue"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/be_vietnam_pro_bold"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:maxLines="1"
                         android:textColor="@color/on_hero"
                         android:textSize="15sp" />
@@ -149,7 +155,7 @@
                     android:id="@+id/budget_percent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/be_vietnam_pro_semibold"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
                     android:textColor="@color/on_hero_2"
                     android:textSize="12.5sp" />
             </LinearLayout>
@@ -215,7 +221,7 @@
                 android:id="@+id/period_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/be_vietnam_pro_bold"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
                 android:textColor="@color/text"
                 android:textSize="15sp" />
 
@@ -223,7 +229,7 @@
                 android:id="@+id/period_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
                 android:textColor="@color/text_2"
                 android:textSize="11.5sp" />
         </LinearLayout>

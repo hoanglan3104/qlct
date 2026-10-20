@@ -14,7 +14,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:fontFamily="@font/be_vietnam_pro_bold"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
         android:textColor="@color/text_2"
         android:textSize="13sp" />
 
@@ -22,7 +22,7 @@
         android:id="@+id/day_total"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/be_vietnam_pro_semibold"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
         android:textColor="@color/text_2"
         android:textSize="13sp" />
 </LinearLayout>

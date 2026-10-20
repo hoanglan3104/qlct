@@ -17,7 +17,7 @@
             android:layout_height="24dp"
             android:background="@drawable/bg_avatar"
             android:backgroundTint="@color/brand"
-            android:fontFamily="@font/be_vietnam_pro_bold"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:textColor="@color/on_brand"
             android:textSize="12sp" />

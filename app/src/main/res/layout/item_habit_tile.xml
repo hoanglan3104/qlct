@@ -14,7 +14,7 @@
         android:id="@+id/label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/be_vietnam_pro_semibold"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
         android:textColor="@color/text_2"
         android:textSize="11sp" />
 
@@ -23,7 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ellipsize="end"
-        android:fontFamily="@font/be_vietnam_pro_bold"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
         android:maxLines="2"
         android:textColor="@color/text"
         android:textSize="14sp" />

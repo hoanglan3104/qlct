@@ -27,7 +27,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:fontFamily="@font/be_vietnam_pro_semibold"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
         android:gravity="center"
         android:textColor="@color/text"
         android:textSize="13sp" />

@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Token màu theo docs/ui-redesign (Material 3). Bản tối ở values-night/colors.xml. -->
+<!-- Token màu bộ Emerald theo docs/ui-upgrade (DESIGN D15). Bản tối tự dựng ở values-night/colors.xml (mockup không có). -->
 <resources>
-    <color name="brand">#0F8A5F</color>
+    <color name="brand">#059669</color>
     <color name="on_brand">#FFFFFF</color>
-    <color name="brand_container">#CDEFDD</color>
-    <color name="on_brand_container">#00311F</color>
+    <color name="brand_container">#D1FAE5</color>
+    <color name="on_brand_container">#064E3B</color>
 
     <!-- Thẻ số dư -->
-    <color name="hero">#0B5E41</color>
+    <color name="hero">#064E3B</color>
     <color name="on_hero">#FFFFFF</color>
-    <color name="on_hero_2">#B9E6D0</color>
-    <color name="hero_inner">#17FFFFFF</color>
-    <color name="danger_on_hero">#FF8A80</color>
+    <color name="on_hero_2">#A7F3D0</color>
+    <color name="hero_inner">#1FFFFFFF</color>
+    <color name="danger_on_hero">#FDA4AF</color>
 
     <!-- Tầng nền: bg < surface (thẻ) < surface_2 < surface_3 -->
-    <color name="background">#F4F7F4</color>
+    <color name="background">#F4F8F6</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_2">#EDF2EE</color>
-    <color name="surface_3">#E3EAE5</color>
-    <color name="outline">#D3DDD6</color>
-    <color name="text">#14201A</color>
-    <color name="text_2">#56645C</color>
-    <color name="text_3">#7C8A82</color>
+    <color name="surface_2">#E8F3EE</color>
+    <color name="surface_3">#DFEBE5</color>
+    <color name="outline">#DFEBE5</color>
+    <color name="text">#0C1C16</color>
+    <color name="text_2">#5E776D</color>
+    <color name="text_3">#86A095</color>
 
-    <color name="income">#13804A</color>
-    <color name="warn">#9A5B00</color>
-    <color name="warn_bg">#FFF0D2</color>
-    <color name="near">#E39A1F</color>
-    <color name="danger">#C62828</color>
-    <color name="danger_bg">#FDE4E1</color>
-    <color name="info">#1565C0</color>
-    <color name="snackbar_bg">#26302A</color>
-    <color name="snackbar_text">#EAF1EC</color>
-    <color name="snackbar_action">#7FE0B1</color>
+    <color name="income">#047857</color>
+    <color name="warn">#B45309</color>
+    <color name="warn_bg">#FEF3C7</color>
+    <color name="near">#D97706</color>
+    <color name="danger">#E11D48</color>
+    <color name="danger_bg">#FFE4E6</color>
+    <color name="info">#0284C7</color>
+    <color name="snackbar_bg">#0C1C16</color>
+    <color name="snackbar_text">#E8F3EE</color>
+    <color name="snackbar_action">#6EE7B7</color>
 
     <!-- Màu danh mục -->
     <color name="c_food">#E2742F</color>
@@ -48,20 +48,27 @@
     <color name="c_other">#7C8A82</color>
 
     <!-- Tên cũ, giữ để code hiện có không đổi. Khoản chi không còn tô đỏ: đỏ chỉ để cảnh báo. -->
-    <color name="secondary">#4C6358</color>
-    <color name="secondary_container">#EDF2EE</color>
-    <color name="tertiary">#1565C0</color>
-    <color name="surface_variant">#E3EAE5</color>
-    <color name="on_surface">#14201A</color>
-    <color name="on_surface_variant">#56645C</color>
-    <color name="error">#C62828</color>
-    <color name="money_out">#14201A</color>
-    <color name="money_in">#13804A</color>
-    <color name="money_contribution">#1565C0</color>
-    <color name="warning_bg">#FFF0D2</color>
-    <color name="warning_fg">#9A5B00</color>
-    <color name="chart_income">#13804A</color>
-    <color name="chart_expense">#0F8A5F</color>
-    <color name="chart_idle">#E3EAE5</color>
-    <color name="ic_launcher_background">#0F8A5F</color>
+    <color name="secondary">#2A3D34</color>
+    <color name="secondary_container">#E8F3EE</color>
+    <color name="tertiary">#0284C7</color>
+    <color name="surface_variant">#DFEBE5</color>
+    <color name="on_surface">#0C1C16</color>
+    <color name="on_surface_variant">#5E776D</color>
+    <color name="error">#E11D48</color>
+    <color name="money_out">#0C1C16</color>
+    <color name="money_in">#047857</color>
+    <color name="money_contribution">#0284C7</color>
+    <color name="warning_bg">#FEF3C7</color>
+    <color name="warning_fg">#B45309</color>
+    <color name="chart_income">#047857</color>
+    <color name="chart_expense">#059669</color>
+    <color name="chart_idle">#DFEBE5</color>
+    <color name="ic_launcher_background">#059669</color>
+    <color name="hero_start">#02261D</color>
+    <color name="hero_mid">#064E3B</color>
+    <color name="hero_end">#047857</color>
+    <color name="hero_glow">#6134D399</color>
+    <color name="outline_strong">#C4DBCF</color>
+    <color name="info_bg">#E0F2FE</color>
+    <color name="card_shadow">#1F059669</color>
 </resources>

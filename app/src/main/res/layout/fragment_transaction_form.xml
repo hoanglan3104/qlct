@@ -64,7 +64,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:fontFamily="@font/be_vietnam_pro_semibold"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
                 android:gravity="center"
                 android:text="Số tiền"
                 android:textColor="@color/text_2"
@@ -144,7 +144,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_marginTop="4dp"
-                android:fontFamily="@font/be_vietnam_pro_semibold"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
                 android:textColor="@color/brand"
                 android:textSize="12sp" />
 

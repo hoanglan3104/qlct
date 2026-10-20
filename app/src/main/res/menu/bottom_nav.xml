@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 5 tab (DESIGN D15). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment" android:icon="@drawable/ic_home" android:title="Tổng quan" />
     <item android:id="@+id/transactionsFragment" android:icon="@drawable/ic_receipt_long" android:title="Giao dịch" />
-    <item android:id="@+id/statsFragment" android:icon="@drawable/ic_chart" android:title="Thống kê" />
-    <item android:id="@+id/insightFragment" android:icon="@drawable/ic_auto_awesome" android:title="Phân tích" />
+    <item android:id="@+id/insightFragment" android:icon="@drawable/ic_auto_awesome" android:title="Nếp AI" />
     <item android:id="@+id/fundFragment" android:icon="@drawable/ic_group" android:title="Quỹ chung" />
-    <item android:id="@+id/moreFragment" android:icon="@drawable/ic_more" android:title="Khác" />
+    <item android:id="@+id/statsFragment" android:icon="@drawable/ic_bar_chart" android:title="Báo cáo" />
 </menu>

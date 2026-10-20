@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thẻ hero (docs/ui-upgrade): gradient 135° + quầng sáng góc trên phải. Gradient tĩnh, không blur (rủi ro RU2). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <gradient
+                android:angle="315"
+                android:centerColor="@color/hero_mid"
+                android:endColor="@color/hero_end"
+                android:startColor="@color/hero_start"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <gradient
+                android:centerX="0.86"
+                android:centerY="0.16"
+                android:endColor="#0034D399"
+                android:gradientRadius="62%p"
+                android:startColor="@color/hero_glow"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

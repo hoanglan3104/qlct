@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#5DD6A0</color>
-    <color name="on_brand">#00391F</color>
-    <color name="brand_container">#0F4D35</color>
-    <color name="on_brand_container">#C6F1DB</color>
+    <color name="brand">#34D399</color>
+    <color name="on_brand">#022C22</color>
+    <color name="brand_container">#064E3B</color>
+    <color name="on_brand_container">#D1FAE5</color>
 
-    <color name="hero">#12382A</color>
-    <color name="on_hero">#E9F7EF</color>
-    <color name="on_hero_2">#8FCBAE</color>
-    <color name="hero_inner">#17FFFFFF</color>
-    <color name="danger_on_hero">#FF8A80</color>
+    <color name="hero">#064E3B</color>
+    <color name="on_hero">#ECFDF5</color>
+    <color name="on_hero_2">#86EFAC</color>
+    <color name="hero_inner">#1AFFFFFF</color>
+    <color name="danger_on_hero">#FDA4AF</color>
 
-    <color name="background">#0E1411</color>
-    <color name="surface">#161D19</color>
-    <color name="surface_2">#1D2621</color>
-    <color name="surface_3">#26302A</color>
-    <color name="outline">#2E3A33</color>
-    <color name="text">#E3EAE5</color>
-    <color name="text_2">#A7B4AC</color>
-    <color name="text_3">#7F8D85</color>
+    <color name="background">#07130F</color>
+    <color name="surface">#0E1D17</color>
+    <color name="surface_2">#14261F</color>
+    <color name="surface_3">#1B3129</color>
+    <color name="outline">#23392F</color>
+    <color name="text">#E6F2EC</color>
+    <color name="text_2">#9CB5AA</color>
+    <color name="text_3">#6F8A7F</color>
 
-    <color name="income">#6FDB9C</color>
-    <color name="warn">#F4B860</color>
-    <color name="warn_bg">#3A2C10</color>
-    <color name="near">#F4B860</color>
-    <color name="danger">#FF8A80</color>
-    <color name="danger_bg">#3D1715</color>
-    <color name="info">#8EC3FF</color>
-    <color name="snackbar_bg">#E3EAE5</color>
-    <color name="snackbar_text">#14201A</color>
-    <color name="snackbar_action">#0F8A5F</color>
+    <color name="income">#6EE7B7</color>
+    <color name="warn">#FBBF24</color>
+    <color name="warn_bg">#3A2A08</color>
+    <color name="near">#FBBF24</color>
+    <color name="danger">#FB7185</color>
+    <color name="danger_bg">#3F1520</color>
+    <color name="info">#7DD3FC</color>
+    <color name="snackbar_bg">#E6F2EC</color>
+    <color name="snackbar_text">#0C1C16</color>
+    <color name="snackbar_action">#047857</color>
 
     <color name="c_food">#F29A5C</color>
     <color name="c_move">#6FA8EE</color>
@@ -43,19 +43,26 @@
     <color name="c_income">#6FDB9C</color>
     <color name="c_other">#7F8D85</color>
 
-    <color name="secondary">#B3CCBE</color>
-    <color name="secondary_container">#1D2621</color>
-    <color name="tertiary">#8EC3FF</color>
-    <color name="surface_variant">#26302A</color>
-    <color name="on_surface">#E3EAE5</color>
-    <color name="on_surface_variant">#A7B4AC</color>
-    <color name="error">#FF8A80</color>
-    <color name="money_out">#E3EAE5</color>
-    <color name="money_in">#6FDB9C</color>
-    <color name="money_contribution">#8EC3FF</color>
-    <color name="warning_bg">#3A2C10</color>
-    <color name="warning_fg">#F4B860</color>
-    <color name="chart_income">#6FDB9C</color>
-    <color name="chart_expense">#5DD6A0</color>
-    <color name="chart_idle">#26302A</color>
+    <color name="secondary">#B6CFC3</color>
+    <color name="secondary_container">#14261F</color>
+    <color name="tertiary">#7DD3FC</color>
+    <color name="surface_variant">#1B3129</color>
+    <color name="on_surface">#E6F2EC</color>
+    <color name="on_surface_variant">#9CB5AA</color>
+    <color name="error">#FB7185</color>
+    <color name="money_out">#E6F2EC</color>
+    <color name="money_in">#6EE7B7</color>
+    <color name="money_contribution">#7DD3FC</color>
+    <color name="warning_bg">#3A2A08</color>
+    <color name="warning_fg">#FBBF24</color>
+    <color name="chart_income">#6EE7B7</color>
+    <color name="chart_expense">#34D399</color>
+    <color name="chart_idle">#23392F</color>
+    <color name="hero_start">#011A14</color>
+    <color name="hero_mid">#053D2F</color>
+    <color name="hero_end">#065F46</color>
+    <color name="hero_glow">#4D34D399</color>
+    <color name="outline_strong">#2F4A3E</color>
+    <color name="info_bg">#0C2A3A</color>
+    <color name="card_shadow">#00000000</color>
 </resources>

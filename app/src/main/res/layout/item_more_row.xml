@@ -51,7 +51,7 @@
         android:layout_marginStart="8dp"
         android:background="@drawable/bg_pill"
         android:backgroundTint="@color/danger"
-        android:fontFamily="@font/be_vietnam_pro_bold"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
         android:minWidth="22dp"
         android:gravity="center"
         android:paddingHorizontal="6dp"

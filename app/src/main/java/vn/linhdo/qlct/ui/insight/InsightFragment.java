@@ -112,7 +112,7 @@ public class InsightFragment extends Fragment {
         b.insight.setText(in.content);
         Ui.visible(b.insightSource, true);
         b.insightSource.setText("ai".equals(in.source)
-                ? "Viết bởi AI · mọi con số đã được đối chiếu với số liệu thống kê"
+                ? "Viết bởi Nếp AI · mọi con số đã được đối chiếu với số liệu thống kê"
                 : "Tóm tắt tự động từ số liệu thống kê");
         if (in.suggestions == null) return;
         for (Insight.Suggestion s : in.suggestions) {

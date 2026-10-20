@@ -50,15 +50,22 @@ public class MainActivity extends AppCompatActivity {
     private static final Set<Integer> TOP_LEVEL = new HashSet<>();
 
     static {
+        TOP_LEVEL.add(R.id.homeFragment);
         TOP_LEVEL.add(R.id.transactionsFragment);
-        TOP_LEVEL.add(R.id.statsFragment);
         TOP_LEVEL.add(R.id.insightFragment);
         TOP_LEVEL.add(R.id.fundFragment);
-        TOP_LEVEL.add(R.id.moreFragment);
+        TOP_LEVEL.add(R.id.statsFragment);
     }
 
     @Inject
     PushRegistrar push;
+    @Inject
+    vn.linhdo.qlct.data.repo.ProfileRepository profiles;
+    @Inject
+    vn.linhdo.qlct.core.AppExecutors executors;
+
+    /** Tên hiển thị cho lời chào "Chào …" (tải một lần, lỗi mạng thì chào chung). */
+    private String displayName;
 
     private ActivityMainBinding b;
     private MainViewModel vm;
@@ -116,15 +123,14 @@ public class MainActivity extends AppCompatActivity {
             return ViewCompat.onApplyWindowInsets(v, insets);
         });
 
-        b.ledgerChip.setOnClickListener(v -> showLedgerPicker());
+        b.ledgerLine.setOnClickListener(v -> showLedgerPicker());
+        b.greeting.setOnClickListener(v -> nav.navigate(R.id.moreFragment));
+        loadDisplayName();
 
         vm.current().observe(this, ledger -> {
             if (nav.getCurrentDestination() != null) updateTitle(nav.getCurrentDestination());
         });
         vm.unread().observe(this, count -> {
-            BadgeDrawable badge = b.bottomNav.getOrCreateBadge(R.id.moreFragment);
-            badge.setVisible(count != null && count > 0);
-            if (count != null) badge.setNumber(count);
             attachToolbarBadge();
         });
         vm.message().observe(this, e -> {
@@ -173,6 +179,11 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /** Chuyển sang một tab chính như khi bấm thanh điều hướng (từ nút trong màn Tổng quan). */
+    public void selectTab(int destinationId) {
+        b.bottomNav.setSelectedItemId(destinationId);
+    }
+
     /** Thanh tab chỉ hiện ở 5 màn chính và khi bàn phím đóng. */
     private void updateBottomNav() {
         Ui.visible(b.bottomNav, onTopLevel && !imeVisible);
@@ -181,15 +192,32 @@ public class MainActivity extends AppCompatActivity {
     /** Màn chính: nút chọn sổ thay cho tiêu đề (docs/ui-redesign "Giao dịch"); màn con: tiêu đề của màn. */
     private void updateTitle(NavDestination destination) {
         boolean top = TOP_LEVEL.contains(destination.getId());
-        Ui.visible(b.ledgerChip, top);
+        Ui.visible(b.topHeader, top);
         b.toolbar.setSubtitle(null);
         if (top) {
             Ledger l = vm.current().getValue();
             b.toolbar.setTitle("");
-            b.ledgerName.setText(l == null ? getString(R.string.app_name) : l.name);
-            b.ledgerHint.setText(l != null && l.isShared() ? (l.isOwner() ? "Quỹ chung · chủ quỹ" : "Quỹ chung") : "Đổi sổ / quỹ");
-            b.ledgerIcon.setImageResource(l != null && l.isShared() ? R.drawable.ic_group : R.drawable.ic_person);
+            java.time.LocalDate today = vn.linhdo.qlct.core.DateUtils.today();
+            String day = vn.linhdo.qlct.core.DateUtils.weekday(today.getDayOfWeek()) + ", "
+                    + String.format(java.util.Locale.ROOT, "%02d/%02d", today.getDayOfMonth(), today.getMonthValue());
+            b.ledgerLine.setText((l == null ? getString(R.string.app_name) : l.name) + " · " + day);
+            b.greeting.setText(displayName == null ? "Xin chào" : "Chào " + displayName);
         }
+    }
+
+    private void loadDisplayName() {
+        executors.io(() -> {
+            try {
+                vn.linhdo.qlct.data.model.Profile p = profiles.me(false);
+                String name = p == null || p.displayName == null || p.displayName.trim().isEmpty() ? null : p.displayName.trim();
+                executors.main(() -> {
+                    displayName = name;
+                    if (b != null && nav.getCurrentDestination() != null) updateTitle(nav.getCurrentDestination());
+                });
+            } catch (vn.linhdo.qlct.core.ApiException ignored) {
+                // Lỗi mạng: giữ lời chào chung.
+            }
+        });
     }
 
     /** Số thông báo chưa đọc trên icon chuông (chỉ có ở màn chính). */

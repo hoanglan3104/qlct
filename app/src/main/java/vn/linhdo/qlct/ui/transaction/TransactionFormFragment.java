@@ -149,7 +149,9 @@ public class TransactionFormFragment extends Fragment {
         vm.saved().observe(getViewLifecycleOwner(), e -> {
             if (e.take() == null) return;
             if (!vm.isEdit() && !"manual".equals(vm.source())) {
-                NavHostFragment.findNavController(this).popBackStack(R.id.transactionsFragment, false);
+                // Về màn chính đã mở luồng quét (Tổng quan hoặc Giao dịch).
+                androidx.navigation.NavController nc = NavHostFragment.findNavController(this);
+                if (!nc.popBackStack(R.id.transactionsFragment, false)) nc.popBackStack(R.id.homeFragment, false);
             } else {
                 NavHostFragment.findNavController(this).navigateUp();
             }
