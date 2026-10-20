@@ -1,0 +1,22 @@
+{
+  "name": "qlct",
+  "private": true,
+  "description": "Tooling cho backend Supabase và script kiểm thử của app QLCT",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:seed-demo": "node scripts/seed-demo.mjs",
+    "functions:serve": "supabase functions serve --env-file supabase/functions/.env",
+    "test:rls": "node scripts/test-rls.mjs",
+    "test:functions": "deno test --allow-env --allow-read supabase/functions/",
+    "spike:ocr": "node spike/ocr/run.mjs",
+    "test:integration": "node scripts/test-functions.mjs",
+    "test:all": "npm run test:functions && npm run test:rls && npm run test:integration",
+    "check:functions": "deno check --node-modules-dir=none supabase/functions/*/index.ts"
+  },
+  "devDependencies": {
+    "deno": "^2.9.6",
+    "supabase": "^2.121.0"
+  }
+}

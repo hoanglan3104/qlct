@@ -1,0 +1,31 @@
+# Node / tooling
+node_modules/
+
+# Supabase
+supabase/.branches
+supabase/.temp
+supabase/functions/.env
+supabase/functions/.env.production
+supabase/.env
+
+# Android
+*.iml
+.gradle/
+/local.properties
+/app/local.properties
+.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+app/google-services.json
+
+# Spike: ảnh thật và kết quả có thể chứa thông tin cá nhân
+spike/ocr/images/
+spike/ocr/results/

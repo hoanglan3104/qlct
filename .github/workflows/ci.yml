@@ -1,0 +1,74 @@
+# CI cho bài tập lớn (PLAN P1.12): mỗi push / PR chạy test và build APK debug.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: App Android — unit test + APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Cấu hình build (không có secret thật)
+        run: |
+          echo "SUPABASE_URL=${{ vars.SUPABASE_URL || 'http://127.0.0.1:54321' }}" >> local.properties
+          echo "SUPABASE_ANON_KEY=${{ vars.SUPABASE_ANON_KEY || '' }}" >> local.properties
+      - run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qlct-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-test-results
+          path: app/build/test-results/
+
+  functions:
+    name: Edge Function — unit test (Deno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:functions
+
+  database:
+    name: Supabase local — RLS, trigger, function
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Khởi động Supabase local (migration + seed)
+        run: npx supabase start -x imgproxy,vector,logflare,supavisor,studio
+      - run: npm run test:rls
+      - name: Chạy Edge Function với AI giả
+        run: |
+          cp supabase/functions/.env.example supabase/functions/.env
+          sed -i 's/^AI_PROVIDER=.*/AI_PROVIDER=fake/' supabase/functions/.env
+          nohup npx supabase functions serve --env-file supabase/functions/.env > functions.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:54321/functions/v1/cleanup-attachments && break; sleep 2; done
+      - run: npm run db:seed-demo
+      - run: npm run test:integration
+      - if: failure()
+        run: cat functions.log || true
