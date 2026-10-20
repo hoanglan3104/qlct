@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="12dp"
-    app:strokeColor="@color/brand"
+    app:strokeColor="?attr/q_brand"
     app:strokeWidth="1.5dp">
 
     <LinearLayout
@@ -19,19 +19,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill"
-            android:backgroundTint="@color/brand_container"
+            android:backgroundTint="?attr/q_brand_container"
             android:paddingHorizontal="8dp"
             android:paddingVertical="2dp"
             android:text="Tốt nhất"
             android:textAppearance="?attr/textAppearanceLabelMedium"
-            android:textColor="@color/on_brand_container" />
+            android:textColor="?attr/q_on_brand_container" />
 
         <TextView
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:textColor="@color/text_2"
+            android:textColor="?attr/q_text_2"
             android:textSize="13sp" />
 
         <TextView
@@ -39,13 +39,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.Qlct.Number"
-            android:textColor="@color/text" />
+            android:textColor="?attr/q_text" />
 
         <TextView
             android:id="@+id/totals"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_2"
+            android:textColor="?attr/q_text_2"
             android:textSize="12.5sp" />
 
         <LinearLayout

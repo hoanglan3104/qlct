@@ -30,12 +30,12 @@ public final class Ui {
         view.setText(Money.signed(t.amount, t.isIncoming()));
         int color = Transaction.EXPENSE.equals(t.type) ? R.color.money_out
                 : Transaction.CONTRIBUTION.equals(t.type) ? R.color.money_contribution : R.color.money_in;
-        view.setTextColor(ContextCompat.getColor(view.getContext(), color));
+        view.setTextColor(Palette.color(view.getContext(), color));
     }
 
     public static void balance(TextView view, long balance) {
         view.setText(Money.format(balance));
-        view.setTextColor(ContextCompat.getColor(view.getContext(), balance < 0 ? R.color.money_out : R.color.money_in));
+        view.setTextColor(Palette.color(view.getContext(), balance < 0 ? R.color.money_out : R.color.money_in));
     }
 
     public static void confirm(Context context, String title, String message, String positive, Runnable onConfirm) {
@@ -110,7 +110,7 @@ public final class Ui {
 
     /** Ô icon danh mục: icon màu danh mục trên nền cùng màu 15%. Danh mục tự tạo → chữ cái đầu. */
     public static void categoryTile(android.widget.ImageView icon, TextView letter, vn.linhdo.qlct.data.model.Category c) {
-        int color = ContextCompat.getColor(icon.getContext(), categoryColor(c));
+        int color = Palette.color(icon.getContext(), categoryColor(c));
         android.content.res.ColorStateList soft = android.content.res.ColorStateList.valueOf((color & 0x00FFFFFF) | 0x26000000);
         int res = categoryIcon(c);
         visible(icon, res != 0);

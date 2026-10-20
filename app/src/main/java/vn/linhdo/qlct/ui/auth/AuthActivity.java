@@ -25,6 +25,7 @@ public class AuthActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        vn.linhdo.qlct.ui.common.Palette.apply(this);
         super.onCreate(savedInstanceState);
         if (auth.isSignedIn()) {
             openMain();

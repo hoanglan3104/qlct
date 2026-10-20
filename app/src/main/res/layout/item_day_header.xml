@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:fontFamily="@font/plus_jakarta_sans_bold"
-        android:textColor="@color/text_2"
+        android:textColor="?attr/q_text_2"
         android:textSize="13sp" />
 
     <TextView
@@ -23,6 +23,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_semibold"
-        android:textColor="@color/text_2"
+        android:textColor="?attr/q_text_2"
         android:textSize="13sp" />
 </LinearLayout>

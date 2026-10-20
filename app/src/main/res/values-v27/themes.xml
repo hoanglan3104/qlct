@@ -2,7 +2,7 @@
 <resources>
     <!-- Từ API 27 đổi được màu nút điều hướng: thanh điều hướng cùng màu nền, nút tối ở chế độ sáng. -->
     <style name="Theme.Qlct" parent="Base.Theme.Qlct">
-        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">?attr/q_surface</item>
         <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
     </style>
 </resources>

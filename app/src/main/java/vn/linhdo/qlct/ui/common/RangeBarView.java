@@ -26,11 +26,11 @@ public class RangeBarView extends View {
 
     public RangeBarView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        int primary = ContextCompat.getColor(context, R.color.brand);
-        track.setColor(ContextCompat.getColor(context, R.color.surface_3));
+        int primary = Palette.color(context, R.color.brand);
+        track.setColor(Palette.color(context, R.color.surface_3));
         span.setColor((primary & 0x00FFFFFF) | 0x59000000);
         dot.setColor(primary);
-        ring.setColor(ContextCompat.getColor(context, R.color.surface));
+        ring.setColor(Palette.color(context, R.color.surface));
         setContentDescription("Khoảng dự báo");
     }
 

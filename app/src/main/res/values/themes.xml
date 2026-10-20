@@ -1,36 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Material 3 DayNight: tự theo chế độ sáng / tối của hệ thống (NFR-9). Token: docs/ui-redesign. -->
-    <style name="Base.Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/brand</item>
-        <item name="colorOnPrimary">@color/on_brand</item>
-        <item name="colorPrimaryContainer">@color/brand_container</item>
-        <item name="colorOnPrimaryContainer">@color/on_brand_container</item>
+    <!-- Lớp nền theo API: values-v29 tắt ép tối của hệ thống (MIUI đảo màu nút trắng, chip trên nền tối). -->
+    <style name="Platform.Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <style name="Base.Theme.Qlct" parent="Platform.Theme.Qlct">
+        <item name="colorPrimary">?attr/q_brand</item>
+        <item name="colorOnPrimary">?attr/q_on_brand</item>
+        <item name="colorPrimaryContainer">?attr/q_brand_container</item>
+        <item name="colorOnPrimaryContainer">?attr/q_on_brand_container</item>
         <!-- Chip đang chọn, chỉ báo thanh điều hướng: dùng primary container như mockup. -->
-        <item name="colorSecondary">@color/secondary</item>
-        <item name="colorSecondaryContainer">@color/brand_container</item>
-        <item name="colorOnSecondaryContainer">@color/on_brand_container</item>
+        <item name="colorSecondary">?attr/q_secondary</item>
+        <item name="colorSecondaryContainer">?attr/q_brand_container</item>
+        <item name="colorOnSecondaryContainer">?attr/q_on_brand_container</item>
         <item name="colorTertiary">@color/info</item>
         <item name="colorError">@color/danger</item>
         <item name="colorErrorContainer">@color/danger_bg</item>
-        <item name="android:colorBackground">@color/background</item>
-        <item name="colorOnBackground">@color/text</item>
-        <item name="colorSurface">@color/background</item>
-        <item name="colorOnSurface">@color/text</item>
-        <item name="colorSurfaceVariant">@color/surface_2</item>
-        <item name="colorOnSurfaceVariant">@color/text_2</item>
-        <item name="colorSurfaceContainerLowest">@color/surface</item>
-        <item name="colorSurfaceContainerLow">@color/surface</item>
-        <item name="colorSurfaceContainer">@color/surface</item>
-        <item name="colorSurfaceContainerHigh">@color/surface</item>
-        <item name="colorSurfaceContainerHighest">@color/surface_2</item>
-        <item name="colorOutline">@color/outline</item>
-        <item name="colorOutlineVariant">@color/outline</item>
-        <item name="colorSurfaceInverse">@color/snackbar_bg</item>
-        <item name="colorOnSurfaceInverse">@color/snackbar_text</item>
-        <item name="colorPrimaryInverse">@color/snackbar_action</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:colorBackground">?attr/q_background</item>
+        <item name="colorOnBackground">?attr/q_text</item>
+        <item name="colorSurface">?attr/q_background</item>
+        <item name="colorOnSurface">?attr/q_text</item>
+        <item name="colorSurfaceVariant">?attr/q_surface_2</item>
+        <item name="colorOnSurfaceVariant">?attr/q_text_2</item>
+        <item name="colorSurfaceContainerLowest">?attr/q_surface</item>
+        <item name="colorSurfaceContainerLow">?attr/q_surface</item>
+        <item name="colorSurfaceContainer">?attr/q_surface</item>
+        <item name="colorSurfaceContainerHigh">?attr/q_surface</item>
+        <item name="colorSurfaceContainerHighest">?attr/q_surface_2</item>
+        <item name="colorOutline">?attr/q_outline</item>
+        <item name="colorOutlineVariant">?attr/q_outline</item>
+        <item name="colorSurfaceInverse">?attr/q_snackbar_bg</item>
+        <item name="colorOnSurfaceInverse">?attr/q_snackbar_text</item>
+        <item name="colorPrimaryInverse">?attr/q_snackbar_action</item>
+        <item name="android:windowBackground">?attr/q_background</item>
+        <item name="android:statusBarColor">?attr/q_background</item>
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
         <!-- API 26 chưa có windowLightNavigationBar: nút điều hướng luôn trắng nên giữ nền tối (NFR-1). -->
         <item name="android:navigationBarColor">@android:color/black</item>
@@ -64,9 +67,122 @@
         <item name="chipStyle">@style/Qlct.Chip</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Qlct.BottomSheet</item>
         <item name="materialButtonStyle">@style/Qlct.Button</item>
+
+        <!-- Bộ màu mặc định Emerald; Theme.Qlct.Indigo / .Sage ghi đè (Palette). -->
+        <item name="q_brand">@color/brand</item>
+        <item name="q_on_brand">@color/on_brand</item>
+        <item name="q_brand_container">@color/brand_container</item>
+        <item name="q_on_brand_container">@color/on_brand_container</item>
+        <item name="q_hero">@color/hero</item>
+        <item name="q_on_hero_2">@color/on_hero_2</item>
+        <item name="q_background">@color/background</item>
+        <item name="q_surface">@color/surface</item>
+        <item name="q_surface_2">@color/surface_2</item>
+        <item name="q_surface_3">@color/surface_3</item>
+        <item name="q_outline">@color/outline</item>
+        <item name="q_outline_strong">@color/outline_strong</item>
+        <item name="q_text">@color/text</item>
+        <item name="q_text_2">@color/text_2</item>
+        <item name="q_text_3">@color/text_3</item>
+        <item name="q_income">@color/income</item>
+        <item name="q_money_in">@color/money_in</item>
+        <item name="q_money_out">@color/money_out</item>
+        <item name="q_snackbar_bg">@color/snackbar_bg</item>
+        <item name="q_snackbar_text">@color/snackbar_text</item>
+        <item name="q_snackbar_action">@color/snackbar_action</item>
+        <item name="q_secondary">@color/secondary</item>
+        <item name="q_secondary_container">@color/secondary_container</item>
+        <item name="q_surface_variant">@color/surface_variant</item>
+        <item name="q_on_surface">@color/on_surface</item>
+        <item name="q_on_surface_variant">@color/on_surface_variant</item>
+        <item name="q_chart_income">@color/chart_income</item>
+        <item name="q_chart_expense">@color/chart_expense</item>
+        <item name="q_chart_idle">@color/chart_idle</item>
+        <item name="q_hero_start">@color/hero_start</item>
+        <item name="q_hero_mid">@color/hero_mid</item>
+        <item name="q_hero_end">@color/hero_end</item>
+        <item name="q_hero_glow">@color/hero_glow</item>
+        <item name="q_card_shadow">@color/card_shadow</item>
     </style>
 
     <style name="Theme.Qlct" parent="Base.Theme.Qlct" />
+
+    <!-- Modern Indigo & Mint (U6.1) -->
+    <style name="Theme.Qlct.Indigo" parent="Theme.Qlct">
+        <item name="q_brand">@color/indigo_brand</item>
+        <item name="q_on_brand">@color/indigo_on_brand</item>
+        <item name="q_brand_container">@color/indigo_brand_container</item>
+        <item name="q_on_brand_container">@color/indigo_on_brand_container</item>
+        <item name="q_hero">@color/indigo_hero</item>
+        <item name="q_on_hero_2">@color/indigo_on_hero_2</item>
+        <item name="q_background">@color/indigo_background</item>
+        <item name="q_surface">@color/indigo_surface</item>
+        <item name="q_surface_2">@color/indigo_surface_2</item>
+        <item name="q_surface_3">@color/indigo_surface_3</item>
+        <item name="q_outline">@color/indigo_outline</item>
+        <item name="q_outline_strong">@color/indigo_outline_strong</item>
+        <item name="q_text">@color/indigo_text</item>
+        <item name="q_text_2">@color/indigo_text_2</item>
+        <item name="q_text_3">@color/indigo_text_3</item>
+        <item name="q_income">@color/indigo_income</item>
+        <item name="q_money_in">@color/indigo_money_in</item>
+        <item name="q_money_out">@color/indigo_money_out</item>
+        <item name="q_snackbar_bg">@color/indigo_snackbar_bg</item>
+        <item name="q_snackbar_text">@color/indigo_snackbar_text</item>
+        <item name="q_snackbar_action">@color/indigo_snackbar_action</item>
+        <item name="q_secondary">@color/indigo_secondary</item>
+        <item name="q_secondary_container">@color/indigo_secondary_container</item>
+        <item name="q_surface_variant">@color/indigo_surface_variant</item>
+        <item name="q_on_surface">@color/indigo_on_surface</item>
+        <item name="q_on_surface_variant">@color/indigo_on_surface_variant</item>
+        <item name="q_chart_income">@color/indigo_chart_income</item>
+        <item name="q_chart_expense">@color/indigo_chart_expense</item>
+        <item name="q_chart_idle">@color/indigo_chart_idle</item>
+        <item name="q_hero_start">@color/indigo_hero_start</item>
+        <item name="q_hero_mid">@color/indigo_hero_mid</item>
+        <item name="q_hero_end">@color/indigo_hero_end</item>
+        <item name="q_hero_glow">@color/indigo_hero_glow</item>
+        <item name="q_card_shadow">@color/indigo_card_shadow</item>
+    </style>
+
+    <!-- Luxury Minimalist Sage (U6.1) -->
+    <style name="Theme.Qlct.Sage" parent="Theme.Qlct">
+        <item name="q_brand">@color/sage_brand</item>
+        <item name="q_on_brand">@color/sage_on_brand</item>
+        <item name="q_brand_container">@color/sage_brand_container</item>
+        <item name="q_on_brand_container">@color/sage_on_brand_container</item>
+        <item name="q_hero">@color/sage_hero</item>
+        <item name="q_on_hero_2">@color/sage_on_hero_2</item>
+        <item name="q_background">@color/sage_background</item>
+        <item name="q_surface">@color/sage_surface</item>
+        <item name="q_surface_2">@color/sage_surface_2</item>
+        <item name="q_surface_3">@color/sage_surface_3</item>
+        <item name="q_outline">@color/sage_outline</item>
+        <item name="q_outline_strong">@color/sage_outline_strong</item>
+        <item name="q_text">@color/sage_text</item>
+        <item name="q_text_2">@color/sage_text_2</item>
+        <item name="q_text_3">@color/sage_text_3</item>
+        <item name="q_income">@color/sage_income</item>
+        <item name="q_money_in">@color/sage_money_in</item>
+        <item name="q_money_out">@color/sage_money_out</item>
+        <item name="q_snackbar_bg">@color/sage_snackbar_bg</item>
+        <item name="q_snackbar_text">@color/sage_snackbar_text</item>
+        <item name="q_snackbar_action">@color/sage_snackbar_action</item>
+        <item name="q_secondary">@color/sage_secondary</item>
+        <item name="q_secondary_container">@color/sage_secondary_container</item>
+        <item name="q_surface_variant">@color/sage_surface_variant</item>
+        <item name="q_on_surface">@color/sage_on_surface</item>
+        <item name="q_on_surface_variant">@color/sage_on_surface_variant</item>
+        <item name="q_chart_income">@color/sage_chart_income</item>
+        <item name="q_chart_expense">@color/sage_chart_expense</item>
+        <item name="q_chart_idle">@color/sage_chart_idle</item>
+        <item name="q_hero_start">@color/sage_hero_start</item>
+        <item name="q_hero_mid">@color/sage_hero_mid</item>
+        <item name="q_hero_end">@color/sage_hero_end</item>
+        <item name="q_hero_glow">@color/sage_hero_glow</item>
+        <item name="q_card_shadow">@color/sage_card_shadow</item>
+    </style>
+
 
     <!-- Kiểu chữ -->
     <style name="TextAppearance.Qlct.Display" parent="TextAppearance.Material3.DisplaySmall">
@@ -140,7 +256,7 @@
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">13sp</item>
         <item name="lineHeight">18sp</item>
-        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textColor">?attr/q_text_2</item>
     </style>
 
     <style name="TextAppearance.Qlct.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
@@ -163,7 +279,7 @@
 
     <!-- Dòng giao dịch: tên 15 / 600, phụ 13 / 400, số tiền 15 / 700 -->
     <style name="TextAppearance.Qlct.RowTitle" parent="TextAppearance.Qlct.TitleSmall">
-        <item name="android:textColor">@color/text</item>
+        <item name="android:textColor">?attr/q_text</item>
     </style>
 
     <style name="TextAppearance.Qlct.RowAmount" parent="TextAppearance.Qlct.TitleSmall">
@@ -201,7 +317,7 @@
 
     <!-- Thành phần -->
     <style name="Qlct.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardBackgroundColor">?attr/q_surface</item>
         <item name="cardCornerRadius">20dp</item>
         <!-- Bóng đổ nhẹ (docs/ui-upgrade, biến card-shadow). Màu bóng xanh chỉ có từ API 28 nên dùng bóng mặc định. -->
         <item name="cardElevation">2dp</item>
@@ -224,15 +340,15 @@
         <item name="android:gravity">center_vertical</item>
         <item name="android:textAppearance">@style/TextAppearance.Qlct.TitleSmall</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
-        <item name="android:textColor">@color/text</item>
-        <item name="drawableTint">@color/brand</item>
+        <item name="android:textColor">?attr/q_text</item>
+        <item name="drawableTint">?attr/q_brand</item>
     </style>
 
     <style name="Qlct.VsLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
-        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textColor">?attr/q_text_2</item>
         <item name="android:textSize">11sp</item>
     </style>
 
@@ -241,7 +357,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/outfit_extrabold</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/text</item>
+        <item name="android:textColor">?attr/q_text</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -262,7 +378,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/on_hero_2</item>
+        <item name="android:textColor">?attr/q_on_hero_2</item>
         <item name="android:textSize">12sp</item>
     </style>
 
@@ -291,7 +407,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/bg_option</item>
-        <item name="android:backgroundTint">@color/surface</item>
+        <item name="android:backgroundTint">?attr/q_surface</item>
         <item name="android:orientation">vertical</item>
         <item name="android:paddingStart">12dp</item>
         <item name="android:paddingEnd">12dp</item>
@@ -308,7 +424,7 @@
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:fontFamily">@font/outfit_bold</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/text</item>
+        <item name="android:textColor">?attr/q_text</item>
     </style>
 
     <!-- Nhãn nhỏ viết hoa trên tiêu đề thẻ ("6 THÁNG GẦN ĐÂY", "DỰ BÁO") -->
@@ -317,7 +433,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
         <item name="android:letterSpacing">0.06</item>
-        <item name="android:textColor">@color/brand</item>
+        <item name="android:textColor">?attr/q_brand</item>
         <item name="android:textSize">11sp</item>
     </style>
 
@@ -328,9 +444,9 @@
         <item name="android:drawablePadding">4dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
-        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textColor">?attr/q_text_2</item>
         <item name="android:textSize">12sp</item>
-        <item name="drawableTint">@color/text_2</item>
+        <item name="drawableTint">?attr/q_text_2</item>
     </style>
 
     <style name="Qlct.TileValue" parent="">
@@ -339,7 +455,7 @@
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:fontFamily">@font/outfit_extrabold</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/text</item>
+        <item name="android:textColor">?attr/q_text</item>
         <item name="android:textSize">18sp</item>
     </style>
 
@@ -347,7 +463,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
-        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textColor">?attr/q_text_2</item>
         <item name="android:textSize">11.5sp</item>
     </style>
 
@@ -357,31 +473,31 @@
         <item name="android:layout_marginTop">16dp</item>
         <item name="android:layout_marginBottom">4dp</item>
         <item name="android:textAppearance">@style/TextAppearance.Qlct.LabelLarge</item>
-        <item name="android:textColor">@color/text_2</item>
+        <item name="android:textColor">?attr/q_text_2</item>
     </style>
 
     <style name="Qlct.BottomNav" parent="Widget.Material3.BottomNavigationView">
-        <item name="backgroundTint">@color/surface</item>
+        <item name="backgroundTint">?attr/q_surface</item>
         <item name="itemTextAppearanceActive">@style/TextAppearance.Qlct.LabelMedium</item>
         <item name="itemTextAppearanceInactive">@style/TextAppearance.Qlct.LabelMedium</item>
     </style>
 
     <style name="Qlct.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxBackgroundColor">?attr/q_surface</item>
         <item name="boxCornerRadiusTopStart">16dp</item>
         <item name="boxCornerRadiusTopEnd">16dp</item>
         <item name="boxCornerRadiusBottomStart">16dp</item>
         <item name="boxCornerRadiusBottomEnd">16dp</item>
-        <item name="boxStrokeColor">@color/text_3</item>
+        <item name="boxStrokeColor">?attr/q_text_3</item>
     </style>
 
     <style name="Qlct.TextField.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxBackgroundColor">?attr/q_surface</item>
         <item name="boxCornerRadiusTopStart">16dp</item>
         <item name="boxCornerRadiusTopEnd">16dp</item>
         <item name="boxCornerRadiusBottomStart">16dp</item>
         <item name="boxCornerRadiusBottomEnd">16dp</item>
-        <item name="boxStrokeColor">@color/text_3</item>
+        <item name="boxStrokeColor">?attr/q_text_3</item>
     </style>
 
     <style name="Qlct.Chip" parent="Widget.Material3.Chip.Filter">
@@ -398,9 +514,9 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="chipCornerRadius">10dp</item>
-        <item name="chipBackgroundColor">@color/surface</item>
-        <item name="chipStrokeColor">@color/outline</item>
-        <item name="android:textColor">@color/text</item>
+        <item name="chipBackgroundColor">?attr/q_surface</item>
+        <item name="chipStrokeColor">?attr/q_outline</item>
+        <item name="android:textColor">?attr/q_text</item>
     </style>
 
     <!-- Nút trong nhóm Chi / Thu / Đóng góp -->
@@ -414,7 +530,7 @@
         <item name="android:maxLines">1</item>
         <item name="backgroundTint">@color/segment_bg</item>
         <item name="android:textColor">@color/segment_text</item>
-        <item name="strokeColor">@color/outline</item>
+        <item name="strokeColor">?attr/q_outline</item>
     </style>
 
     <style name="Qlct.Button" parent="Widget.Material3.Button">
@@ -426,6 +542,6 @@
     </style>
 
     <style name="Qlct.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@color/surface</item>
+        <item name="backgroundTint">?attr/q_surface</item>
     </style>
 </resources>

@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Money;
@@ -592,9 +593,9 @@ public class TransactionFormFragment extends Fragment {
         b.amountLayout.setError(f.amount == null || f.amount <= 0 ? "Nhập số tiền" : null);
         if (f.categoryId == null) {
             b.categoryHint.setText("Chọn danh mục");
-            b.categoryHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.danger));
+            b.categoryHint.setTextColor(Palette.color(requireContext(), R.color.danger));
         } else {
-            b.categoryHint.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand));
+            b.categoryHint.setTextColor(Palette.color(requireContext(), R.color.brand));
         }
         if (b.storeLocation.getVisibility() == View.VISIBLE && b.storeLocation.isChecked() && hasLocationPermission()) {
             saveWithLocation(f);

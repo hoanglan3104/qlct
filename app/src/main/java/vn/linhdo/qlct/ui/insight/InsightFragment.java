@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Money;
@@ -138,7 +139,7 @@ public class InsightFragment extends Fragment {
             num.setText(String.format(java.util.Locale.ROOT, "%02d", n));
             num.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.outfit_bold));
             num.setTextSize(16);
-            num.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand));
+            num.setTextColor(Palette.color(requireContext(), R.color.brand));
             row.addView(num, new LinearLayout.LayoutParams(dp(32), LinearLayout.LayoutParams.WRAP_CONTENT));
             LinearLayout col = new LinearLayout(requireContext());
             col.setOrientation(LinearLayout.VERTICAL);
@@ -148,7 +149,7 @@ public class InsightFragment extends Fragment {
             sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, sb.length(), 0);
             sb.append("\n").append(s.reason);
             text.setText(sb);
-            text.setTextColor(ContextCompat.getColor(requireContext(), R.color.text));
+            text.setTextColor(Palette.color(requireContext(), R.color.text));
             text.setTextSize(13);
             col.addView(text);
             if (vm.canApplyBudget()) {
@@ -175,7 +176,7 @@ public class InsightFragment extends Fragment {
             none.title.setText("Không có khoản chi bất thường");
             none.title.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check_circle, 0, 0, 0);
             androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(none.title,
-                    android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.brand)));
+                    android.content.res.ColorStateList.valueOf(Palette.color(requireContext(), R.color.brand)));
             none.what.setText("Mọi khoản chi trong tháng đều trong thói quen thường ngày.");
             Ui.visible((View) none.thisAmount.getParent().getParent(), false);
             none.card.setClickable(false);
@@ -273,7 +274,7 @@ public class InsightFragment extends Fragment {
         BarDataSet set = new BarDataSet(entries, "Chi theo thứ");
         // Một màu nhấn cho ngày chi nhiều nhất, các ngày khác trung tính.
         List<Integer> colors = new ArrayList<>();
-        for (int i = 0; i < 7; i++) colors.add(ContextCompat.getColor(requireContext(), i == top ? R.color.chart_expense : R.color.chart_idle));
+        for (int i = 0; i < 7; i++) colors.add(Palette.color(requireContext(), i == top ? R.color.chart_expense : R.color.chart_idle));
         set.setColors(colors);
         set.setDrawValues(false);
         b.weekdayChart.setData(new BarData(set));
@@ -298,7 +299,7 @@ public class InsightFragment extends Fragment {
             long left = st.budget - st.spent;
             b.tileLeftLabel.setText(left >= 0 ? "Còn ngân sách" : "Đã vượt ngân sách");
             b.tileLeft.setText(Money.format(Math.abs(left)));
-            b.tileLeft.setTextColor(ContextCompat.getColor(requireContext(), left >= 0 ? R.color.text : R.color.danger));
+            b.tileLeft.setTextColor(Palette.color(requireContext(), left >= 0 ? R.color.text : R.color.danger));
             long diff = st.budget - st.projected;
             if (current) {
                 b.statusTitle.setText(diff >= 0 ? "Chi tiêu vẫn trong tầm kiểm soát." : "Chi tiêu đang vượt nhịp ngân sách.");
@@ -311,7 +312,7 @@ public class InsightFragment extends Fragment {
         } else {
             b.tileLeftLabel.setText("Ngân sách");
             b.tileLeft.setText("Chưa đặt");
-            b.tileLeft.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            b.tileLeft.setTextColor(Palette.color(requireContext(), R.color.text_2));
             b.statusTitle.setText((current ? "Tháng này đến nay chi " : "Tháng này chi ") + Money.format(st.monthExpense) + ".");
             b.statusBody.setText(current ? "Đặt ngân sách để Nếp báo khi nào chi tiêu sắp vượt mức." : "");
         }
@@ -353,7 +354,7 @@ public class InsightFragment extends Fragment {
             }
             BarDataSet set = new BarDataSet(entries, "Chi theo ngày");
             List<Integer> colors = new ArrayList<>();
-            for (int i = 0; i < days.size(); i++) colors.add(ContextCompat.getColor(requireContext(), i == top ? R.color.chart_expense : R.color.chart_idle));
+            for (int i = 0; i < days.size(); i++) colors.add(Palette.color(requireContext(), i == top ? R.color.chart_expense : R.color.chart_idle));
             set.setColors(colors);
             set.setDrawValues(false);
             BarData data = new BarData(set);

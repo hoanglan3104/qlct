@@ -23,9 +23,9 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical">
 
-                <ImageButton android:id="@+id/prev" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng trước" android:src="@drawable/ic_chevron_left" app:tint="@color/text" />
-                <TextView android:id="@+id/month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="@font/plus_jakarta_sans_bold" android:gravity="center" android:textColor="@color/text" android:textSize="15sp" />
-                <ImageButton android:id="@+id/next" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng sau" android:src="@drawable/ic_chevron_right" app:tint="@color/text" />
+                <ImageButton android:id="@+id/prev" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng trước" android:src="@drawable/ic_chevron_left" app:tint="?attr/q_text" />
+                <TextView android:id="@+id/month" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="@font/plus_jakarta_sans_bold" android:gravity="center" android:textColor="?attr/q_text" android:textSize="15sp" />
+                <ImageButton android:id="@+id/next" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tháng sau" android:src="@drawable/ic_chevron_right" app:tint="?attr/q_text" />
             </LinearLayout>
 
             <!-- Trạng thái tháng (U4.1): tiêu đề chọn theo số liệu + 2 ô -->
@@ -41,7 +41,7 @@
                 android:layout_marginHorizontal="4dp"
                 android:layout_marginTop="2dp"
                 android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:textColor="@color/text"
+                android:textColor="?attr/q_text"
                 android:textSize="22sp" />
 
             <TextView
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="4dp"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_2"
+                android:textColor="?attr/q_text_2"
                 android:textSize="13.5sp" />
 
             <LinearLayout
@@ -107,7 +107,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:lineSpacingExtra="2dp"
-                        android:textColor="@color/text"
+                        android:textColor="?attr/q_text"
                         android:textSize="14sp" />
 
                     <TextView
@@ -118,10 +118,10 @@
                         android:drawablePadding="4dp"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
                         android:gravity="center_vertical"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:textSize="11.5sp"
                         app:drawableStartCompat="@drawable/ic_check_circle_small"
-                        app:drawableTint="@color/brand" />
+                        app:drawableTint="?attr/q_brand" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -158,11 +158,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_pill"
-                            android:backgroundTint="@color/surface_2"
+                            android:backgroundTint="?attr/q_surface_2"
                             android:fontFamily="@font/plus_jakarta_sans_bold"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="2dp"
-                            android:textColor="@color/text_2"
+                            android:textColor="?attr/q_text_2"
                             android:textSize="11.5sp" />
                     </LinearLayout>
 
@@ -177,7 +177,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -208,14 +208,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="@color/text" />
+                        android:textColor="?attr/q_text" />
 
                     <TextView
                         android:id="@+id/attention_body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -250,7 +250,7 @@
                         android:importantForAccessibility="no"
                         android:padding="10dp"
                         android:src="@drawable/ic_cart"
-                        app:tint="@color/on_brand_container" />
+                        app:tint="?attr/q_on_brand_container" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -279,7 +279,7 @@
                         android:layout_height="24dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_3" />
+                        app:tint="?attr/q_text_3" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -366,10 +366,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_banner"
-                        android:backgroundTint="@color/surface_2"
+                        android:backgroundTint="?attr/q_surface_2"
                         android:padding="12dp"
                         android:text="Chọn một câu hỏi để Nếp trả lời từ số liệu của tháng."
-                        android:textColor="@color/text"
+                        android:textColor="?attr/q_text"
                         android:textSize="13.5sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -397,7 +397,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:textAppearance="@style/TextAppearance.Qlct.Number"
-                        android:textColor="@color/text" />
+                        android:textColor="?attr/q_text" />
 
                     <vn.linhdo.qlct.ui.common.RangeBarView
                         android:id="@+id/forecast_range"
@@ -410,7 +410,7 @@
                         android:id="@+id/forecast_range_label"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:textSize="12sp" />
 
                     <LinearLayout
@@ -444,7 +444,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:visibility="gone" />
 
                     <LinearLayout

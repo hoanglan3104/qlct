@@ -16,10 +16,10 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:background="@drawable/bg_avatar"
-            android:backgroundTint="@color/brand"
+            android:backgroundTint="?attr/q_brand"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
-            android:textColor="@color/on_brand"
+            android:textColor="?attr/q_on_brand"
             android:textSize="12sp" />
 
         <View
@@ -28,7 +28,7 @@
             android:layout_height="0dp"
             android:layout_marginVertical="2dp"
             android:layout_weight="1"
-            android:background="@color/outline" />
+            android:background="?attr/q_outline" />
     </LinearLayout>
 
     <LinearLayout
@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.Qlct.RowAmount"
-                android:textColor="@color/text" />
+                android:textColor="?attr/q_text" />
         </LinearLayout>
 
         <TextView
@@ -65,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:lineSpacingExtra="2dp"
-            android:textColor="@color/text_2"
+            android:textColor="?attr/q_text_2"
             android:textSize="12.5sp" />
     </LinearLayout>
 </LinearLayout>

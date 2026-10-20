@@ -53,7 +53,7 @@ public final class Charts {
         chart.getAxisLeft().setTextColor(text);
         chart.getAxisLeft().setAxisMinimum(0f);
         chart.getAxisLeft().setValueFormatter(MONEY_AXIS);
-        chart.getAxisLeft().setGridColor(ContextCompat.getColor(c, R.color.surface_variant));
+        chart.getAxisLeft().setGridColor(Palette.color(c, R.color.surface_variant));
         XAxis x = chart.getXAxis();
         x.setPosition(XAxis.XAxisPosition.BOTTOM);
         x.setTextColor(text);

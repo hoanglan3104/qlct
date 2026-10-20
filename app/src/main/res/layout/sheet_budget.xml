@@ -49,7 +49,7 @@
         android:layout_marginTop="12dp"
         android:gravity="center"
         android:text="Hạn mức mỗi tháng"
-        android:textColor="@color/text_2"
+        android:textColor="?attr/q_text_2"
         android:textSize="12.5sp" />
 
     <EditText
@@ -62,7 +62,7 @@
         android:importantForAutofill="no"
         android:inputType="number"
         android:textAppearance="?attr/textAppearanceHeadlineLarge"
-        android:textColorHint="@color/text_3" />
+        android:textColorHint="?attr/q_text_3" />
 
     <com.google.android.material.chip.ChipGroup
         android:layout_width="wrap_content"

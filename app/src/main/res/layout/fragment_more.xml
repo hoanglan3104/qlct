@@ -35,7 +35,7 @@
                     android:background="@drawable/bg_avatar"
                     android:fontFamily="@font/plus_jakarta_sans_bold"
                     android:gravity="center"
-                    android:textColor="@color/on_brand_container"
+                    android:textColor="?attr/q_on_brand_container"
                     android:textSize="18sp" />
 
                 <LinearLayout
@@ -63,7 +63,7 @@
                     android:layout_height="24dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_3" />
+                    app:tint="?attr/q_text_3" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

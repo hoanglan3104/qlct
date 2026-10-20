@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màu đổi theo bộ giao diện (U6.1): layout / drawable dùng ?attr/q_*, Java dùng Palette.color(). -->
+<resources>
+    <attr name="q_brand" format="color" />
+    <attr name="q_on_brand" format="color" />
+    <attr name="q_brand_container" format="color" />
+    <attr name="q_on_brand_container" format="color" />
+    <attr name="q_hero" format="color" />
+    <attr name="q_on_hero_2" format="color" />
+    <attr name="q_background" format="color" />
+    <attr name="q_surface" format="color" />
+    <attr name="q_surface_2" format="color" />
+    <attr name="q_surface_3" format="color" />
+    <attr name="q_outline" format="color" />
+    <attr name="q_outline_strong" format="color" />
+    <attr name="q_text" format="color" />
+    <attr name="q_text_2" format="color" />
+    <attr name="q_text_3" format="color" />
+    <attr name="q_income" format="color" />
+    <attr name="q_money_in" format="color" />
+    <attr name="q_money_out" format="color" />
+    <attr name="q_snackbar_bg" format="color" />
+    <attr name="q_snackbar_text" format="color" />
+    <attr name="q_snackbar_action" format="color" />
+    <attr name="q_secondary" format="color" />
+    <attr name="q_secondary_container" format="color" />
+    <attr name="q_surface_variant" format="color" />
+    <attr name="q_on_surface" format="color" />
+    <attr name="q_on_surface_variant" format="color" />
+    <attr name="q_chart_income" format="color" />
+    <attr name="q_chart_expense" format="color" />
+    <attr name="q_chart_idle" format="color" />
+    <attr name="q_hero_start" format="color" />
+    <attr name="q_hero_mid" format="color" />
+    <attr name="q_hero_end" format="color" />
+    <attr name="q_hero_glow" format="color" />
+    <attr name="q_card_shadow" format="color" />
+</resources>

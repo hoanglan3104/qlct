@@ -59,13 +59,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.Qlct.RowAmount"
-                android:textColor="@color/text" />
+                android:textColor="?attr/q_text" />
 
             <TextView
                 android:id="@+id/detail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_2"
+                android:textColor="?attr/q_text_2"
                 android:textSize="11.5sp" />
         </LinearLayout>
     </LinearLayout>
@@ -77,7 +77,7 @@
         android:layout_marginStart="52dp"
         android:layout_marginTop="4dp"
         android:max="100"
-        app:trackColor="@color/surface_3"
+        app:trackColor="?attr/q_surface_3"
         app:trackCornerRadius="6dp"
         app:trackThickness="6dp" />
 </LinearLayout>

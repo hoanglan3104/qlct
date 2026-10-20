@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Locale;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Money;
@@ -175,7 +176,7 @@ public class StatsFragment extends Fragment {
         incomeSet.setDrawValues(false);
         expenseSet = new BarDataSet(exp, "Chi");
         expenseSet.setDrawValues(false);
-        expenseSet.setValueTextColor(ContextCompat.getColor(requireContext(), R.color.brand));
+        expenseSet.setValueTextColor(Palette.color(requireContext(), R.color.brand));
         expenseSet.setValueFormatter(Charts.MONEY_AXIS);
         BarData data = new BarData(incomeSet, expenseSet);
         float groupSpace = 0.2f;
@@ -207,9 +208,9 @@ public class StatsFragment extends Fragment {
     /** Cột trung tính; nhóm đang chọn: thu xanh lá, chi màu thương hiệu kèm số tiền. */
     private void colorBars(int selected) {
         if (incomeSet == null || expenseSet == null || b == null) return;
-        int idle = ContextCompat.getColor(requireContext(), R.color.chart_idle);
-        int inc = ContextCompat.getColor(requireContext(), R.color.chart_income);
-        int exp = ContextCompat.getColor(requireContext(), R.color.chart_expense);
+        int idle = Palette.color(requireContext(), R.color.chart_idle);
+        int inc = Palette.color(requireContext(), R.color.chart_income);
+        int exp = Palette.color(requireContext(), R.color.chart_expense);
         List<Integer> ic = new ArrayList<>();
         List<Integer> ec = new ArrayList<>();
         for (int i = 0; i < incomeSet.getEntryCount(); i++) {
@@ -245,7 +246,7 @@ public class StatsFragment extends Fragment {
             PeriodStat p = list.get(i);
             entries.add(new BarEntry(i, p.expense));
             labels.add("T" + LocalDate.parse(p.bucket.substring(0, 10)).getMonthValue());
-            colors.add(ContextCompat.getColor(requireContext(), i == list.size() - 1 ? R.color.chart_expense : R.color.chart_idle));
+            colors.add(Palette.color(requireContext(), i == list.size() - 1 ? R.color.chart_expense : R.color.chart_idle));
         }
         BarDataSet set = new BarDataSet(entries, "Chi");
         set.setColors(colors);
@@ -283,22 +284,22 @@ public class StatsFragment extends Fragment {
             android.widget.LinearLayout col = new android.widget.LinearLayout(requireContext());
             col.setOrientation(android.widget.LinearLayout.VERTICAL);
             col.setBackgroundResource(R.drawable.bg_banner);
-            col.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(),
+            col.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Palette.color(requireContext(),
                     i == 0 ? R.color.brand_container : R.color.surface_2)));
             col.setPadding(dp(10), dp(10), dp(10), dp(10));
             TextView date = new TextView(requireContext());
             date.setText(String.format(Locale.ROOT, "%02d/%02d", d.getDayOfMonth(), d.getMonthValue()));
             date.setTextSize(11.5f);
-            date.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            date.setTextColor(Palette.color(requireContext(), R.color.text_2));
             TextView mid = new TextView(requireContext());
             mid.setText(Money.compact(f.mid));
             mid.setTextSize(18);
             mid.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.outfit_bold));
-            mid.setTextColor(ContextCompat.getColor(requireContext(), R.color.text));
+            mid.setTextColor(Palette.color(requireContext(), R.color.text));
             TextView range = new TextView(requireContext());
             range.setText(Money.compact(f.low) + " – " + Money.compact(f.high));
             range.setTextSize(11);
-            range.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            range.setTextColor(Palette.color(requireContext(), R.color.text_2));
             col.addView(date);
             col.addView(mid);
             col.addView(range);
@@ -313,8 +314,8 @@ public class StatsFragment extends Fragment {
     private void delta(TextView view, long now, long before, boolean lowerIsBetter) {
         if (before == 0) {
             view.setText(now == 0 ? "" : "Kỳ trước chưa có");
-            view.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
-            view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.surface_2)));
+            view.setTextColor(Palette.color(requireContext(), R.color.text_2));
+            view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Palette.color(requireContext(), R.color.surface_2)));
             Ui.visible(view, now != 0);
             return;
         }
@@ -322,8 +323,8 @@ public class StatsFragment extends Fragment {
         long pct = Math.round((now - before) * 100.0 / before);
         boolean good = lowerIsBetter ? pct < 0 : pct > 0;
         view.setText((pct < 0 ? "▼ " : pct > 0 ? "▲ " : "= ") + Math.abs(pct) + "% so kỳ trước");
-        view.setTextColor(ContextCompat.getColor(requireContext(), pct == 0 ? R.color.text_2 : good ? R.color.income : R.color.warn));
-        view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(),
+        view.setTextColor(Palette.color(requireContext(), pct == 0 ? R.color.text_2 : good ? R.color.income : R.color.warn));
+        view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Palette.color(requireContext(),
                 pct == 0 ? R.color.surface_2 : good ? R.color.brand_container : R.color.warn_bg)));
     }
 
@@ -344,7 +345,7 @@ public class StatsFragment extends Fragment {
             double pct = c.percent == null ? 0 : c.percent;
             row.detail.setText(String.valueOf(c.percent == null ? "0" : String.valueOf(pct).replace('.', ',')) + "% · " + c.txCount + " giao dịch");
             row.bar.setProgressCompat((int) Math.round(pct), false);
-            row.bar.setIndicatorColor(ContextCompat.getColor(requireContext(), Ui.categoryColor(cat)));
+            row.bar.setIndicatorColor(Palette.color(requireContext(), Ui.categoryColor(cat)));
             row.row.setOnClickListener(v -> openCategory(c));
             b.categoryList.addView(row.getRoot());
         }
@@ -387,9 +388,9 @@ public class StatsFragment extends Fragment {
             tv.setText(cells[i]);
             tv.setPadding(dp(4), dp(6), dp(4), dp(6));
             if (i > 0) tv.setGravity(Gravity.END);
-            tv.setTextColor(ContextCompat.getColor(requireContext(), bold ? R.color.text : R.color.text));
+            tv.setTextColor(Palette.color(requireContext(), bold ? R.color.text : R.color.text));
             if (bold) tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.plus_jakarta_sans_bold));
-            if (i == 3 && colorRes != 0) tv.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
+            if (i == 3 && colorRes != 0) tv.setTextColor(Palette.color(requireContext(), colorRes));
             tr.addView(tv);
         }
         return tr;

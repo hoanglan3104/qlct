@@ -76,6 +76,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        vn.linhdo.qlct.ui.common.Palette.apply(this);
         super.onCreate(savedInstanceState);
         vm = new ViewModelProvider(this).get(MainViewModel.class);
         if (!vm.isSignedIn()) {
@@ -112,6 +113,10 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public boolean onMenuItemSelected(@NonNull android.view.MenuItem item) {
+                if (item.getItemId() == R.id.action_theme) {
+                    vn.linhdo.qlct.ui.common.ThemeSheet.show(MainActivity.this);
+                    return true;
+                }
                 if (item.getItemId() != R.id.action_notifications) return false;
                 nav.navigate(R.id.notificationsFragment);
                 return true;

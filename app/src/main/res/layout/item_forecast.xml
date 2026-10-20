@@ -15,7 +15,7 @@
         android:ellipsize="end"
         android:fontFamily="@font/plus_jakarta_sans_semibold"
         android:maxLines="1"
-        android:textColor="@color/text"
+        android:textColor="?attr/q_text"
         android:textSize="12.5sp" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -25,7 +25,7 @@
         android:layout_marginHorizontal="10dp"
         android:layout_weight="1"
         android:max="100"
-        app:trackColor="@color/surface_3"
+        app:trackColor="?attr/q_surface_3"
         app:trackCornerRadius="6dp"
         app:trackThickness="6dp" />
 
@@ -36,6 +36,6 @@
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:gravity="end"
         android:maxLines="1"
-        android:textColor="@color/text"
+        android:textColor="?attr/q_text"
         android:textSize="12.5sp" />
 </LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App đã có bản tối riêng (values-night, 3 bộ màu): không cho hệ thống ép tối thêm. -->
+    <style name="Platform.Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

@@ -27,7 +27,7 @@
 
             <TextView style="@style/Qlct.TileLabel" android:text="Thu nhập" />
 
-            <TextView android:id="@+id/month_income" style="@style/Qlct.StatTileValue" android:textColor="@color/income" />
+            <TextView android:id="@+id/month_income" style="@style/Qlct.StatTileValue" android:textColor="?attr/q_income" />
         </LinearLayout>
 
         <LinearLayout style="@style/Qlct.StatTile" android:layout_marginStart="5dp">
@@ -46,7 +46,7 @@
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="12dp"
         android:hint="Tìm giao dịch"
-        app:boxBackgroundColor="@color/surface"
+        app:boxBackgroundColor="?attr/q_surface"
         app:boxCornerRadiusBottomEnd="16dp"
         app:boxCornerRadiusBottomStart="16dp"
         app:boxCornerRadiusTopEnd="16dp"
@@ -99,7 +99,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Tháng trước"
             android:src="@drawable/ic_chevron_left"
-            app:tint="@color/text" />
+            app:tint="?attr/q_text" />
 
         <LinearLayout
             android:id="@+id/period_label"
@@ -116,7 +116,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:textColor="@color/text"
+                android:textColor="?attr/q_text"
                 android:textSize="15sp" />
 
             <TextView
@@ -124,7 +124,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:textColor="@color/text_2"
+                android:textColor="?attr/q_text_2"
                 android:textSize="11.5sp" />
         </LinearLayout>
 
@@ -135,7 +135,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Tháng sau"
             android:src="@drawable/ic_chevron_right"
-            app:tint="@color/text" />
+            app:tint="?attr/q_text" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/filter"
@@ -148,11 +148,11 @@
             android:minHeight="40dp"
             android:paddingHorizontal="14dp"
             android:text="Lọc"
-            android:textColor="@color/text"
-            app:backgroundTint="@color/surface"
+            android:textColor="?attr/q_text"
+            app:backgroundTint="?attr/q_surface"
             app:icon="@drawable/ic_tune"
             app:iconSize="18dp"
-            app:iconTint="@color/text"
-            app:strokeColor="@color/outline" />
+            app:iconTint="?attr/q_text"
+            app:strokeColor="?attr/q_outline" />
     </LinearLayout>
 </LinearLayout>

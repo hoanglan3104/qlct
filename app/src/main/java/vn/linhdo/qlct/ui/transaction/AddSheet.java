@@ -11,6 +11,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.data.model.Transaction;
 import vn.linhdo.qlct.databinding.ItemSheetOptionBinding;
@@ -74,15 +75,15 @@ public final class AddSheet {
     }
 
     private static void option(Context ctx, ItemSheetOptionBinding o, boolean primary, int icon, String title, String subtitle, Runnable onClick) {
-        int fg = ContextCompat.getColor(ctx, primary ? R.color.on_brand : R.color.text);
-        o.option.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, primary ? R.color.brand : R.color.surface_2)));
+        int fg = Palette.color(ctx, primary ? R.color.on_brand : R.color.text);
+        o.option.setBackgroundTintList(ColorStateList.valueOf(Palette.color(ctx, primary ? R.color.brand : R.color.surface_2)));
         o.optionIcon.setImageResource(icon);
-        o.optionIcon.setImageTintList(ColorStateList.valueOf(primary ? fg : ContextCompat.getColor(ctx, R.color.brand)));
-        o.optionIcon.setBackgroundTintList(ColorStateList.valueOf(primary ? 0x2EFFFFFF : ContextCompat.getColor(ctx, R.color.surface)));
+        o.optionIcon.setImageTintList(ColorStateList.valueOf(primary ? fg : Palette.color(ctx, R.color.brand)));
+        o.optionIcon.setBackgroundTintList(ColorStateList.valueOf(primary ? 0x2EFFFFFF : Palette.color(ctx, R.color.surface)));
         o.optionTitle.setText(title);
         o.optionTitle.setTextColor(fg);
         o.optionSubtitle.setText(subtitle);
-        o.optionSubtitle.setTextColor(primary ? fg : ContextCompat.getColor(ctx, R.color.text_2));
+        o.optionSubtitle.setTextColor(primary ? fg : Palette.color(ctx, R.color.text_2));
         o.optionSubtitle.setAlpha(primary ? 0.85f : 1f);
         o.optionChevron.setImageTintList(ColorStateList.valueOf(fg));
         o.option.setOnClickListener(v -> onClick.run());

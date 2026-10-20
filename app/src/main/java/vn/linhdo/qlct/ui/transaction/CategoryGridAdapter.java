@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.data.model.Category;
 import vn.linhdo.qlct.databinding.ItemCategoryTileBinding;
@@ -77,11 +78,11 @@ public class CategoryGridAdapter extends RecyclerView.Adapter<CategoryGridAdapte
         float density = ctx.getResources().getDisplayMetrics().density;
         if (position == shown.size()) {
             h.b.name.setText("Tất cả…");
-            h.b.name.setTextColor(ContextCompat.getColor(ctx, R.color.text_2));
-            int grey = ContextCompat.getColor(ctx, R.color.text_2);
+            h.b.name.setTextColor(Palette.color(ctx, R.color.text_2));
+            int grey = Palette.color(ctx, R.color.text_2);
             h.b.icon.setImageResource(R.drawable.ic_cat_more_horiz);
             h.b.icon.setImageTintList(android.content.res.ColorStateList.valueOf(grey));
-            h.b.icon.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.surface_2)));
+            h.b.icon.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Palette.color(ctx, R.color.surface_2)));
             Ui.visible(h.b.icon, true);
             Ui.visible(h.b.avatar, false);
             bg.setColor(0);
@@ -92,10 +93,10 @@ public class CategoryGridAdapter extends RecyclerView.Adapter<CategoryGridAdapte
         }
         Category c = shown.get(position);
         boolean on = c.id.equals(selectedId);
-        int color = ContextCompat.getColor(ctx, Ui.categoryColor(c));
+        int color = Palette.color(ctx, Ui.categoryColor(c));
         Ui.categoryTile(h.b.icon, h.b.avatar, c);
         h.b.name.setText(c.name);
-        h.b.name.setTextColor(ContextCompat.getColor(ctx, on ? R.color.text : R.color.text_2));
+        h.b.name.setTextColor(Palette.color(ctx, on ? R.color.text : R.color.text_2));
         bg.setColor(on ? (color & 0x00FFFFFF) | 0x1A000000 : 0);
         bg.setStroke((int) (1.5f * density), on ? color : 0);
         h.b.tile.setSelected(on);

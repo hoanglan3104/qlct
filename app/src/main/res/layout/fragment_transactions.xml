@@ -28,7 +28,7 @@
                 android:layout_height="20dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_cloud_off"
-                app:tint="@color/text_2" />
+                app:tint="?attr/q_text_2" />
 
             <TextView
                 android:id="@+id/offline_text"
@@ -37,7 +37,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:paddingVertical="10dp"
-                android:textColor="@color/text"
+                android:textColor="?attr/q_text"
                 android:textSize="12.5sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -90,7 +90,7 @@
             android:layout_marginTop="4dp"
             android:gravity="center"
             android:text="Chụp một hóa đơn, AI sẽ điền sẵn giúp bạn."
-            android:textColor="@color/text_2" />
+            android:textColor="?attr/q_text_2" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/empty_scan"
@@ -110,9 +110,9 @@
         android:layout_margin="16dp"
         android:contentDescription="Thêm giao dịch: quét hóa đơn, bill, nhập tay"
         android:text="Thêm"
-        android:textColor="@color/on_brand"
-        app:backgroundTint="@color/brand"
+        android:textColor="?attr/q_on_brand"
+        app:backgroundTint="?attr/q_brand"
         app:icon="@drawable/ic_add"
-        app:iconTint="@color/on_brand"
+        app:iconTint="?attr/q_on_brand"
         app:shapeAppearanceOverlay="@style/Shape.Qlct.Fab" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

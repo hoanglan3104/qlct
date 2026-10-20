@@ -43,7 +43,7 @@
                 android:layout_marginBottom="12dp"
                 android:adjustViewBounds="true"
                 android:background="@drawable/bg_row_single"
-                android:backgroundTint="@color/surface_2"
+                android:backgroundTint="?attr/q_surface_2"
                 android:contentDescription="Ảnh đính kèm"
                 android:scaleType="fitCenter"
                 android:visibility="gone" />
@@ -67,7 +67,7 @@
                 android:fontFamily="@font/plus_jakarta_sans_semibold"
                 android:gravity="center"
                 android:text="Số tiền"
-                android:textColor="@color/text_2"
+                android:textColor="?attr/q_text_2"
                 android:textSize="12.5sp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -89,7 +89,7 @@
                     android:inputType="number"
                     android:paddingVertical="4dp"
                     android:textAppearance="?attr/textAppearanceHeadlineLarge"
-                    android:textColorHint="@color/text_3" />
+                    android:textColorHint="?attr/q_text_3" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Nhập nhanh tiền Việt: +000 và các mức hay dùng. -->
@@ -145,7 +145,7 @@
                 android:layout_marginStart="4dp"
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/plus_jakarta_sans_semibold"
-                android:textColor="@color/brand"
+                android:textColor="?attr/q_brand"
                 android:textSize="12sp" />
 
             <LinearLayout
@@ -292,7 +292,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/outline" />
+        android:background="?attr/q_outline" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/save"

@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:layout_margin="4dp"
     android:background="@drawable/bg_banner"
-    android:backgroundTint="@color/surface_2"
+    android:backgroundTint="?attr/q_surface_2"
     android:orientation="vertical"
     android:paddingHorizontal="12dp"
     android:paddingVertical="10dp">
@@ -15,7 +15,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_semibold"
-        android:textColor="@color/text_2"
+        android:textColor="?attr/q_text_2"
         android:textSize="11sp" />
 
     <TextView
@@ -25,6 +25,6 @@
         android:ellipsize="end"
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:maxLines="2"
-        android:textColor="@color/text"
+        android:textColor="?attr/q_text"
         android:textSize="14sp" />
 </LinearLayout>

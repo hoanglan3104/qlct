@@ -77,10 +77,10 @@
                     android:layout_marginTop="8dp"
                     android:gravity="start|center_vertical"
                     android:text="Xuất phát: vị trí hiện tại (GPS)"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/q_text"
                     app:icon="@drawable/ic_near_me"
-                    app:iconTint="@color/brand"
-                    app:strokeColor="@color/outline" />
+                    app:iconTint="?attr/q_brand"
+                    app:strokeColor="?attr/q_outline" />
 
                 <!-- Ưu tiên tiền ↔ thời gian (U4.5): thời gian đi lại quy đổi thành tiền khi so phương án -->
                 <LinearLayout
@@ -163,7 +163,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="4dp"
             android:layout_marginTop="12dp"
-            android:textColor="@color/text"
+            android:textColor="?attr/q_text"
             android:textSize="13.5sp" />
 
         <LinearLayout
@@ -181,11 +181,11 @@
             android:layout_marginTop="8dp"
             android:drawablePadding="6dp"
             android:text="Giá là dữ liệu mẫu. Khoảng cách = đường chim bay × 1,3, thời gian ước tính theo xe máy."
-            android:textColor="@color/text_2"
+            android:textColor="?attr/q_text_2"
             android:textSize="12sp"
             android:visibility="gone"
             app:drawableStartCompat="@drawable/ic_info"
-            app:drawableTint="@color/text_3" />
+            app:drawableTint="?attr/q_text_3" />
 
         <!-- F2.3: so sánh giá một sản phẩm -->
         <com.google.android.material.card.MaterialCardView

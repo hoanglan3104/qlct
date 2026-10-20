@@ -46,7 +46,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Kỳ trước"
                     android:src="@drawable/ic_chevron_left"
-                    app:tint="@color/text" />
+                    app:tint="?attr/q_text" />
 
                 <TextView
                     android:id="@+id/period"
@@ -55,7 +55,7 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/plus_jakarta_sans_bold"
                     android:gravity="center"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/q_text"
                     android:textSize="15sp" />
 
                 <ImageButton
@@ -65,7 +65,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Kỳ sau"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text" />
+                    app:tint="?attr/q_text" />
             </LinearLayout>
 
             <!-- Dòng tiền (U3.1): tổng chi số to, % so kỳ trước, cột thu và chi cạnh nhau (F4.1 AC2) -->
@@ -97,7 +97,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_pill"
-                            android:backgroundTint="@color/surface_2"
+                            android:backgroundTint="?attr/q_surface_2"
                             android:fontFamily="@font/plus_jakarta_sans_bold"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="2dp"
@@ -131,7 +131,7 @@
                             android:layout_weight="1"
                             android:drawablePadding="6dp"
                             android:gravity="center_vertical"
-                            android:textColor="@color/text_2"
+                            android:textColor="?attr/q_text_2"
                             android:textSize="12.5sp"
                             app:drawableStartCompat="@drawable/dot_income" />
 
@@ -142,7 +142,7 @@
                             android:drawablePadding="6dp"
                             android:gravity="center_vertical"
                             android:text="Chi tiêu"
-                            android:textColor="@color/text_2"
+                            android:textColor="?attr/q_text_2"
                             android:textSize="12.5sp"
                             app:drawableStartCompat="@drawable/dot_expense" />
                     </LinearLayout>
@@ -203,7 +203,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Chưa có khoản chi trong kỳ này"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:visibility="gone" />
 
                     <LinearLayout
@@ -248,7 +248,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -278,6 +278,7 @@
 
                     <LinearLayout
                         android:id="@+id/forecast_months"
+                        android:orientation="horizontal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
@@ -328,7 +329,7 @@
                             android:layout_height="wrap_content"
                             android:paddingHorizontal="10dp"
                             android:text="với"
-                            android:textColor="@color/text_2" />
+                            android:textColor="?attr/q_text_2" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/month2"
@@ -355,7 +356,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/brand_container">
+                app:cardBackgroundColor="?attr/q_brand_container">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -369,17 +370,17 @@
                         android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:gravity="center_vertical"
                         android:text="Nhận xét AI"
-                        android:textColor="@color/on_brand_container"
+                        android:textColor="?attr/q_on_brand_container"
                         android:textSize="12.5sp"
                         app:drawableStartCompat="@drawable/ic_auto_awesome"
-                        app:drawableTint="@color/on_brand_container" />
+                        app:drawableTint="?attr/q_on_brand_container" />
 
                     <TextView
                         android:id="@+id/ai_note"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:textColor="@color/on_brand_container"
+                        android:textColor="?attr/q_on_brand_container"
                         android:textSize="13.5sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -389,7 +390,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="-12dp"
                         android:text="Mở trợ lý Nếp"
-                        android:textColor="@color/on_brand_container" />
+                        android:textColor="?attr/q_on_brand_container" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

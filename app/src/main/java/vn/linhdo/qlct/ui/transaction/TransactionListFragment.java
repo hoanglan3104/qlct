@@ -35,6 +35,7 @@ import java.util.List;
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.AppExecutors;
 import vn.linhdo.qlct.core.Money;
@@ -452,7 +453,7 @@ public class TransactionListFragment extends Fragment {
                                     float dX, float dY, int state, boolean active) {
                 View row = vh.itemView;
                 if (dX < 0) {
-                    bg.setColor(ContextCompat.getColor(requireContext(), R.color.danger));
+                    bg.setColor(Palette.color(requireContext(), R.color.danger));
                     bg.setBounds(row.getRight() + (int) dX, row.getTop(), row.getRight(), row.getBottom());
                     bg.draw(c);
                     android.graphics.drawable.Drawable icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_delete);

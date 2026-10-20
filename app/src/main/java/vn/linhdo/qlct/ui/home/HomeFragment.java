@@ -16,6 +16,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Money;
@@ -115,9 +116,9 @@ public class HomeFragment extends Fragment {
         int pct = (int) Math.round(s.budgetSpent * 100.0 / s.budget);
         b.budgetLeft.setText(Money.format(Math.abs(left)));
         b.budgetLeftLabel.setText(left >= 0 ? "còn lại" : "đã vượt");
-        b.budgetLeft.setTextColor(ContextCompat.getColor(requireContext(), left >= 0 ? R.color.text : R.color.danger));
+        b.budgetLeft.setTextColor(Palette.color(requireContext(), left >= 0 ? R.color.text : R.color.danger));
         b.budgetBar.setProgressCompat(Math.min(100, pct), true);
-        b.budgetBar.setIndicatorColor(ContextCompat.getColor(requireContext(),
+        b.budgetBar.setIndicatorColor(Palette.color(requireContext(),
                 pct >= 100 ? R.color.danger : pct >= 80 ? R.color.near : R.color.brand));
         b.budgetSpent.setText("Đã chi " + Money.format(s.budgetSpent) + " / " + Money.format(s.budget));
         b.budgetPercent.setText(pct + "%");
@@ -145,7 +146,7 @@ public class HomeFragment extends Fragment {
             double pct = c.percent == null ? 0 : c.percent;
             row.detail.setText(String.valueOf(Math.round(pct)) + "%");
             row.bar.setProgressCompat((int) Math.round(pct), false);
-            row.bar.setIndicatorColor(ContextCompat.getColor(requireContext(), Ui.categoryColor(cat)));
+            row.bar.setIndicatorColor(Palette.color(requireContext(), Ui.categoryColor(cat)));
             row.row.setOnClickListener(v -> {
                 Bundle args = new Bundle();
                 java.time.LocalDate today = DateUtils.today();
@@ -193,7 +194,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void quick(ItemActionTileBinding t, int icon, String label, View.OnClickListener onClick) {
-        int c = ContextCompat.getColor(requireContext(), R.color.brand);
+        int c = Palette.color(requireContext(), R.color.brand);
         t.actionIcon.setImageResource(icon);
         t.actionIcon.setImageTintList(ColorStateList.valueOf(c));
         t.actionIcon.setBackgroundTintList(ColorStateList.valueOf((c & 0x00FFFFFF) | 0x26000000));

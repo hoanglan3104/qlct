@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="8dp"
     android:background="@drawable/bg_option"
-    android:backgroundTint="@color/surface"
+    android:backgroundTint="?attr/q_surface"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -51,7 +51,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.Qlct.RowAmount"
-            android:textColor="@color/text" />
+            android:textColor="?attr/q_text" />
 
         <TextView
             android:id="@+id/diff"

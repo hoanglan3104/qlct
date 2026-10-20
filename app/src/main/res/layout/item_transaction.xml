@@ -81,11 +81,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:background="@drawable/bg_pill"
-                android:backgroundTint="@color/brand_container"
+                android:backgroundTint="?attr/q_brand_container"
                 android:paddingHorizontal="7dp"
                 android:paddingVertical="1dp"
                 android:textAppearance="?attr/textAppearanceLabelSmall"
-                android:textColor="@color/on_brand_container"
+                android:textColor="?attr/q_on_brand_container"
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
@@ -98,5 +98,5 @@
         android:layout_marginStart="66dp"
         android:layout_marginEnd="14dp"
         android:alpha="0.7"
-        android:background="@color/outline" />
+        android:background="?attr/q_outline" />
 </FrameLayout>

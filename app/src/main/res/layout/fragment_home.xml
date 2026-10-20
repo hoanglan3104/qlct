@@ -25,8 +25,8 @@
                 style="@style/Qlct.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:outlineSpotShadowColor="@color/brand"
-                app:cardBackgroundColor="@color/hero_mid"
+                android:outlineSpotShadowColor="?attr/q_brand"
+                app:cardBackgroundColor="?attr/q_hero_mid"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="6dp"
                 app:contentPadding="0dp">
@@ -50,7 +50,7 @@
                             android:layout_weight="1"
                             android:fontFamily="@font/plus_jakarta_sans_medium"
                             android:text="Số dư"
-                            android:textColor="@color/on_hero_2"
+                            android:textColor="?attr/q_on_hero_2"
                             android:textSize="12.5sp" />
 
                         <TextView
@@ -63,7 +63,7 @@
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="2dp"
                             android:text="● Đã đồng bộ"
-                            android:textColor="@color/on_hero_2"
+                            android:textColor="?attr/q_on_hero_2"
                             android:textSize="11sp" />
                     </LinearLayout>
 
@@ -111,7 +111,7 @@
                             android:maxLines="1"
                             android:paddingHorizontal="8dp"
                             android:text="Thêm giao dịch"
-                            android:textColor="@color/hero_end"
+                            android:textColor="?attr/q_hero_end"
                             android:textSize="13.5sp"
                             app:backgroundTint="@android:color/white"
                             app:cornerRadius="14dp" />
@@ -161,14 +161,14 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:textAppearance="@style/TextAppearance.Qlct.LabelLarge"
-                            android:textColor="@color/text_2" />
+                            android:textColor="?attr/q_text_2" />
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_edit"
-                            app:tint="@color/text_3" />
+                            app:tint="?attr/q_text_3" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -195,7 +195,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
                                 android:text="còn lại"
-                                android:textColor="@color/text_2" />
+                                android:textColor="?attr/q_text_2" />
                         </LinearLayout>
 
                         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -204,7 +204,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:max="100"
-                            app:trackColor="@color/surface_2"
+                            app:trackColor="?attr/q_surface_2"
                             app:trackCornerRadius="8dp"
                             app:trackThickness="8dp" />
 
@@ -225,7 +225,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/plus_jakarta_sans_bold"
-                                android:textColor="@color/text_2"
+                                android:textColor="?attr/q_text_2"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
 
@@ -235,7 +235,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
                             android:background="@drawable/bg_banner"
-                            android:backgroundTint="@color/surface_2"
+                            android:backgroundTint="?attr/q_surface_2"
                             android:gravity="center_vertical"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="10dp">
@@ -245,7 +245,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="Hạn mức an toàn hôm nay"
-                                android:textColor="@color/text_2"
+                                android:textColor="?attr/q_text_2"
                                 android:textSize="13sp" />
 
                             <TextView
@@ -253,7 +253,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/outfit_bold"
-                                android:textColor="@color/brand"
+                                android:textColor="?attr/q_brand"
                                 android:textSize="16sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -264,7 +264,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="Chưa đặt ngân sách. Chạm để đặt hạn mức chi tháng này."
-                        android:textColor="@color/text_2"
+                        android:textColor="?attr/q_text_2"
                         android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -287,7 +287,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="3 cách"
-                    android:textColor="@color/text_3"
+                    android:textColor="?attr/q_text_3"
                     android:textSize="12.5sp" />
             </LinearLayout>
 
@@ -370,7 +370,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/brand_container">
+                app:cardBackgroundColor="?attr/q_brand_container">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -384,10 +384,10 @@
                         android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:gravity="center_vertical"
                         android:text="Nếp nhận thấy"
-                        android:textColor="@color/on_brand_container"
+                        android:textColor="?attr/q_on_brand_container"
                         android:textSize="12.5sp"
                         app:drawableStartCompat="@drawable/ic_auto_awesome"
-                        app:drawableTint="@color/on_brand_container" />
+                        app:drawableTint="?attr/q_on_brand_container" />
 
                     <TextView
                         android:id="@+id/notice_title"
@@ -395,14 +395,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="@color/on_brand_container" />
+                        android:textColor="?attr/q_on_brand_container" />
 
                     <TextView
                         android:id="@+id/notice_body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/on_brand_container"
+                        android:textColor="?attr/q_on_brand_container"
                         android:textSize="13.5sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -412,7 +412,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="-12dp"
                         android:text="Xem phân tích"
-                        android:textColor="@color/on_brand_container" />
+                        android:textColor="?attr/q_on_brand_container" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -451,7 +451,7 @@
                 android:layout_height="wrap_content"
                 android:padding="8dp"
                 android:text="Chưa có giao dịch nào. Bắt đầu bằng một cách ghi chép ở trên."
-                android:textColor="@color/text_2"
+                android:textColor="?attr/q_text_2"
                 android:visibility="gone" />
 
             <!-- Quỹ chung -->
@@ -477,7 +477,7 @@
                         android:importantForAccessibility="no"
                         android:padding="10dp"
                         android:src="@drawable/ic_group"
-                        app:tint="@color/on_brand_container" />
+                        app:tint="?attr/q_on_brand_container" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -491,7 +491,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/outfit_bold"
-                            android:textColor="@color/text"
+                            android:textColor="?attr/q_text"
                             android:textSize="18sp" />
 
                         <TextView

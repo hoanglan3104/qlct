@@ -28,6 +28,7 @@ import java.util.List;
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.AppExecutors;
 import vn.linhdo.qlct.core.DateUtils;
@@ -107,23 +108,23 @@ public class BudgetFragment extends Fragment {
             int pct = (int) Math.round(s.percent);
             int color = pct >= 100 ? R.color.danger : pct >= 80 ? R.color.near : R.color.brand;
             row.percent.setText(pct + "%");
-            row.percent.setTextColor(ContextCompat.getColor(requireContext(), pct >= 100 ? R.color.danger : pct >= 80 ? R.color.warn : R.color.text_2));
+            row.percent.setTextColor(Palette.color(requireContext(), pct >= 100 ? R.color.danger : pct >= 80 ? R.color.warn : R.color.text_2));
             row.bar.setProgressCompat(Math.min(100, pct), false);
-            row.bar.setIndicatorColor(ContextCompat.getColor(requireContext(), color));
+            row.bar.setIndicatorColor(Palette.color(requireContext(), color));
             long left = s.amount - s.spent;
             row.leftLabel.setText(left >= 0 ? "Còn lại" : "Đã vượt");
             row.left.setText(Money.format(Math.abs(left)));
-            row.left.setTextColor(ContextCompat.getColor(requireContext(), left >= 0 ? R.color.text : R.color.danger));
+            row.left.setTextColor(Palette.color(requireContext(), left >= 0 ? R.color.text : R.color.danger));
             row.detail.setText("Đã chi " + Money.format(s.spent) + " / " + Money.format(s.amount)
                     + (left > 0 && currentMonth ? " · nên chi tối đa " + Money.format(left / daysLeft) + " mỗi ngày tới hết tháng" : ""));
             // Vượt / sắp chạm: icon + câu chữ, không chỉ dựa vào màu thanh.
             if (pct >= 80) {
                 Ui.visible(row.status, true);
                 row.status.setText(pct >= 100 ? "Đã vượt ngân sách tháng này" : "Sắp chạm ngân sách — còn " + (100 - pct) + "%");
-                row.status.setTextColor(ContextCompat.getColor(requireContext(), pct >= 100 ? R.color.danger : R.color.warn));
+                row.status.setTextColor(Palette.color(requireContext(), pct >= 100 ? R.color.danger : R.color.warn));
                 row.status.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_warning, 0, 0, 0);
                 androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(row.status,
-                        android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), pct >= 100 ? R.color.danger : R.color.warn)));
+                        android.content.res.ColorStateList.valueOf(Palette.color(requireContext(), pct >= 100 ? R.color.danger : R.color.warn)));
             }
             if (vm.canEdit()) row.getRoot().setOnClickListener(v -> edit(s));
             b.list.addView(row.getRoot());

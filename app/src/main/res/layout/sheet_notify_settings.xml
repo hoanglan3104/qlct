@@ -64,7 +64,7 @@
             android:minHeight="40dp"
             android:gravity="center_vertical"
             android:text="Trong ứng dụng — luôn bật"
-            android:textColor="@color/text_2" />
+            android:textColor="?attr/q_text_2" />
 
         <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_push" style="@style/Qlct.SwitchRow" android:text="Thông báo trên điện thoại" />
         <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_email" style="@style/Qlct.SwitchRow" android:text="Email (vượt ngân sách, tóm tắt tháng)" />

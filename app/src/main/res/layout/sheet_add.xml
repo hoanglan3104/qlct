@@ -20,7 +20,7 @@
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:letterSpacing="0.06"
         android:text="GHI CHÉP"
-        android:textColor="@color/brand"
+        android:textColor="?attr/q_brand"
         android:textSize="11.5sp" />
 
     <TextView
@@ -77,7 +77,7 @@
             android:importantForAccessibility="no"
             android:padding="12dp"
             android:src="@drawable/ic_document_scanner"
-            app:tint="@color/on_brand_container" />
+            app:tint="?attr/q_on_brand_container" />
 
         <TextView
             android:layout_width="wrap_content"

@@ -40,10 +40,10 @@
                     android:letterSpacing="0.06"
                     android:minHeight="32dp"
                     android:textAllCaps="true"
-                    android:textColor="@color/brand"
+                    android:textColor="?attr/q_brand"
                     android:textSize="11.5sp"
                     app:drawableEndCompat="@drawable/ic_expand_more_small"
-                    app:drawableTint="@color/brand" />
+                    app:drawableTint="?attr/q_brand" />
 
                 <TextView
                     android:id="@+id/greeting"
@@ -53,7 +53,7 @@
                     android:contentDescription="Mở tài khoản và cài đặt"
                     android:fontFamily="@font/plus_jakarta_sans_bold"
                     android:maxLines="1"
-                    android:textColor="@color/text"
+                    android:textColor="?attr/q_text"
                     android:textSize="22sp" />
             </LinearLayout>
         </com.google.android.material.appbar.MaterialToolbar>
@@ -71,7 +71,7 @@
             android:id="@+id/bottom_nav_line"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/outline" />
+            android:background="?attr/q_outline" />
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_nav"

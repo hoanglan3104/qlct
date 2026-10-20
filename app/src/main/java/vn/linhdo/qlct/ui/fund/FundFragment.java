@@ -22,6 +22,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import vn.linhdo.qlct.ui.common.Palette;
 import vn.linhdo.qlct.R;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Money;
@@ -145,7 +146,7 @@ public class FundFragment extends Fragment {
     private TransactionAdapter recentAdapter;
 
     private void tile(ItemActionTileBinding t, int icon, int color, String label, View.OnClickListener onClick) {
-        int c = androidx.core.content.ContextCompat.getColor(requireContext(), color);
+        int c = Palette.color(requireContext(), color);
         t.actionIcon.setImageResource(icon);
         t.actionIcon.setImageTintList(android.content.res.ColorStateList.valueOf(c));
         t.actionIcon.setBackgroundTintList(android.content.res.ColorStateList.valueOf((c & 0x00FFFFFF) | 0x26000000));
@@ -180,7 +181,7 @@ public class FundFragment extends Fragment {
             if (owner) {
                 android.text.SpannableString red = new android.text.SpannableString("Xoá quỹ");
                 red.setSpan(new android.text.style.ForegroundColorSpan(
-                        androidx.core.content.ContextCompat.getColor(requireContext(), R.color.danger)), 0, red.length(), 0);
+                        Palette.color(requireContext(), R.color.danger)), 0, red.length(), 0);
                 menu.add(2, 21, 21, red);
             }
             androidx.core.view.MenuCompat.setGroupDividerEnabled(menu, true);

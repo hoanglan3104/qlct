@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_option"
-    android:backgroundTint="@color/surface"
+    android:backgroundTint="?attr/q_surface"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -29,6 +29,6 @@
         android:layout_marginTop="6dp"
         android:fontFamily="@font/plus_jakarta_sans_semibold"
         android:gravity="center"
-        android:textColor="@color/text"
+        android:textColor="?attr/q_text"
         android:textSize="13sp" />
 </LinearLayout>

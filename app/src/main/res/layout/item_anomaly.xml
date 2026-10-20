@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/text_2"
+            android:textColor="?attr/q_text_2"
             android:textSize="13.5sp" />
 
         <LinearLayout
@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/bg_banner"
-                android:backgroundTint="@color/surface_2"
+                android:backgroundTint="?attr/q_surface_2"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:paddingVertical="10dp">
