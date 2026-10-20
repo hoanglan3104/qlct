@@ -129,6 +129,17 @@ public class LedgerRepository {
         refresh();
     }
 
+    /** Chủ quỹ đặt / bỏ mục tiêu tháng (null = bỏ); RLS chặn thành viên khác. */
+    public void setMonthlyGoal(String ledgerId, Long goal) throws ApiException {
+        JsonObject changes = new JsonObject();
+        if (goal == null) changes.add("monthly_goal", com.google.gson.JsonNull.INSTANCE);
+        else changes.addProperty("monthly_goal", goal);
+        if (supabase.update("ledgers", Query.of().eq("id", ledgerId), changes, Ledger.class).isEmpty()) {
+            throw new ApiException(403, "42501", "Chỉ chủ quỹ đặt được mục tiêu.");
+        }
+        refresh();
+    }
+
     public void deleteShared(String ledgerId) throws ApiException {
         supabase.delete("ledgers", Query.of().eq("id", ledgerId).eq("kind", "shared"));
         prefs.edit().remove(KEY_CURRENT).apply();

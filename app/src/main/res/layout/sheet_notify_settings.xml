@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sheet "Cách nhận thông báo" (docs/ui-upgrade "Trung tâm thông báo", UI-UPGRADE-PLAN U5.5). -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="20dp">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView style="@style/Qlct.Eyebrow" android:text="TUỲ CHỈNH" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cách nhận thông báo"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+        <TextView style="@style/Qlct.SheetLabel" android:text="Ngưỡng cảnh báo" />
+
+        <TextView
+            android:id="@+id/threshold_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/threshold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="Ngưỡng cảnh báo sắp chạm ngân sách"
+            android:stepSize="5"
+            android:value="80"
+            android:valueFrom="50"
+            android:valueTo="95"
+            app:labelBehavior="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Báo khi chi tiêu chạm mức này của ngân sách; vượt 100% luôn được báo."
+            android:textAppearance="@style/TextAppearance.Qlct.Caption" />
+
+        <TextView style="@style/Qlct.SheetLabel" android:text="Loại thông báo" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_budget" style="@style/Qlct.SwitchRow" android:text="Sắp chạm / vượt ngân sách" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_anomaly" style="@style/Qlct.SwitchRow" android:text="Khoản chi bất thường" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_fund" style="@style/Qlct.SwitchRow" android:text="Giao dịch mới trong quỹ chung" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_digest" style="@style/Qlct.SwitchRow" android:text="Tóm tắt cuối tháng" />
+
+        <TextView style="@style/Qlct.SheetLabel" android:text="Kênh nhận" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:gravity="center_vertical"
+            android:text="Trong ứng dụng — luôn bật"
+            android:textColor="@color/text_2" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_push" style="@style/Qlct.SwitchRow" android:text="Thông báo trên điện thoại" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pref_email" style="@style/Qlct.SwitchRow" android:text="Email (vượt ngân sách, tóm tắt tháng)" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -162,6 +162,22 @@ check('Vượt 100% → thêm thông báo budget_100', rows(r).length === 1, r);
 r = await api.rpc(A.token, 'budget_status', { p_ledger: aPersonal, p_month: today });
 check('budget_status: đã chi 106.000 / 100.000', rows(r)[0]?.spent === 106000, r);
 
+// --- Mục tiêu quỹ + ngưỡng cảnh báo riêng (UI-UPGRADE-PLAN U5.1, U5.5) ---
+r = await api.update(A.token, `ledgers?id=eq.${fund.id}`, { monthly_goal: 30000000 });
+check('Chủ quỹ đặt được mục tiêu tháng', rows(r)[0]?.monthly_goal === 30000000, r);
+r = await api.update(B.token, `ledgers?id=eq.${fund.id}`, { monthly_goal: 1000 });
+check('Thành viên không đổi được mục tiêu quỹ', isError(r) || rows(r).length === 0, r);
+r = await api.update(A.token, `profiles?id=eq.${A.id}`, { budget_alert_pct: 40 });
+check('Ngưỡng cảnh báo ngoài 50–95% bị từ chối', isError(r), r);
+r = await api.update(A.token, `profiles?id=eq.${A.id}`, { budget_alert_pct: 60 });
+check('A đặt ngưỡng cảnh báo 60%', rows(r)[0]?.budget_alert_pct === 60, r);
+r = await api.update(B.token, `profiles?id=eq.${A.id}`, { budget_alert_pct: 90 });
+check('B không đổi được ngưỡng của A', isError(r) || rows(r).length === 0, r);
+r = await api.insert(A.token, 'budgets', { ledger_id: aPersonal, category_id: catId('Mua sắm'), amount: 100000 });
+await api.insert(A.token, 'transactions', { ledger_id: aPersonal, type: 'expense', amount: 65000, category_id: catId('Mua sắm'), occurred_on: today });
+r = await api.select(A.token, `notifications?kind=eq.budget_80&payload->>budget_id=eq.${rows(await api.select(A.token, `budgets?ledger_id=eq.${aPersonal}&category_id=eq.${catId('Mua sắm')}&select=id`))[0]?.id}`);
+check('Chi 65% với ngưỡng 60% → báo "sắp chạm"', rows(r).length === 1, r);
+
 // --- Ảnh đính kèm + Storage (NFR-6) ---
 const attId = randomUUID();
 const path = `${aPersonal}/${attId}.jpg`;
@@ -183,7 +199,8 @@ check('A lấy được signed URL', r.status === 200 && r.data?.signedURL, r);
 r = await api.rpc(A.token, 'stats_by_category', { p_ledger: aPersonal, p_from: today, p_to: today, p_type: 'expense' });
 check('stats_by_category: Đi lại 106.000 hôm nay', rows(r).find((x) => x.category_name === 'Đi lại')?.amount === 106000, r);
 r = await api.rpc(A.token, 'stats_by_period', { p_ledger: aPersonal, p_granularity: 'day', p_from: today, p_to: today });
-check('stats_by_period trả 1 mốc cho 1 ngày', rows(r).length === 1 && rows(r)[0].expense === 107000, r);
+// 107.000 (Đi lại + giao dịch đầu bài) + 65.000 (Mua sắm của phần ngưỡng cảnh báo).
+check('stats_by_period trả 1 mốc cho 1 ngày', rows(r).length === 1 && rows(r)[0].expense === 172000, r);
 
 // --- Giá mẫu (F2.3) ---
 r = await api.rpc(C.token, 'search_prices', { p_query: 'sua tuoi' });

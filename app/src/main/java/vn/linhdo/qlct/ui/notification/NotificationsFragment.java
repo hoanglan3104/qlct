@@ -38,6 +38,8 @@ public class NotificationsFragment extends Fragment {
     NotificationRepository notifications;
     @Inject
     AppExecutors executors;
+    @Inject
+    vn.linhdo.qlct.data.repo.ProfileRepository profiles;
 
     private FragmentListBinding b;
     private final MutableLiveData<List<NotificationItem>> items = new MutableLiveData<>(new ArrayList<>());
@@ -61,11 +63,57 @@ public class NotificationsFragment extends Fragment {
             load();
         }));
         b.refresh.setOnRefreshListener(this::load);
+        b.settings.setOnClickListener(v -> openSettings());
         b.empty.setText("Chưa có thông báo nào.");
         items.observe(getViewLifecycleOwner(), list -> {
             adapter.submitList(list);
             Ui.visible(b.empty, list.isEmpty());
         });
+    }
+
+    /** Sheet "Cách nhận thông báo" (U5.5): loại, kênh, ngưỡng "sắp chạm" riêng (profiles.budget_alert_pct). */
+    private void openSettings() {
+        executors.io(() -> {
+            try {
+                vn.linhdo.qlct.data.model.Profile p = profiles.me(true);
+                executors.main(() -> showSettings(p));
+            } catch (Exception e) {
+                executors.main(() -> Ui.snack(b == null ? null : b.getRoot(), e.getMessage()));
+            }
+        });
+    }
+
+    private void showSettings(vn.linhdo.qlct.data.model.Profile p) {
+        if (b == null || p == null) return;
+        com.google.android.material.bottomsheet.BottomSheetDialog dialog = new com.google.android.material.bottomsheet.BottomSheetDialog(requireContext());
+        vn.linhdo.qlct.databinding.SheetNotifySettingsBinding s = vn.linhdo.qlct.databinding.SheetNotifySettingsBinding.inflate(getLayoutInflater());
+        int pct = p.budgetAlertPct == null ? 80 : p.budgetAlertPct;
+        s.threshold.setValue(pct);
+        s.thresholdLabel.setText("Cảnh báo khi đạt " + pct + "%");
+        s.threshold.addOnChangeListener((sl, value, fromUser) -> s.thresholdLabel.setText("Cảnh báo khi đạt " + Math.round(value) + "%"));
+        s.threshold.addOnSliderTouchListener(new com.google.android.material.slider.Slider.OnSliderTouchListener() {
+            @Override
+            public void onStartTrackingTouch(@NonNull com.google.android.material.slider.Slider slider) {}
+
+            @Override
+            public void onStopTrackingTouch(@NonNull com.google.android.material.slider.Slider slider) {
+                int v = Math.round(slider.getValue());
+                run(() -> profiles.setBudgetAlertPct(v));
+            }
+        });
+        bindPref(s.prefBudget, p, "budget");
+        bindPref(s.prefAnomaly, p, "anomaly");
+        bindPref(s.prefFund, p, "fund_tx");
+        bindPref(s.prefDigest, p, "monthly_digest");
+        bindPref(s.prefPush, p, "push");
+        bindPref(s.prefEmail, p, "email");
+        dialog.setContentView(s.getRoot());
+        dialog.show();
+    }
+
+    private void bindPref(com.google.android.material.materialswitch.MaterialSwitch sw, vn.linhdo.qlct.data.model.Profile p, String key) {
+        sw.setChecked(p.pref(key));
+        sw.setOnCheckedChangeListener((v, on) -> run(() -> profiles.updatePref(key, on)));
     }
 
     @Override

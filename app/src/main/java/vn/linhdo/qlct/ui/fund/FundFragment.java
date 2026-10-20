@@ -76,6 +76,18 @@ public class FundFragment extends Fragment {
         vm.balance().observe(getViewLifecycleOwner(), this::showBalance);
         vm.members().observe(getViewLifecycleOwner(), this::showMembers);
         vm.syncedAt().observe(getViewLifecycleOwner(), b.syncStatus::setText);
+        vm.fundTxPref().observe(getViewLifecycleOwner(), on -> {
+            if (on == null || b.prefFundTx.isChecked() == on) return;
+            b.prefFundTx.setChecked(on);
+        });
+        b.prefFundTx.setOnCheckedChangeListener((v, on) -> {
+            Boolean cur = vm.fundTxPref().getValue();
+            if (cur == null || cur != on) vm.setFundTxPref(on);
+        });
+        b.goalRow.setOnClickListener(v -> {
+            Ledger l = vm.ledger().getValue();
+            if (l != null && l.isOwner()) editGoal(l);
+        });
         vm.recent().observe(getViewLifecycleOwner(), list -> {
             recentAdapter.submitList(TransactionAdapter.group(list));
             Ui.visible(b.recentEmpty, list.isEmpty());
@@ -122,6 +134,10 @@ public class FundFragment extends Fragment {
         boolean owner = l.isOwner();
         b.fundDesc.setText((l.description == null || l.description.isEmpty() ? "" : l.description + "\n") + (owner ? "Bạn là chủ quỹ" : "Bạn là thành viên"));
         Ui.visible(b.invite.getRoot(), owner);
+        b.roleRule.setText(owner
+                ? "Bạn là chủ quỹ: chỉ chủ quỹ mời người mới, đổi tên, xoá quỹ và quản lý thành viên."
+                : "Chỉ chủ quỹ được mời người mới và quản lý thành viên. Bạn sửa / xoá được khoản mình ghi.");
+        showGoal(l, vm.balance().getValue());
         requireActivity().invalidateMenu();
         vm.load();
     }
@@ -156,6 +172,7 @@ public class FundFragment extends Fragment {
             boolean owner = l.isOwner();
             menu.add(1, 10, 10, "Giao dịch đã xoá");
             if (owner) {
+                menu.add(1, 13, 9, "Đặt mục tiêu tháng");
                 menu.add(1, 11, 11, "Đổi tên quỹ");
                 menu.add(1, 12, 12, "Quản lý mã mời");
             }
@@ -182,6 +199,9 @@ public class FundFragment extends Fragment {
                 case 11:
                     rename();
                     return true;
+                case 13:
+                    editGoal(vm.ledger().getValue());
+                    return true;
                 case 12:
                     vm.loadInvites();
                     return true;
@@ -198,6 +218,48 @@ public class FundFragment extends Fragment {
             }
         }
     };
+
+    /** Mục tiêu tháng: số dư so với mục tiêu; chủ quỹ chưa đặt thì mời đặt, thành viên thì ẩn (U5.1). */
+    private void showGoal(Ledger l, Balance bal) {
+        if (b == null || l == null || !l.isShared()) return;
+        boolean has = l.monthlyGoal != null && l.monthlyGoal > 0;
+        Ui.visible(b.goalRow, has || l.isOwner());
+        Ui.visible(b.goalBar, has);
+        Ui.visible(b.goalPercent, has);
+        String month = "tháng " + vn.linhdo.qlct.core.DateUtils.today().getMonthValue();
+        if (!has) {
+            b.goalLabel.setText("＋ Đặt mục tiêu " + month + " cho quỹ");
+            return;
+        }
+        b.goalLabel.setText("Mục tiêu " + month + " · " + Money.format(l.monthlyGoal));
+        long balance = bal == null ? 0 : bal.balance;
+        int pct = (int) Math.max(0, Math.round(balance * 100.0 / l.monthlyGoal));
+        b.goalPercent.setText(pct + "% mục tiêu");
+        b.goalBar.setProgressCompat(Math.min(100, pct), true);
+    }
+
+    private void editGoal(Ledger l) {
+        if (l == null) return;
+        EditText input = new EditText(requireContext());
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setHint("Ví dụ: 30.000.000");
+        vn.linhdo.qlct.ui.common.MoneyInputWatcher.attach(input);
+        if (l.monthlyGoal != null) input.setText(Money.group(l.monthlyGoal));
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        LinearLayout box = new LinearLayout(requireContext());
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(input, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        MaterialAlertDialogBuilder d = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Mục tiêu số dư quỹ mỗi tháng")
+                .setView(box)
+                .setNegativeButton("Huỷ", null)
+                .setPositiveButton("Lưu", (x, w) -> {
+                    Long v = vn.linhdo.qlct.ui.common.MoneyInputWatcher.value(input);
+                    if (v != null && v > 0) vm.setGoal(v);
+                });
+        if (l.monthlyGoal != null) d.setNeutralButton("Bỏ mục tiêu", (x, w) -> vm.setGoal(null));
+        d.show();
+    }
 
     private void showFundList(List<Ledger> ledgers) {
         b.fundList.removeAllViews();
@@ -220,6 +282,7 @@ public class FundFragment extends Fragment {
     private void showBalance(Balance bal) {
         if (bal == null) return;
         b.fundBalance.setText(Money.format(bal.balance));
+        showGoal(vm.ledger().getValue(), bal);
         b.fundTotals.setText("Đóng góp " + Money.format(bal.contribution) + " · đã chi " + Money.format(bal.expense)
                 + (bal.income > 0 ? " · thu khác " + Money.format(bal.income) : ""));
     }
@@ -229,12 +292,16 @@ public class FundFragment extends Fragment {
         Ledger l = vm.ledger().getValue();
         boolean owner = l != null && l.isOwner();
         b.membersTitle.setText("Thành viên · " + vm.periodLabel() + " ▾");
+        long totalContribution = 0;
+        for (MemberSummary x : list) totalContribution += x.contribution;
         for (MemberSummary m : list) {
             ItemMemberBinding row = ItemMemberBinding.inflate(getLayoutInflater(), b.members, false);
             row.avatar.setText(m.displayName.isEmpty() ? "?" : m.displayName.substring(0, 1).toUpperCase());
             boolean me = m.userId.equals(vm.myId());
             row.name.setText(m.displayName + (me ? " (bạn)" : "") + (m.isOwner() ? " · chủ quỹ" : "") + (m.hasLeft() ? " · đã rời" : ""));
-            row.detail.setText("Đóng góp " + Money.format(m.contribution) + " · đã chi " + Money.format(m.expense));
+            row.detail.setText("Góp " + Money.format(m.contribution)
+                    + (totalContribution > 0 ? " (" + Math.round(m.contribution * 100.0 / totalContribution) + "% quỹ)" : "")
+                    + " · đã chi " + Money.format(m.expense));
             row.getRoot().setAlpha(m.hasLeft() ? 0.6f : 1f);
             // Chạm → giao dịch của thành viên đó (F3.2 AC3).
             row.getRoot().setOnClickListener(v -> {

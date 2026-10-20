@@ -141,6 +141,7 @@ public class BudgetFragment extends Fragment {
         });
     }
 
+    /** Sheet chỉnh ngân sách (U5.4): áp dụng cho tổng hoặc một danh mục, số tiền to + chip nhập nhanh. */
     private void showDialog(@Nullable BudgetStatus existing, List<Category> cats) {
         if (b == null) return;
         List<String> names = new ArrayList<>();
@@ -151,29 +152,42 @@ public class BudgetFragment extends Fragment {
             names.add(c.name);
             ids.add(c.id);
         }
-        LinearLayout box = new LinearLayout(requireContext());
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad / 2, pad, 0);
-        Spinner spinner = new Spinner(requireContext());
-        spinner.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, names));
-        EditText amount = new EditText(requireContext());
-        amount.setHint("Số tiền mỗi tháng");
-        amount.setInputType(InputType.TYPE_CLASS_NUMBER);
-        MoneyInputWatcher.attach(amount);
-        box.addView(spinner);
-        box.addView(amount);
+        com.google.android.material.bottomsheet.BottomSheetDialog dialog = new com.google.android.material.bottomsheet.BottomSheetDialog(requireContext());
+        vn.linhdo.qlct.databinding.SheetBudgetBinding s = vn.linhdo.qlct.databinding.SheetBudgetBinding.inflate(getLayoutInflater());
+        s.category.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, names));
+        final int[] picked = {0};
+        s.category.setText(names.get(0), false);
+        s.category.setOnItemClickListener((parent, v, pos, id) -> picked[0] = pos);
+        MoneyInputWatcher.attach(s.amount);
+        s.chip000.setOnClickListener(v -> {
+            Long cur = MoneyInputWatcher.value(s.amount);
+            if (cur != null && cur > 0) s.amount.setText(Money.group(cur * 1000));
+        });
+        s.chip1m.setOnClickListener(v -> s.amount.setText(Money.group(1_000_000)));
+        s.chip3m.setOnClickListener(v -> s.amount.setText(Money.group(3_000_000)));
+        s.chip5m.setOnClickListener(v -> s.amount.setText(Money.group(5_000_000)));
         if (existing != null) {
-            spinner.setSelection(Math.max(0, ids.indexOf(existing.categoryId)));
-            spinner.setEnabled(false);
-            amount.setText(Money.group(existing.amount));
+            s.title.setText("Sửa ngân sách " + existing.categoryName);
+            picked[0] = Math.max(0, ids.indexOf(existing.categoryId));
+            s.category.setText(names.get(picked[0]), false);
+            s.categoryLayout.setEnabled(false);
+            s.amount.setText(Money.group(existing.amount));
+            Ui.visible(s.delete, true);
+            s.delete.setOnClickListener(v -> {
+                dialog.dismiss();
+                vm.delete(existing.budgetId);
+            });
         }
-        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(existing == null ? "Đặt ngân sách" : "Sửa ngân sách")
-                .setView(box)
-                .setNegativeButton("Huỷ", null)
-                .setPositiveButton("Lưu", (d, w) -> vm.save(ids.get(spinner.getSelectedItemPosition()), MoneyInputWatcher.value(amount)));
-        if (existing != null) dialog.setNeutralButton("Xoá", (d, w) -> vm.delete(existing.budgetId));
+        s.save.setOnClickListener(v -> {
+            Long value = MoneyInputWatcher.value(s.amount);
+            if (value == null || value <= 0) {
+                s.amount.setError("Nhập hạn mức");
+                return;
+            }
+            dialog.dismiss();
+            vm.save(ids.get(picked[0]), value);
+        });
+        dialog.setContentView(s.getRoot());
         dialog.show();
     }
 }

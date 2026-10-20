@@ -31,6 +31,9 @@ public class FundViewModel extends ViewModel {
     private final TransactionRepository transactions;
     private final TokenStore tokens;
     private final AppExecutors executors;
+    private final vn.linhdo.qlct.data.repo.ProfileRepository profiles;
+    /** Cài đặt "báo tôi mọi giao dịch trong quỹ" (notify_prefs.fund_tx) cho thẻ Quyền & thông báo (U5.3). */
+    private final MutableLiveData<Boolean> fundTxPref = new MutableLiveData<>();
 
     private final MutableLiveData<Balance> balance = new MutableLiveData<>();
     private final MutableLiveData<List<MemberSummary>> members = new MutableLiveData<>(new ArrayList<>());
@@ -51,7 +54,9 @@ public class FundViewModel extends ViewModel {
     private final Runnable poll = this::pollOnce;
 
     @Inject
-    public FundViewModel(LedgerRepository ledgers, TransactionRepository transactions, TokenStore tokens, AppExecutors executors) {
+    public FundViewModel(LedgerRepository ledgers, TransactionRepository transactions, TokenStore tokens, AppExecutors executors,
+                         vn.linhdo.qlct.data.repo.ProfileRepository profiles) {
+        this.profiles = profiles;
         this.ledgers = ledgers;
         this.transactions = transactions;
         this.tokens = tokens;
@@ -63,6 +68,23 @@ public class FundViewModel extends ViewModel {
     public LiveData<Balance> balance() { return balance; }
     public LiveData<List<MemberSummary>> members() { return members; }
     public LiveData<String> syncedAt() { return syncedAt; }
+    public LiveData<Boolean> fundTxPref() { return fundTxPref; }
+
+    public void setFundTxPref(boolean on) {
+        executors.io(() -> {
+            try {
+                profiles.updatePref("fund_tx", on);
+                fundTxPref.postValue(on);
+            } catch (ApiException e) {
+                message.postValue(new Event<>(e.getMessage()));
+            }
+        });
+    }
+
+    public void setGoal(Long goal) {
+        Ledger l = ledgers.currentValue();
+        runThenReload(() -> ledgers.setMonthlyGoal(l.id, goal), goal == null ? "Đã bỏ mục tiêu tháng." : "Đã đặt mục tiêu tháng.");
+    }
     public LiveData<List<vn.linhdo.qlct.data.model.Transaction>> recent() { return recent; }
     public LiveData<Boolean> loading() { return loading; }
     public LiveData<Event<String>> message() { return message; }
@@ -131,6 +153,8 @@ public class FundViewModel extends ViewModel {
                 to = DateUtils.endOfMonth(today);
         }
         members.postValue(ledgers.memberSummary(l.id, from, to));
+        vn.linhdo.qlct.data.model.Profile me = profiles.me(false);
+        fundTxPref.postValue(me == null || me.pref("fund_tx"));
         TransactionRepository.Filter f = new TransactionRepository.Filter();
         f.limit = 5;
         recent.postValue(transactions.list(l.id, f));

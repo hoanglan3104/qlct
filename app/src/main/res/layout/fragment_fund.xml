@@ -117,6 +117,48 @@
                             android:textColor="@color/on_hero"
                             android:textSize="13sp" />
 
+                        <!-- Mục tiêu tháng (U5.1): số dư quỹ so với mục tiêu chủ quỹ đặt -->
+                        <LinearLayout
+                            android:id="@+id/goal_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:id="@+id/goal_label"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textColor="@color/on_hero_2"
+                                    android:textSize="12.5sp" />
+
+                                <TextView
+                                    android:id="@+id/goal_percent"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                                    android:textColor="@color/on_hero"
+                                    android:textSize="12.5sp" />
+                            </LinearLayout>
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/goal_bar"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:max="100"
+                                app:indicatorColor="@color/on_hero_2"
+                                app:trackColor="#2EFFFFFF"
+                                app:trackCornerRadius="6dp"
+                                app:trackThickness="6dp" />
+                        </LinearLayout>
+
                         <TextView
                             android:id="@+id/sync_status"
                             android:layout_width="match_parent"
@@ -184,6 +226,60 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Quyền & thông báo (U5.3, QU5: chưa làm duyệt chi) -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Qlct.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/Qlct.Eyebrow" android:text="MINH BẠCH" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Quyền &amp; thông báo"
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/pref_fund_tx"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:minHeight="48dp"
+                            android:text="Báo tôi mọi giao dịch mới trong quỹ" />
+
+                        <TextView
+                            android:id="@+id/role_rule"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/text_2"
+                            android:textSize="13sp"
+                            app:drawableStartCompat="@drawable/ic_person_add"
+                            app:drawableTint="@color/brand" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="Mỗi khoản thêm, sửa, xoá đều được lưu lịch sử kèm tên người làm — không ai sửa âm thầm được."
+                            android:textColor="@color/text_2"
+                            android:textSize="13sp"
+                            app:drawableStartCompat="@drawable/ic_history"
+                            app:drawableTint="@color/brand" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

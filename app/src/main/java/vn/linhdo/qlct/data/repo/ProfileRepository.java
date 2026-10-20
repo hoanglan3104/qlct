@@ -53,6 +53,12 @@ public class ProfileRepository {
         update(changes);
     }
 
+    public void setBudgetAlertPct(int pct) throws ApiException {
+        JsonObject changes = new JsonObject();
+        changes.addProperty("budget_alert_pct", pct);
+        update(changes);
+    }
+
     public void updatePref(String key, boolean enabled) throws ApiException {
         Profile p = me(false);
         JsonObject prefs = p != null && p.notifyPrefs != null ? p.notifyPrefs.deepCopy() : new JsonObject();

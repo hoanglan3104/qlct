@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sheet "Chỉnh ngân sách" (docs/ui-upgrade "Kế hoạch tháng", UI-UPGRADE-PLAN U5.4). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingBottom="20dp">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView style="@style/Qlct.Eyebrow" android:text="KẾ HOẠCH THÁNG" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Chỉnh ngân sách"
+        android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Ngân sách áp dụng cho mọi tháng. Nếp dùng con số này để tính hạn mức an toàn và báo khi sắp chạm mức."
+        android:textAppearance="@style/TextAppearance.Qlct.Caption" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/category_layout"
+        style="@style/Qlct.TextField.Dropdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:hint="Áp dụng cho">
+
+        <AutoCompleteTextView
+            android:id="@+id/category"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Hạn mức mỗi tháng"
+        android:textColor="@color/text_2"
+        android:textSize="12.5sp" />
+
+    <EditText
+        android:id="@+id/amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:gravity="center"
+        android:hint="0 đ"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:textAppearance="?attr/textAppearanceHeadlineLarge"
+        android:textColorHint="@color/text_3" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        app:chipSpacingHorizontal="6dp">
+
+        <com.google.android.material.chip.Chip android:id="@+id/chip_000" style="@style/Qlct.Chip.Action" android:text="+000" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_1m" style="@style/Qlct.Chip.Action" android:text="1tr" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_3m" style="@style/Qlct.Chip.Action" android:text="3tr" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_5m" style="@style/Qlct.Chip.Action" android:text="5tr" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:text="Lưu ngân sách"
+        app:cornerRadius="26dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/delete"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Xoá ngân sách này"
+        android:textColor="@color/danger"
+        android:visibility="gone" />
+</LinearLayout>
