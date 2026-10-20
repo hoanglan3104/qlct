@@ -234,6 +234,22 @@ Hệ quả trực tiếp của D1. Supabase là các HTTP API chuẩn, nên app 
 - **Chưa làm** so với mockup: skeleton khi tải (vẫn dùng vòng quay kéo xuống); chip số tiền là mức cố định
   50k / 100k / 200k, chưa theo mức hay dùng; lưới danh mục theo `sort_order`, chưa sắp theo tần suất.
 
+### D15. Nâng cấp giao diện "Nếp" theo `docs/ui-upgrade/index.html` 🔄 (Tan chốt mặc định QU1–QU7, 2026-10-20)
+
+Kế hoạch: [`UI-UPGRADE-PLAN.md`](UI-UPGRADE-PLAN.md). Thay D14 dần theo phase U1–U6.
+
+- **Điều hướng 5 tab:** Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo. Bỏ tab "Khác": cài đặt mở từ lời
+  chào trên đầu màn, ngân sách từ thẻ ngân sách, đổi sổ / quỹ từ dòng ngày trên đầu (QU4). ID đích cũ trong
+  `nav_graph` giữ nguyên để deep link thông báo / `qlct://invite` không gãy.
+- **Tên:** app vẫn là "Quản lý chi tiêu"; "Nếp" là tên trợ lý AI và tab Nếp AI (QU1).
+- **Màu:** bộ Emerald làm mặc định, kèm bản tối tự dựng vì mockup không có dark mode mà NFR-9 bắt buộc (QU2).
+  Indigo & Mint và Sage làm ở phase cuối (QU3).
+- **Font (U0.3, kiểm bảng ký tự 2026-10-20):** Plus Jakarta Sans đủ toàn bộ dấu tiếng Việt → dùng cho **mọi chữ**.
+  Outfit thiếu 110 ký tự (ơ, ư, ạ, ả, ẫ, ỹ…) nhưng đủ chữ số, ".", "đ", "%", "×", "−" → **chỉ dùng cho chuỗi số tiền**
+  (số dư, số tiền lớn, ô số liệu; kiểu `TextAppearance.Qlct.Number`). Bỏ Be Vietnam Pro (thay D14).
+- **Không làm trong đợt này:** duyệt chi trong quỹ (QU5). "Hỏi nhanh" dựng câu trả lời từ RPC, không gọi AI
+  mỗi lần hỏi (QU6).
+
 ## 3. App Android
 
 ### 3.1 Thư viện

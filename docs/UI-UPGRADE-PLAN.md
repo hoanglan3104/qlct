@@ -76,24 +76,31 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
 
 - [x] **U0.1** [DOC] Chốt QU1–QU7 với Linh; ghi câu trả lời vào Mục 2.
   ↳ 2026-10-20: dùng mặc định cho cả 7 câu.
-- [ ] **U0.2** [DOC] DESIGN: thêm D15 (giao diện "Nếp"), sửa mục điều hướng (5 tab mới), ghi những gì bỏ / giữ so với D14.
-- [ ] **U0.3** [OPS] Kiểm font Outfit + Plus Jakarta Sans hiển thị đủ dấu tiếng Việt (ấ, ặ, ữ, ỹ…) trên máy thật; quyết định QU7.
+- [x] **U0.2** [DOC] DESIGN: thêm D15 (giao diện "Nếp"), sửa mục điều hướng (5 tab mới), ghi những gì bỏ / giữ so với D14.
+- [x] **U0.3** [OPS] Kiểm font Outfit + Plus Jakarta Sans hiển thị đủ dấu tiếng Việt (ấ, ặ, ữ, ỹ…) trên máy thật; quyết định QU7.
+  ↳ Kiểm bảng ký tự: Plus Jakarta Sans đủ; Outfit thiếu 110 ký tự tiếng Việt → Outfit chỉ cho số tiền (DESIGN D15).
 
 **Xong khi:** mọi câu hỏi có câu trả lời hoặc đã áp mặc định.
 
 ### Phase U1 — Nền tảng giao diện
 
-- [ ] **U1.1** [FE] Tên app / chuỗi thương hiệu theo QU1 (`app_name`, màn đăng nhập, tên trợ lý "Nếp").
-- [ ] **U1.2** [FE] Token theo bộ Emerald (`--bg`, `--surface*`, `--ink*`, `--muted`, `--line*`, `--jade*`, hero gradient) vào `colors.xml`; tự dựng bản tối tương ứng (QU2). Cấu trúc theme cho phép thêm Indigo / Sage sau (overlay theme).
-- [ ] **U1.3** [FE] Font theo QU7: `res/font/` + kiểu chữ display (Outfit) cho số tiền lớn và tiêu đề; giấy phép OFL vào `third_party/fonts/`.
+- [x] **U1.1** [FE] Tên app / chuỗi thương hiệu theo QU1 (`app_name`, màn đăng nhập, tên trợ lý "Nếp").
+  ↳ Giữ "Quản lý chi tiêu"; tab và dòng nguồn nhận xét dùng "Nếp AI".
+- [x] **U1.2** [FE] Token theo bộ Emerald (`--bg`, `--surface*`, `--ink*`, `--muted`, `--line*`, `--jade*`, hero gradient) vào `colors.xml`; tự dựng bản tối tương ứng (QU2). Cấu trúc theme cho phép thêm Indigo / Sage sau (overlay theme).
+  ↳ Tên màu cũ giữ nguyên nên mọi màn đổi theo; thẻ hero dùng `bg_hero` (gradient + quầng sáng). Bản tối đã dựng, **chưa chụp kiểm trên máy**.
+- [x] **U1.3** [FE] Font theo QU7: `res/font/` + kiểu chữ display (Outfit) cho số tiền lớn và tiêu đề; giấy phép OFL vào `third_party/fonts/`.
+  ↳ Plus Jakarta Sans cho chữ, Outfit chỉ cho số tiền (`TextAppearance.Qlct.Number`, `Qlct.HeroBoxValue`); gỡ Be Vietnam Pro.
 - [ ] **U1.4** [FE] Thành phần dùng chung: thẻ hero gradient + glow (drawable layer-list), bóng đổ thẻ nhẹ, chip danh mục ngang, ô số liệu 3 cột, thanh tiến độ bo tròn, hàng "Đã đồng bộ".
-- [ ] **U1.5** [FE] Điều hướng 5 tab mới (`bottom_nav.xml`, `nav_graph.xml`): Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo; thanh trên: dòng "NẾP · Thứ ba, 20/10" + "Chào {tên}", chuông có badge, nút đổi giao diện. Cài đặt / ngân sách / đổi sổ theo QU4.
+  ↳ Đã có: thẻ hero gradient, bóng thẻ nhẹ, bo góc control 14 dp, nhãn "Đã đồng bộ", ô hero tự co số. **Còn:** chip danh mục ngang và ô số liệu 3 cột (làm cùng U2.3).
+- [x] **U1.5** [FE] Điều hướng 5 tab mới (`bottom_nav.xml`, `nav_graph.xml`): Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo; thanh trên: dòng "NẾP · Thứ ba, 20/10" + "Chào {tên}", chuông có badge, nút đổi giao diện. Cài đặt / ngân sách / đổi sổ theo QU4.
+  ↳ Tab Báo cáo dùng màn Thống kê, Nếp AI dùng màn Phân tích (sẽ làm lại ở U3, U4). Tab "Khác" thành trang Tài khoản mở từ lời chào. Nút đổi giao diện để tới U6.
 
 **Xong khi:** app chạy với 5 tab mới (màn cũ tạm gắn vào tab tương ứng), chữ và màu theo Emerald ở cả sáng / tối.
 
 ### Phase U2 — Tổng quan và Giao dịch
 
 - [ ] **U2.1** [FE] Màn **Tổng quan** (mới): hero tổng số dư + thu / chi tháng + 2 nút (Thêm giao dịch, Xem báo cáo); thẻ ngân sách (còn lại, đã chi, %, hạn mức an toàn hôm nay); ghi chép nhanh 3 cách; cơ cấu chi tiêu (thanh ngang theo danh mục); thẻ "Nếp nhận thấy" (1 câu từ nhận xét tháng đã cache); giao dịch gần đây (5 dòng); thẻ quỹ chung (số dư, % mục tiêu, Mở quỹ).
+  ↳ Bản đầu (làm cùng U1.5 để tab không rỗng): hero số dư sổ đang xem + thu / chi + 2 nút, thẻ ngân sách + hạn mức an toàn hôm nay (có unit test), ghi chép nhanh 3 cách, 5 giao dịch gần đây. **Còn:** cơ cấu chi tiêu, "Nếp nhận thấy", thẻ quỹ chung, tổng số dư mọi sổ (U2.2).
 - [ ] **U2.2** [BE/FE] RPC `total_balance()` + test RLS; hạn mức an toàn hôm nay tính ở app (ẩn khi chưa đặt ngân sách).
 - [ ] **U2.3** [FE] Màn **Giao dịch**: 3 ô Chi · Thu · Số giao dịch, ô tìm kiếm luôn hiện, chip danh mục cuộn ngang (Tất cả + danh mục có trong kỳ), trạng thái rỗng "Không tìm thấy giao dịch · Xóa bộ lọc". Giữ vuốt xoá + Hoàn tác, phân trang (NFR-3), băng mất mạng.
 - [ ] **U2.4** [FE] Sheet **Thêm giao dịch** dạng tab Nhập tay / Hóa đơn / Sản phẩm: tab Hóa đơn có khung xem ảnh, nút "Trích xuất bằng AI", trạng thái "Đang đọc hóa đơn…", rồi form xác nhận ngay trong sheet.
