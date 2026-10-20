@@ -94,6 +94,11 @@ public final class Query {
         return this;
     }
 
+    public Query offset(int offset) {
+        params.put("offset", Integer.toString(offset));
+        return this;
+    }
+
     public Query onConflict(String columns) {
         params.put("on_conflict", columns);
         return this;

@@ -83,6 +83,13 @@ public class TransactionListFragment extends Fragment {
 
         adapter = new TransactionAdapter(t -> nav().navigate(R.id.transactionDetailFragment, detailArgs(t.id)));
         b.list.setAdapter(new ConcatAdapter(new HeaderAdapter(header.getRoot()), adapter));
+        b.list.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
+                LinearLayoutManager lm = (LinearLayoutManager) rv.getLayoutManager();
+                if (dy > 0 && lm != null && lm.findLastVisibleItemPosition() >= lm.getItemCount() - 30) vm.loadMore();
+            }
+        });
 
         b.refresh.setOnRefreshListener(vm::refresh);
         b.add.setOnClickListener(v -> openForm(Transaction.EXPENSE));

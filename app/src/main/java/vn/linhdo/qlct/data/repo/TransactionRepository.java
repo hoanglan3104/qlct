@@ -40,7 +40,9 @@ public class TransactionRepository {
         public String createdBy;
         public String search;
         public boolean deletedOnly;
-        public int limit = 300;
+        /** Trang tải mỗi lần (PostgREST trả tối đa 1000 dòng / request). */
+        public int limit = 200;
+        public int offset = 0;
     }
 
     @Inject
@@ -58,7 +60,8 @@ public class TransactionRepository {
 
     public List<Transaction> list(String ledgerId, Filter f) throws ApiException {
         Query q = Query.of().select(SELECT).eq("ledger_id", ledgerId)
-                .order("occurred_on.desc,occurred_at.desc.nullslast,created_at.desc").limit(f.limit);
+                .order("occurred_on.desc,occurred_at.desc.nullslast,created_at.desc,id.desc").limit(f.limit);
+        if (f.offset > 0) q.offset(f.offset);
         if (f.deletedOnly) q.isNot("deleted_at", "null");
         else q.is("deleted_at", "null");
         if (f.from != null && f.to != null) q.and("(occurred_on.gte." + f.from + ",occurred_on.lte." + f.to + ")");

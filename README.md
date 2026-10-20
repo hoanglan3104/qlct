@@ -20,7 +20,7 @@ supabase/
                         dispatch-notification, cleanup-attachments; _shared/ là code dùng chung + unit test
   seed.sql              Chỉ cho local: secret Vault để database gọi được Edge Function
   seed_sample_prices.sql  Cửa hàng + bảng giá MẪU cho demo so sánh giá
-scripts/                seed-demo.mjs (dữ liệu demo), test-rls.mjs, test-functions.mjs
+scripts/                seed-demo.mjs (dữ liệu demo), seed-perf.mjs (2.000 giao dịch), test-rls.mjs, test-functions.mjs
 spike/ocr/              Script đo độ chính xác đọc hóa đơn của các model OpenAI (PLAN Phase 0)
 .github/workflows/      CI: test Android + build APK, test Edge Function, test database
 ```
@@ -65,6 +65,9 @@ npm run db:seed-demo
 
 Tài khoản demo local: `demo.an@qlct.local` (chủ quỹ) và `demo.binh@qlct.local` (thành viên), mật khẩu mặc định
 `demo1234` (đặt `DEMO_PASSWORD` để đổi). Chỉ dùng cho local; trên project thật hãy đặt mật khẩu khác.
+
+Đo hiệu năng danh sách (NFR-3): `node scripts/seed-perf.mjs` tạo tài khoản `demo.nhieu@qlct.local` với 2.000
+giao dịch trong 365 ngày.
 
 ## Chạy app trên điện thoại thật
 

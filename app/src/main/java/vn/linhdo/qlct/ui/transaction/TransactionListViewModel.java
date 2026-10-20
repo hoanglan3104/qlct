@@ -63,6 +63,12 @@ public class TransactionListViewModel extends ViewModel {
     private int generation;
     private final Runnable poll = this::pollOnce;
 
+    /** Phân trang: giữ các trang đã tải, cuộn gần cuối thì tải thêm (NFR-3). */
+    static final int PAGE = 200;
+    private final List<Transaction> loaded = new ArrayList<>();
+    private boolean endReached;
+    private boolean loadingMore;
+
     @Inject
     public TransactionListViewModel(LedgerRepository ledgers, TransactionRepository transactions, StatsRepository stats,
                                     CategoryRepository categories, AppExecutors executors) {
@@ -115,7 +121,8 @@ public class TransactionListViewModel extends ViewModel {
         if (changed) {
             lastUpdate = "";
             if (!fixedRange) filter.categoryId = null;
-            load();
+            resetPaging();
+        load();
         }
     }
 
@@ -129,6 +136,7 @@ public class TransactionListViewModel extends ViewModel {
         period = Period.CUSTOM;
         filter.from = from;
         filter.to = to;
+        resetPaging();
         load();
     }
 
@@ -136,21 +144,25 @@ public class TransactionListViewModel extends ViewModel {
         if (fixedRange || p == period || p == Period.CUSTOM) return;
         period = p;
         applyPeriod();
+        resetPaging();
         load();
     }
 
     public void setType(String type) {
         filter.type = type;
+        resetPaging();
         load();
     }
 
     public void setSearch(String text) {
         filter.search = text;
+        resetPaging();
         load();
     }
 
     public void setCategory(String categoryId) {
         filter.categoryId = categoryId;
+        resetPaging();
         load();
     }
 
@@ -190,6 +202,9 @@ public class TransactionListViewModel extends ViewModel {
         items.setValue(UiState.loading(prev == null ? null : prev.data));
         executors.io(() -> {
             try {
+                // Tải lại (đổi bộ lọc / polling / sau khi sửa) giữ nguyên số dòng đang xem, tối đa 1000 dòng / request.
+                filter.offset = 0;
+                filter.limit = Math.min(1000, Math.max(PAGE, loaded.size()));
                 List<Transaction> list = transactions.list(id, filter);
                 Balance b = ledgers.balance(id);
                 LocalDate today = DateUtils.today();
@@ -203,11 +218,68 @@ public class TransactionListViewModel extends ViewModel {
                 lastUpdate = transactions.latestUpdate(id);
                 if (gen != generation) return; // đã có lần tải mới hơn
                 summary.postValue(s);
+                synchronized (loaded) {
+                    loaded.clear();
+                    loaded.addAll(list);
+                    endReached = list.size() < filter.limit;
+                }
                 items.postValue(UiState.success(TransactionAdapter.group(list)));
             } catch (ApiException e) {
                 if (gen == generation) items.postValue(UiState.error(e.getMessage(), prev == null ? null : prev.data));
             }
         });
+    }
+
+    /** Đổi bộ lọc / sổ → bắt đầu lại từ trang đầu. */
+    private void resetPaging() {
+        synchronized (loaded) {
+            loaded.clear();
+            endReached = false;
+        }
+    }
+
+    /** Gọi khi cuộn gần cuối danh sách. */
+    public void loadMore() {
+        if (ledgerId == null || endReached || loadingMore) return;
+        loadingMore = true;
+        final String id = ledgerId;
+        final int gen = generation;
+        final int offset;
+        synchronized (loaded) {
+            offset = loaded.size();
+        }
+        executors.io(() -> {
+            try {
+                TransactionRepository.Filter page = copyFilter();
+                page.offset = offset;
+                page.limit = PAGE;
+                List<Transaction> more = transactions.list(id, page);
+                if (gen != generation) return; // bộ lọc đã đổi trong lúc tải
+                List<Transaction> all;
+                synchronized (loaded) {
+                    loaded.addAll(more);
+                    endReached = more.size() < PAGE;
+                    all = new ArrayList<>(loaded);
+                }
+                items.postValue(UiState.success(TransactionAdapter.group(all)));
+            } catch (ApiException e) {
+                message.postValue(new Event<>(e.getMessage()));
+            } finally {
+                loadingMore = false;
+            }
+        });
+    }
+
+    private TransactionRepository.Filter copyFilter() {
+        TransactionRepository.Filter f = new TransactionRepository.Filter();
+        f.from = filter.from;
+        f.to = filter.to;
+        f.categoryId = filter.categoryId;
+        f.type = filter.type;
+        f.createdBy = filter.createdBy;
+        f.search = filter.search;
+        f.deletedOnly = filter.deletedOnly;
+        return f;
     }
 
     public void restore(String transactionId) {
