@@ -29,3 +29,6 @@ app/google-services.json
 # Spike: ảnh thật và kết quả có thể chứa thông tin cá nhân
 spike/ocr/images/
 spike/ocr/results/
+
+# Video demo (lớn, không đưa vào git)
+demo-video/

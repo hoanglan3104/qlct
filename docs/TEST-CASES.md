@@ -142,7 +142,7 @@ bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
 |---|---|---|---|
 | NFR-1 | Android 8.0+ | `minSdk 26`; chạy trên Android 11 | 🟡 chưa có máy Android 8 |
 | NFR-2 | Mở app ≤ 3 giây | MÁY `am start -W`: 2.313–2.578 ms (lần đầu sau khi cài chậm hơn) | ✅ |
-| NFR-3 | 2.000 giao dịch cuộn không giật | — | ⬜ dữ liệu demo mới ~450 giao dịch |
+| NFR-3 | 2.000 giao dịch cuộn không giật | MÁY: `scripts/seed-perf.mjs` (2.000 giao dịch), lọc "Tất cả", vuốt nhanh 35 lần tới giao dịch #1 (tải theo trang 200 dòng). `dumpsys gfxinfo`: 3.290 khung hình, giật 2,64 %, p50 8 ms, p95 14 ms, p99 19 ms; bộ nhớ ~120 MB; không crash | ✅ |
 | NFR-4 | Quyền kiểm ở server | RLS (62 kiểm tra) | ✅ |
 | NFR-5 | Không có secret trong APK / repo | Giải nén APK: chỉ có anon key (role `anon`); git history sạch | ✅ |
 | NFR-6 | Không lưu đủ số tài khoản; ảnh chỉ thành viên mở được | FN + RLS | ✅ |

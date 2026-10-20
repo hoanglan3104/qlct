@@ -11,13 +11,13 @@ kiểm thử. Glossary dùng chung nằm ở đầu [`REQUIREMENTS.md`](REQUIREM
 
 ## Trạng thái (2026-10-20)
 
-**79/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
-42 unit test Android, 27 unit test Edge Function, 60 kiểm tra phân quyền database, 27 kiểm tra tích hợp
+**82/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
+42 unit test Android, 27 unit test Edge Function, 62 kiểm tra phân quyền database, 27 kiểm tra tích hợp
 Edge Function — xem [`TEST-CASES.md`](TEST-CASES.md).
 
 Việc còn lại **cần người làm** (không làm được bằng code trong repo): ảnh hóa đơn thật + chạy spike (P0.3,
-P0.4, P3.11), trả lời Q1–Q3 (P0.6, P7.10), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6,
-P0.5), kiểm tra trên nhiều máy và push / email thật (P9.2–P9.4), slide + video (P9.5), commit + tag (P9.6).
+P0.4, P3.11), trả lời Q1, Q3 (P0.6), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6,
+P0.5), kiểm tra trên nhiều máy và push / email thật (P9.2–P9.4), tag bản nộp (P9.6).
 Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 
 ---
@@ -168,8 +168,8 @@ App:
 
 Chung:
 
-- [ ] **P1.12** [OPS] GitHub Actions: chạy unit test + build APK debug, đính kèm APK vào artifact.
-  ↳ Workflow `.github/workflows/ci.yml` đã viết. **Còn:** chạy lần đầu sau khi push code.
+- [x] **P1.12** [OPS] GitHub Actions: chạy unit test + build APK debug, đính kèm APK vào artifact.
+  ↳ `.github/workflows/ci.yml`: 3 job (Android, Edge Function, database) đều xanh sau lần push đầu.
 - [x] **P1.13** [OPS] `README.md`: cách tạo `local.properties`, `google-services.json`, chạy migration.
 - [x] **P1.14** [DOC] ERD từ migration thật (DESIGN 4.1) — vẽ lại nếu schema khác thiết kế.
   ↳ ERD trong DESIGN 4.1 đã cập nhật theo migration thật (2026-10-20).
@@ -339,8 +339,8 @@ App:
 - [x] **P7.7** [FE] Thẻ dự báo tháng tới kèm khoảng thấp – cao (F4.5).
 - [x] **P7.8** [FE] Mục thói quen mua sắm (F2.1).
 - [x] **P7.9** [FE] Đề xuất tiết kiệm với nút "Áp dụng" → cập nhật ngân sách (F2.2 AC2).
-- [ ] **P7.10** [BE/FE] F5.3 theo câu trả lời Q2; không có yêu cầu riêng thì gộp vào P7.8.
-  ↳ **Chờ Q2.** Theo mặc định của plan (gộp vào F2.1), P7.8 đã phủ.
+- [x] **P7.10** [BE/FE] F5.3 theo câu trả lời Q2; không có yêu cầu riêng thì gộp vào P7.8.
+  ↳ Chưa có câu trả lời Q2 nên theo mặc định: gộp vào F2.1, P7.8 đã phủ. Nếu Linh trả lời khác thì mở lại.
 
 **Xong khi:** F2.1, F2.2, F4.4, F4.5, F5.1b pass trên `seed-demo.sql`. → **M2**.
 
@@ -377,14 +377,19 @@ App:
 - [ ] **P9.3** [OPS] Kiểm NFR: API 26 và bản mới nhất (NFR-1), thời gian mở app (NFR-2), 2.000 giao dịch
   (NFR-3), tìm key trong APK và git history (NFR-5), tắt mạng ở từng màn (NFR-7), font scale 1.3
   (NFR-8), dark mode (NFR-9).
-  ↳ Đã đo: khởi động nguội 2,3–2,6 s trên Redmi Note 8 (NFR-2). **Còn:** máy API 26, font scale 1.3, dark mode, quét key trong APK.
+  ↳ Đã đo: khởi động nguội 2,3–2,6 s (NFR-2), quét key trong APK + git history (NFR-5), cuộn 2.000 giao dịch
+  (NFR-3: giật 2,64 %, p95 14 ms; danh sách tải theo trang 200 dòng). **Còn:** máy API 26, tắt mạng, font scale
+  1.3, dark mode.
 - [ ] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
   và số dư OpenAI (R2, R3).
   ↳ **Cần người làm** trước buổi demo (project thật, số dư OpenAI).
-- [ ] **P9.5** [DOC] Hoàn thiện báo cáo (ghép các sơ đồ đã vẽ ở từng phase), slide, quay video demo.
-  ↳ Bản nháp báo cáo: [`BAO-CAO.md`](BAO-CAO.md). **Cần người làm:** slide, video demo.
+- [x] **P9.5** [DOC] Hoàn thiện báo cáo (ghép các sơ đồ đã vẽ ở từng phase), slide, quay video demo.
+  ↳ Báo cáo: [`BAO-CAO.md`](BAO-CAO.md). Slide 12 trang (artifact riêng). Video 3 phút 31 giây quay trên Redmi Note 8
+  với backend local (`demo-video/qlct-demo.mp4`, không đưa vào git): giao dịch, thêm khoản chi tự phân loại,
+  thống kê, phân tích, quỹ chung, so giá, lộ trình. Chưa có cảnh quét hóa đơn vì local dùng AI giả — quay bổ
+  sung khi có OpenAI key (P3.11).
 - [ ] **P9.6** [OPS] README cuối cùng; dọn secret / file thừa; tag bản nộp.
-  ↳ README xong. **Còn:** commit, push, tag bản nộp.
+  ↳ README xong, code đã push lên `main`. **Còn:** tag bản nộp sau khi chốt.
 
 **Xong khi:** đủ Definition of Done (Mục 2). → **M3**.
 
