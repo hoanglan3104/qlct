@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "note": "Từ điển phân loại mặc định (DESIGN 6.2 bước 3). Từ khoá đã bỏ dấu, chữ thường. Dùng chung cho Edge Function và app Android (app đọc file này qua Gradle assets).",
+  "expense": {
+    "Ăn uống": ["ca phe", "cafe", "coffee", "tra sua", "tra da", "pho", "bun", "com", "com tam", "banh mi", "banh cuon", "xoi", "an sang", "an trua", "an toi", "an vat", "nha hang", "quan an", "highlands", "starbucks", "phuc long", "kfc", "lotteria", "jollibee", "pizza", "lau", "nuong", "grabfood", "shopeefood", "baemin", "do an", "sinh to", "che", "nuoc mia", "kem", "banh", "tra chanh", "bia"],
+    "Mua sắm": ["shopee", "lazada", "tiki", "sendo", "tiktok shop", "quan ao", "ao", "giay", "dep", "tui xach", "my pham", "sieu thi", "winmart", "bach hoa", "coopmart", "co op", "go mart", "aeon", "lotte mart", "circle k", "family mart", "ministop", "tap hoa", "do gia dung", "dien may", "the gioi di dong", "fpt shop"],
+    "Đi lại": ["grab", "be", "xanh sm", "gojek", "taxi", "xang", "do xang", "petrolimex", "gui xe", "ve xe", "xe buyt", "bus", "tau", "ve tau", "may bay", "vietjet", "vietnam airlines", "sua xe", "rua xe", "thay dau", "phi duong", "vetc", "epass"],
+    "Sinh hoạt": ["tien dien", "dien", "tien nuoc", "nuoc", "internet", "wifi", "evn", "fpt telecom", "viettel", "vnpt", "mobifone", "vinaphone", "gas", "nap tien", "the cao", "cuoc dien thoai", "4g", "5g", "rac"],
+    "Nhà ở": ["tien nha", "tien phong", "thue nha", "nha tro", "phong tro", "chung cu", "phi quan ly", "sua nha"],
+    "Sức khỏe": ["thuoc", "nha thuoc", "pharmacity", "long chau", "an khang", "benh vien", "kham benh", "phong kham", "nha khoa", "rang", "bao hiem y te", "xet nghiem", "gym", "yoga"],
+    "Học tập": ["hoc phi", "sach", "khoa hoc", "photo", "in an", "van phong pham", "but", "vo", "giao trinh", "udemy", "coursera", "ielts", "toeic", "le phi thi"],
+    "Giải trí": ["phim", "cgv", "lotte cinema", "bhd", "netflix", "spotify", "youtube premium", "game", "steam", "karaoke", "du lich", "khach san", "homestay", "ve concert", "bowling"],
+    "Hiếu hỉ": ["dam cuoi", "mung cuoi", "dam hieu", "phung vieng", "phong bi", "sinh nhat", "qua tang", "qua sinh nhat", "dam gio", "mung tho", "tan gia"]
+  },
+  "income": {
+    "Lương": ["luong", "salary", "tien cong"],
+    "Thưởng": ["thuong", "bonus", "hoa hong"],
+    "Được cho / tặng": ["li xi", "mung tuoi", "cho tien", "duoc cho", "tang"]
+  },
+  "fallback": {
+    "expense": "Khác",
+    "income": "Thu khác",
+    "contribution": "Đóng góp quỹ"
+  }
+}

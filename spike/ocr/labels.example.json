@@ -1,0 +1,6 @@
+{
+  "_huong_dan": "Copy thành labels.json. Khoá = tên file ảnh trong spike/ocr/images/. kind: receipt | transfer_slip. amount: số tiền thực trả (VND, số nguyên). occurred_on: YYYY-MM-DD. merchant: tên cửa hàng (hóa đơn) hoặc người nhận (bill) — so khớp bỏ dấu, chỉ cần chứa. Dòng bắt đầu bằng _ bị bỏ qua.",
+  "hd-sieuthi-01.jpg": { "kind": "receipt", "amount": 152000, "occurred_on": "2026-10-12", "merchant": "WinMart" },
+  "hd-quanan-mo-02.jpg": { "kind": "receipt", "amount": 85000, "occurred_on": "2026-10-14", "merchant": "Phở" },
+  "ck-vcb-01.jpg": { "kind": "transfer_slip", "amount": 2500000, "occurred_on": "2026-10-05", "merchant": "NGUYEN VAN A" }
+}
