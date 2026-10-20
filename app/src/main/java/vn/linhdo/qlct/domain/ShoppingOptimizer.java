@@ -135,6 +135,27 @@ public class ShoppingOptimizer {
     }
 
     public Result optimize(List<String> items, double originLat, double originLng, long costPerKm, List<Offer> offers, SortBy sortBy) {
+        Comparator<Plan> cmp = sortBy == SortBy.TIME
+                ? Comparator.<Plan>comparingInt(p -> p.minutes).thenComparingLong(Plan::totalCost)
+                : Comparator.<Plan>comparingLong(Plan::totalCost).thenComparingInt(p -> p.minutes);
+        return optimize(items, originLat, originLng, costPerKm, offers, cmp);
+    }
+
+    /**
+     * Ưu tiên tiền ↔ thời gian (docs/ui-upgrade "Bạn ưu tiên điều gì?", UI-UPGRADE-PLAN U4.5): quy đổi thời gian
+     * thành tiền — so theo tiền hàng + đi lại + số phút × {@code valuePerMinute}. 0 = chỉ tính tiền ("Rẻ nhất").
+     */
+    public Result optimize(List<String> items, double originLat, double originLng, long costPerKm, List<Offer> offers, long valuePerMinute) {
+        Comparator<Plan> cmp = Comparator.<Plan>comparingLong(p -> weightedCost(p, valuePerMinute))
+                .thenComparingInt(p -> p.minutes).thenComparingLong(Plan::totalCost);
+        return optimize(items, originLat, originLng, costPerKm, offers, cmp);
+    }
+
+    public static long weightedCost(Plan p, long valuePerMinute) {
+        return p.totalCost() + (long) p.minutes * valuePerMinute;
+    }
+
+    private Result optimize(List<String> items, double originLat, double originLng, long costPerKm, List<Offer> offers, Comparator<Plan> cmp) {
         List<String> wanted = new ArrayList<>(new LinkedHashSet<>(items));
 
         // Giá rẻ nhất của từng món tại từng cửa hàng.
@@ -169,9 +190,6 @@ public class ShoppingOptimizer {
         List<Plan> best = new ArrayList<>();
         for (Plan p : all) if (p.coveredCount(wanted.size()) == target) best.add(p);
 
-        Comparator<Plan> cmp = sortBy == SortBy.TIME
-                ? Comparator.<Plan>comparingInt(p -> p.minutes).thenComparingLong(Plan::totalCost)
-                : Comparator.<Plan>comparingLong(Plan::totalCost).thenComparingInt(p -> p.minutes);
         best.sort(cmp);
 
         Plan bestSingle = null;

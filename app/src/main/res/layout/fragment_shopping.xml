@@ -82,18 +82,43 @@
                     app:iconTint="@color/brand"
                     app:strokeColor="@color/outline" />
 
-                <com.google.android.material.button.MaterialButtonToggleGroup
-                    android:id="@+id/sort"
+                <!-- Ưu tiên tiền ↔ thời gian (U4.5): thời gian đi lại quy đổi thành tiền khi so phương án -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    app:checkedButton="@id/sort_cost"
-                    app:selectionRequired="true"
-                    app:singleSelection="true">
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical">
 
-                    <com.google.android.material.button.MaterialButton android:id="@+id/sort_cost" style="@style/Qlct.Segment" android:text="Rẻ nhất" />
-                    <com.google.android.material.button.MaterialButton android:id="@+id/sort_time" style="@style/Qlct.Segment" android:text="Nhanh nhất" />
-                </com.google.android.material.button.MaterialButtonToggleGroup>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tiết kiệm tiền"
+                        android:textAppearance="@style/TextAppearance.Qlct.LabelMedium" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tiết kiệm thời gian"
+                        android:textAppearance="@style/TextAppearance.Qlct.LabelMedium" />
+                </LinearLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/priority"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="Ưu tiên tiết kiệm tiền hay thời gian"
+                    android:stepSize="10"
+                    android:value="30"
+                    android:valueFrom="0"
+                    android:valueTo="100"
+                    app:labelBehavior="gone" />
+
+                <TextView
+                    android:id="@+id/priority_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Qlct.Caption" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Qlct.TextField"

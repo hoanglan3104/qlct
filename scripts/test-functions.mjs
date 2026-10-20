@@ -104,6 +104,16 @@ check('Càng xa khoảng càng rộng', fm.length === 3 && fm[2].high - fm[2].lo
 r = await api.rpc(U.token, 'forecast_months', { p_ledger: demoLedger });
 check('Người ngoài không dự báo được sổ khác', rows(r).length === 0, r);
 
+// --- Nhịp chi 7 ngày (UI-UPGRADE-PLAN U4.2) ---
+r = await api.rpc(demo.token, 'weekly_rhythm', { p_ledger: demoLedger });
+const wr = rows(r);
+const wDays = wr.filter((x) => x.kind === 'day');
+const wCats = wr.filter((x) => x.kind === 'category');
+check('Nhịp chi: đủ 7 ngày, ngày cuối là hôm nay', wDays.length === 7 && wDays[6].day.slice(0, 10) === new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), wDays);
+check('Tổng 7 ngày khớp tổng theo danh mục', wDays.reduce((a, x) => a + Number(x.amount), 0) === wCats.reduce((a, x) => a + Number(x.amount), 0), { wDays, wCats });
+r = await api.rpc(U.token, 'weekly_rhythm', { p_ledger: demoLedger });
+check('Người ngoài chỉ thấy 0, không thấy danh mục', rows(r).every((x) => x.kind === 'day' && Number(x.amount) === 0), r);
+
 r = await fn(demo.token, 'monthly-insight', { ledgerId: demoLedger, month: prev });
 const insight = r.data?.insight;
 check('Có nhận xét cho tháng trước', r.status === 200 && r.data?.status === 'ok' && insight?.content?.length > 20, r);

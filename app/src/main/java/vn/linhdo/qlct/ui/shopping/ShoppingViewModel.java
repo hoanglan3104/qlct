@@ -110,7 +110,14 @@ public class ShoppingViewModel extends ViewModel {
         }
     }
 
-    public void plan(Long costPerKm, ShoppingOptimizer.SortBy sortBy) {
+    /** {@code valuePerMinute}: giá trị 1 phút đi lại khi so phương án (0 = chỉ tính tiền) — U4.5. */
+    private volatile long lastValuePerMinute;
+
+    public long valuePerMinute() {
+        return lastValuePerMinute;
+    }
+
+    public void plan(Long costPerKm, long valuePerMinute) {
         List<String> list = items.getValue();
         if (list == null || list.isEmpty()) {
             message.setValue(new Event<>("Hãy thêm ít nhất một món cần mua."));
@@ -125,7 +132,8 @@ public class ShoppingViewModel extends ViewModel {
                 for (PriceResult p : prices) {
                     offers.add(new ShoppingOptimizer.Offer(p.item, p.storeId, p.storeName, p.lat, p.lng, p.productName, p.unitPrice));
                 }
-                result.postValue(optimizer.optimize(list, originLat, originLng, perKm, offers, sortBy));
+                lastValuePerMinute = valuePerMinute;
+                result.postValue(optimizer.optimize(list, originLat, originLng, perKm, offers, valuePerMinute));
             } catch (ApiException e) {
                 message.postValue(new Event<>(e.getMessage()));
             } finally {

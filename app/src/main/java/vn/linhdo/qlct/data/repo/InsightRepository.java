@@ -59,6 +59,12 @@ public class InsightRepository {
         return supabase.rpcList("forecast_months", args, vn.linhdo.qlct.data.model.ForecastMonth.class);
     }
 
+    public List<vn.linhdo.qlct.data.model.RhythmRow> weeklyRhythm(String ledgerId) throws ApiException {
+        JsonObject args = new JsonObject();
+        args.addProperty("p_ledger", ledgerId);
+        return supabase.rpcList("weekly_rhythm", args, vn.linhdo.qlct.data.model.RhythmRow.class);
+    }
+
     public List<Anomaly> anomalies(String ledgerId, LocalDate from, LocalDate to) throws ApiException {
         JsonObject args = new JsonObject();
         args.addProperty("p_ledger", ledgerId);

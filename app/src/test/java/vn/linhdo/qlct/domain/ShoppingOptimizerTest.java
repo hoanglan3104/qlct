@@ -109,4 +109,24 @@ public class ShoppingOptimizerTest {
         double km = ShoppingOptimizer.haversineKm(21.0368, 105.7826, 21.0287, 105.8524);
         assertTrue(km > 6 && km < 8);
     }
+
+    @Test
+    public void valueOfTimeTradesMoneyForFewerMinutes() {
+        // A ở ngay điểm xuất phát nhưng đắt hơn 10.000 đ; B rẻ hơn nhưng xa (~2,7 km, thêm vài phút đi lại).
+        List<Offer> offers = Arrays.asList(
+                offer("gạo", "A", O_LAT, O_LNG, 160000),
+                offer("gạo", "B", 21.0600, 105.7900, 150000));
+        Result cheap = optimizer.optimize(Arrays.asList("gạo"), O_LAT, O_LNG, 0, offers, 0L);
+        assertEquals("B", cheap.plans.get(0).stops.get(0).storeId);
+        // 1 phút = 2.000 đ: thời gian đi thêm tới B đắt hơn 10.000 đ chênh lệch → chọn A.
+        Result fast = optimizer.optimize(Arrays.asList("gạo"), O_LAT, O_LNG, 0, offers, 2000L);
+        assertEquals("A", fast.plans.get(0).stops.get(0).storeId);
+    }
+
+    @Test
+    public void weightedCostAddsMinutesTimesValue() {
+        List<Offer> offers = Arrays.asList(offer("gạo", "A", O_LAT, O_LNG, 100000));
+        Plan p = optimizer.optimize(Arrays.asList("gạo"), O_LAT, O_LNG, 0, offers, 0L).plans.get(0);
+        assertEquals(p.totalCost() + p.minutes * 500L, ShoppingOptimizer.weightedCost(p, 500));
+    }
 }

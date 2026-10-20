@@ -59,6 +59,14 @@ public class InsightFragment extends Fragment {
         Charts.styleBar(b.weekdayChart);
         b.weekdayChart.getXAxis().setCenterAxisLabels(false);
         b.weekdayChart.getLegend().setEnabled(false);
+        Charts.styleBar(b.rhythmChart);
+        b.rhythmChart.getXAxis().setCenterAxisLabels(false);
+        b.rhythmChart.getLegend().setEnabled(false);
+        b.rhythmChart.setTouchEnabled(false);
+        b.shoppingCard.setOnClickListener(v -> NavHostFragment.findNavController(this).navigate(R.id.shoppingFragment));
+        b.attentionAdjust.setOnClickListener(v -> NavHostFragment.findNavController(this).navigate(R.id.budgetFragment));
+        b.openBudget.setOnClickListener(v -> NavHostFragment.findNavController(this).navigate(R.id.budgetFragment));
+        b.askChips.setOnCheckedStateChangeListener((g, ids) -> answer(ids.isEmpty() ? View.NO_ID : ids.get(0)));
 
         b.prev.setOnClickListener(v -> vm.shift(-1));
         b.next.setOnClickListener(v -> vm.shift(1));
@@ -81,6 +89,8 @@ public class InsightFragment extends Fragment {
         vm.anomalies().observe(getViewLifecycleOwner(), this::showAnomalies);
         vm.forecast().observe(getViewLifecycleOwner(), this::showForecast);
         vm.habits().observe(getViewLifecycleOwner(), this::showHabits);
+        vm.status().observe(getViewLifecycleOwner(), this::showStatus);
+        vm.rhythm().observe(getViewLifecycleOwner(), this::showRhythm);
         vm.message().observe(getViewLifecycleOwner(), e -> {
             String m = e.take();
             if (m != null) Ui.snack(b.getRoot(), m);
@@ -101,6 +111,7 @@ public class InsightFragment extends Fragment {
 
     private void showInsight(InsightRepository.MonthlyInsight r) {
         b.suggestions.removeAllViews();
+        Ui.visible(b.suggestionsCard, false);
         if (r == null) return;
         if ("insufficient_data".equals(r.status)) {
             b.insight.setText("Chưa đủ dữ liệu để nhận xét: cần ít nhất " + r.minTransactions + " giao dịch trong tháng.");
@@ -114,16 +125,23 @@ public class InsightFragment extends Fragment {
         b.insightSource.setText("ai".equals(in.source)
                 ? "Viết bởi Nếp AI · mọi con số đã được đối chiếu với số liệu thống kê"
                 : "Tóm tắt tự động từ số liệu thống kê");
+        Ui.visible(b.suggestionsCard, in.suggestions != null && !in.suggestions.isEmpty());
         if (in.suggestions == null) return;
+        int n = 0;
         for (Insight.Suggestion s : in.suggestions) {
-            // Hộp đề xuất nền nhạt + nút "Áp dụng" (F2.2 AC2).
+            n++;
+            // "01  Ăn uống: 3.000.000 đ/tháng · lý do" + nút Áp dụng (F2.2 AC2).
             LinearLayout row = new LinearLayout(requireContext());
-            row.setOrientation(LinearLayout.VERTICAL);
-            row.setBackgroundResource(R.drawable.bg_option);
-            row.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.surface_2)));
-            row.setPadding(dp(12), dp(12), dp(12), dp(12));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.topMargin = dp(12);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(0, dp(10), 0, dp(4));
+            TextView num = new TextView(requireContext());
+            num.setText(String.format(java.util.Locale.ROOT, "%02d", n));
+            num.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.outfit_bold));
+            num.setTextSize(16);
+            num.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand));
+            row.addView(num, new LinearLayout.LayoutParams(dp(32), LinearLayout.LayoutParams.WRAP_CONTENT));
+            LinearLayout col = new LinearLayout(requireContext());
+            col.setOrientation(LinearLayout.VERTICAL);
             TextView text = new TextView(requireContext());
             android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
             sb.append(s.categoryName).append(": ").append(Money.format(s.suggestedBudget)).append("/tháng");
@@ -132,9 +150,9 @@ public class InsightFragment extends Fragment {
             text.setText(sb);
             text.setTextColor(ContextCompat.getColor(requireContext(), R.color.text));
             text.setTextSize(13);
-            row.addView(text, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            col.addView(text);
             if (vm.canApplyBudget()) {
-                MaterialButton apply = new MaterialButton(requireContext(), null, com.google.android.material.R.attr.materialButtonStyle);
+                MaterialButton apply = new MaterialButton(requireContext(), null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
                 apply.setText("Áp dụng");
                 apply.setMinHeight(dp(40));
                 apply.setOnClickListener(v -> {
@@ -142,11 +160,11 @@ public class InsightFragment extends Fragment {
                     apply.setEnabled(false);
                 });
                 LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                bp.topMargin = dp(8);
-                bp.gravity = android.view.Gravity.END;
-                row.addView(apply, bp);
+                bp.topMargin = dp(4);
+                col.addView(apply, bp);
             }
-            b.suggestions.addView(row, lp);
+            row.addView(col, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+            b.suggestions.addView(row);
         }
     }
 
@@ -266,6 +284,157 @@ public class InsightFragment extends Fragment {
     private static void tile(ItemHabitTileBinding t, String label, String value) {
         t.label.setText(label);
         t.value.setText(value);
+    }
+
+    /** Tiêu đề trạng thái tháng + 2 ô (U4.1), chọn câu theo số liệu. */
+    private void showStatus(InsightViewModel.Status st) {
+        if (b == null || st == null) return;
+        java.time.LocalDate m = vm.month().getValue();
+        boolean current = vm.isCurrentMonth();
+        b.statusEyebrow.setText("PHÂN TÍCH THÁNG " + m.getMonthValue());
+        b.tileProjectedLabel.setText(current ? "Dự báo cuối tháng" : "Đã chi cả tháng");
+        b.tileProjected.setText(Money.format(st.projected));
+        if (st.budget > 0) {
+            long left = st.budget - st.spent;
+            b.tileLeftLabel.setText(left >= 0 ? "Còn ngân sách" : "Đã vượt ngân sách");
+            b.tileLeft.setText(Money.format(Math.abs(left)));
+            b.tileLeft.setTextColor(ContextCompat.getColor(requireContext(), left >= 0 ? R.color.text : R.color.danger));
+            long diff = st.budget - st.projected;
+            if (current) {
+                b.statusTitle.setText(diff >= 0 ? "Chi tiêu vẫn trong tầm kiểm soát." : "Chi tiêu đang vượt nhịp ngân sách.");
+                b.statusBody.setText("Nếu giữ nhịp hiện tại, cuối tháng chi khoảng " + Money.format(st.projected)
+                        + (diff >= 0 ? ", thấp hơn ngân sách " + Money.format(diff) : ", cao hơn ngân sách " + Money.format(-diff)) + ".");
+            } else {
+                b.statusTitle.setText(diff >= 0 ? "Tháng này nằm trong ngân sách." : "Tháng này vượt ngân sách.");
+                b.statusBody.setText("Đã chi " + Money.format(st.projected) + " trên ngân sách " + Money.format(st.budget) + ".");
+            }
+        } else {
+            b.tileLeftLabel.setText("Ngân sách");
+            b.tileLeft.setText("Chưa đặt");
+            b.tileLeft.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_2));
+            b.statusTitle.setText((current ? "Tháng này đến nay chi " : "Tháng này chi ") + Money.format(st.monthExpense) + ".");
+            b.statusBody.setText(current ? "Đặt ngân sách để Nếp báo khi nào chi tiêu sắp vượt mức." : "");
+        }
+        answer(b.askChips.getCheckedChipId());
+    }
+
+    /** 7 cột chi theo ngày, tô ngày cao nhất; "Cần chú ý" = danh mục tăng nhiều nhất so 7 ngày trước (U4.2). */
+    private void showRhythm(List<vn.linhdo.qlct.data.model.RhythmRow> rows) {
+        if (b == null) return;
+        List<vn.linhdo.qlct.data.model.RhythmRow> days = new ArrayList<>();
+        long week = 0, prevWeek = 0;
+        vn.linhdo.qlct.data.model.RhythmRow rise = null;
+        long riseDiff = 0;
+        for (vn.linhdo.qlct.data.model.RhythmRow r : rows) {
+            if ("day".equals(r.kind)) {
+                days.add(r);
+                continue;
+            }
+            week += r.amount;
+            long prev = r.prevAmount == null ? 0 : r.prevAmount;
+            prevWeek += prev;
+            long diff = r.amount - prev;
+            // Đủ đáng kể: tăng ≥ 20.000 đ và ≥ 15% so với 7 ngày trước.
+            if (prev > 0 && diff >= 20_000 && diff * 100 >= prev * 15 && diff > riseDiff) {
+                rise = r;
+                riseDiff = diff;
+            }
+        }
+        Ui.visible(b.rhythmCard, !days.isEmpty());
+        if (!days.isEmpty()) {
+            List<BarEntry> entries = new ArrayList<>();
+            List<String> labels = new ArrayList<>();
+            int top = 0;
+            for (int i = 0; i < days.size(); i++) {
+                entries.add(new BarEntry(i, days.get(i).amount));
+                java.time.LocalDate d = java.time.LocalDate.parse(days.get(i).day.substring(0, 10));
+                labels.add(d.getDayOfWeek() == java.time.DayOfWeek.SUNDAY ? "CN" : "T" + (d.getDayOfWeek().getValue() + 1));
+                if (days.get(i).amount > days.get(top).amount) top = i;
+            }
+            BarDataSet set = new BarDataSet(entries, "Chi theo ngày");
+            List<Integer> colors = new ArrayList<>();
+            for (int i = 0; i < days.size(); i++) colors.add(ContextCompat.getColor(requireContext(), i == top ? R.color.chart_expense : R.color.chart_idle));
+            set.setColors(colors);
+            set.setDrawValues(false);
+            BarData data = new BarData(set);
+            data.setBarWidth(0.55f);
+            b.rhythmChart.setData(data);
+            b.rhythmChart.getXAxis().setValueFormatter(new IndexAxisValueFormatter(labels));
+            b.rhythmChart.getXAxis().setLabelCount(labels.size());
+            b.rhythmChart.invalidate();
+            java.time.LocalDate topDay = java.time.LocalDate.parse(days.get(top).day.substring(0, 10));
+            b.rhythmNote.setText(DateUtils.weekday(topDay.getDayOfWeek()) + " " + DateUtils.display(topDay).substring(0, 5)
+                    + " chi nhiều nhất (" + Money.format(days.get(top).amount) + "). 7 ngày qua chi " + Money.format(week)
+                    + (prevWeek > 0 ? ", 7 ngày trước đó " + Money.format(prevWeek) + "." : "."));
+            if (prevWeek > 0) {
+                long pct = Math.round((week - prevWeek) * 100.0 / prevWeek);
+                b.rhythmTrend.setText(pct > 5 ? "Tăng " + pct + "%" : pct < -5 ? "Giảm " + (-pct) + "%" : "Ổn định");
+            } else {
+                b.rhythmTrend.setText("Mới");
+            }
+        }
+        Ui.visible(b.attentionCard, rise != null);
+        if (rise != null) {
+            long prev = rise.prevAmount;
+            b.attentionTitle.setText(rise.categoryName + " tăng " + Math.round(riseDiff * 100.0 / prev) + "% trong 7 ngày");
+            b.attentionBody.setText("Cao hơn 7 ngày trước " + Money.format(riseDiff) + " (" + Money.format(prev) + " → "
+                    + Money.format(rise.amount) + "). Đặt ngân sách cho " + rise.categoryName + " để Nếp báo khi sắp chạm mức.");
+        }
+        answer(b.askChips.getCheckedChipId());
+    }
+
+    /** Hỏi nhanh (U4.4): mọi con số lấy từ dữ liệu đã tải (thống kê, dự báo, bất thường) — không gọi AI. */
+    private void answer(int chipId) {
+        if (b == null) return;
+        if (chipId == R.id.ask_save) {
+            List<Forecast> fc = vm.forecast().getValue();
+            List<Forecast> cats = new ArrayList<>();
+            // Bỏ qua khoản gần như cố định (tiền nhà, học phí…): khoảng thấp–cao < 5% mức giữa thì khó cắt giảm.
+            if (fc != null) for (Forecast f : fc) if (f.categoryId != null && f.high - f.low >= f.mid * 0.05) cats.add(f);
+            if (cats.isEmpty()) {
+                b.askAnswer.setText("Chưa thấy nhóm chi linh hoạt nào để gợi ý cắt giảm (cần ít nhất 2 tháng dữ liệu).");
+                return;
+            }
+            Forecast a = cats.get(0);
+            Forecast c = cats.size() > 1 ? cats.get(1) : null;
+            long saving = Math.round((a.mid + (c == null ? 0 : c.mid)) * 0.1 / 1000) * 1000;
+            b.askAnswer.setText("Hai nhóm chi linh hoạt lớn nhất (dự báo tháng tới) là " + a.categoryName + " (khoảng " + Money.format(a.mid) + ")"
+                    + (c == null ? "" : " và " + c.categoryName + " (khoảng " + Money.format(c.mid) + ")")
+                    + ". Giảm 10% ở " + (c == null ? "nhóm này" : "hai nhóm này") + " tiết kiệm khoảng " + Money.format(saving) + " mỗi tháng.");
+        } else if (chipId == R.id.ask_trend) {
+            InsightViewModel.Status st = vm.status().getValue();
+            if (st == null) return;
+            StringBuilder t = new StringBuilder();
+            if (vm.isCurrentMonth()) {
+                t.append("Tháng này đến nay chi ").append(Money.format(st.monthExpense))
+                        .append("; theo nhịp hiện tại cả tháng khoảng ").append(Money.format(st.projected)).append('.');
+            } else {
+                t.append("Tháng này chi ").append(Money.format(st.monthExpense)).append('.');
+            }
+            if (st.lastMonthExpense > 0) {
+                long base = vm.isCurrentMonth() ? st.projected : st.monthExpense;
+                long pct = Math.round((base - st.lastMonthExpense) * 100.0 / st.lastMonthExpense);
+                t.append(" Tháng trước chi ").append(Money.format(st.lastMonthExpense)).append(" — ")
+                        .append(pct >= 0 ? "cao hơn " : "thấp hơn ").append(Math.abs(pct)).append("%.");
+            }
+            if (b.attentionCard.getVisibility() == View.VISIBLE) t.append(' ').append(b.attentionTitle.getText()).append('.');
+            b.askAnswer.setText(t);
+        } else if (chipId == R.id.ask_anomaly) {
+            List<Anomaly> list = vm.anomalies().getValue();
+            if (list == null || list.isEmpty()) {
+                b.askAnswer.setText("Không có khoản chi nào lệch thói quen trong tháng.");
+                return;
+            }
+            Anomaly top = list.get(0);
+            for (Anomaly a : list) if (a.amount > top.amount) top = a;
+            double ratio = top.ratio > 0 ? top.ratio : top.median > 0 ? (double) top.amount / top.median : 0;
+            b.askAnswer.setText("Có " + list.size() + " khoản lệch thói quen. Lớn nhất: " + DateUtils.display(DateUtils.parse(top.occurredOn))
+                    + " — " + Money.format(top.amount) + (top.note != null ? " (" + top.note + ")" : "")
+                    + ", gấp " + String.format(java.util.Locale.ROOT, "%.1f", ratio).replace('.', ',') + " lần mức thường chi cho "
+                    + top.categoryName + " (" + Money.format(top.median) + ").");
+        } else {
+            b.askAnswer.setText("Chọn một câu hỏi để Nếp trả lời từ số liệu của tháng.");
+        }
     }
 
     private static JsonObject max(JsonArray arr) {

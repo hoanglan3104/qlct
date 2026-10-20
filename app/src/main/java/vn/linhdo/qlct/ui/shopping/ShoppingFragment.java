@@ -63,10 +63,12 @@ public class ShoppingFragment extends Fragment {
         b.addItem.setOnClickListener(v -> addItem());
         Ui.onSubmit(b.itemInput, this::addItem);
         b.origin.setOnClickListener(v -> pickOrigin());
+        b.priority.addOnChangeListener((sl, value, fromUser) -> showPriority());
+        showPriority();
         b.plan.setOnClickListener(v -> {
             if (fixedOrigin != null) {
                 vm.setOrigin(fixedOrigin[0], fixedOrigin[1]);
-                vm.plan(MoneyInputWatcher.value(b.costPerKm), sortBy());
+                vm.plan(MoneyInputWatcher.value(b.costPerKm), valuePerMinute());
             } else if (hasLocationPermission()) {
                 locateThenPlan();
             } else {
@@ -130,8 +132,15 @@ public class ShoppingFragment extends Fragment {
     /** null = dùng GPS; có giá trị = điểm xuất phát người dùng chọn. */
     private double[] fixedOrigin;
 
-    private ShoppingOptimizer.SortBy sortBy() {
-        return b.sort.getCheckedButtonId() == R.id.sort_time ? ShoppingOptimizer.SortBy.TIME : ShoppingOptimizer.SortBy.COST;
+    /** Thanh ưu tiên 0–100 → giá trị 1 phút 0–2.000 đ (docs/ui-upgrade "Bạn ưu tiên điều gì?"). */
+    private long valuePerMinute() {
+        return Math.round(b.priority.getValue()) * 20L;
+    }
+
+    private void showPriority() {
+        long v = valuePerMinute();
+        b.priorityHint.setText(v == 0 ? "Chỉ tính tiền hàng và tiền đi lại (rẻ nhất)."
+                : "Quy đổi 1 phút đi lại ≈ " + vn.linhdo.qlct.core.Money.format(v) + " khi so các phương án.");
     }
 
     private void pickOrigin() {
@@ -207,7 +216,7 @@ public class ShoppingFragment extends Fragment {
     @SuppressLint("MissingPermission")
     private void locateThenPlan() {
         Long perKm = MoneyInputWatcher.value(b.costPerKm);
-        ShoppingOptimizer.SortBy sort = b.sort.getCheckedButtonId() == R.id.sort_time ? ShoppingOptimizer.SortBy.TIME : ShoppingOptimizer.SortBy.COST;
+        long sort = valuePerMinute();
         if (!hasLocationPermission()) {
             vm.setOrigin(null, null);
             vm.plan(perKm, sort);
@@ -244,8 +253,10 @@ public class ShoppingFragment extends Fragment {
         ItemPlanBinding card = ItemPlanBinding.inflate(getLayoutInflater(), b.plans, false);
         card.title.setText(best.isSingleStore() ? "Mua ở 1 cửa hàng" : "Kết hợp " + best.stops.size() + " cửa hàng");
         card.total.setText(Money.format(best.totalCost()));
-        card.totals.setText(String.format(Locale.ROOT, "Tiền hàng %s · đi lại %s (%s km) · khoảng %d phút",
-                Money.format(best.goodsCost), Money.format(best.travelCost), String.valueOf(best.distanceKm).replace('.', ','), best.minutes));
+        long vpm = vm.valuePerMinute();
+        card.totals.setText(String.format(Locale.ROOT, "Tiền hàng %s · đi lại %s (%s km) · khoảng %d phút%s",
+                Money.format(best.goodsCost), Money.format(best.travelCost), String.valueOf(best.distanceKm).replace('.', ','), best.minutes,
+                vpm > 0 ? " (≈ " + Money.format(best.minutes * vpm) + " thời gian)" : ""));
         for (int s = 0; s < best.stops.size(); s++) {
             ShoppingOptimizer.Stop st = best.stops.get(s);
             ItemPlanStopBinding stop = ItemPlanStopBinding.inflate(getLayoutInflater(), card.timeline, false);

@@ -43,6 +43,17 @@ public class InsightViewModel extends ViewModel {
     private final MutableLiveData<List<Anomaly>> anomalies = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<List<Forecast>> forecast = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<JsonObject> habits = new MutableLiveData<>();
+    /** Số liệu cho tiêu đề trạng thái tháng (U4.1). */
+    public static final class Status {
+        public long budget;
+        public long spent;
+        /** Ước tính chi cả tháng (forecast_months mốc 1); 0 nếu chưa có khoản chi. */
+        public long projected;
+        public long monthExpense;
+        public long lastMonthExpense;
+    }
+    private final MutableLiveData<Status> status = new MutableLiveData<>();
+    private final MutableLiveData<List<vn.linhdo.qlct.data.model.RhythmRow>> rhythm = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<Event<String>> message = new MutableLiveData<>();
     private String ledgerId;
@@ -62,6 +73,9 @@ public class InsightViewModel extends ViewModel {
     public LiveData<List<Anomaly>> anomalies() { return anomalies; }
     public LiveData<List<Forecast>> forecast() { return forecast; }
     public LiveData<JsonObject> habits() { return habits; }
+    public LiveData<Status> status() { return status; }
+    public LiveData<List<vn.linhdo.qlct.data.model.RhythmRow>> rhythm() { return rhythm; }
+    public boolean isCurrentMonth() { return DateUtils.today().withDayOfMonth(1).equals(month.getValue()); }
     public LiveData<Boolean> loading() { return loading; }
     public LiveData<Event<String>> message() { return message; }
     public LiveData<Ledger> ledger() { return ledgers.current(); }
@@ -104,6 +118,26 @@ public class InsightViewModel extends ViewModel {
                 anomalies.postValue(insights.anomalies(id, m, DateUtils.endOfMonth(m)));
                 forecast.postValue(insights.forecast(id));
                 habits.postValue(insights.habits(id, 3));
+                rhythm.postValue(insights.weeklyRhythm(id));
+                Status st = new Status();
+                long total = 0, totalSpent = 0, sum = 0, sumSpent = 0;
+                for (vn.linhdo.qlct.data.model.BudgetStatus b : stats.budgetStatus(id, m)) {
+                    if (b.categoryId == null) { total = b.amount; totalSpent = b.spent; }
+                    else { sum += b.amount; sumSpent += b.spent; }
+                }
+                st.budget = total > 0 ? total : sum;
+                st.spent = total > 0 ? totalSpent : sumSpent;
+                for (vn.linhdo.qlct.data.model.PeriodStat ps : stats.byPeriod(id, "month", m.minusMonths(1), DateUtils.endOfMonth(m))) {
+                    if (ps.bucket.startsWith(m.toString())) st.monthExpense = ps.expense;
+                    else st.lastMonthExpense = ps.expense;
+                }
+                if (DateUtils.today().withDayOfMonth(1).equals(m)) {
+                    List<vn.linhdo.qlct.data.model.ForecastMonth> fm = insights.forecastMonths(id);
+                    if (!fm.isEmpty() && "pace".equals(fm.get(0).method)) st.projected = fm.get(0).mid;
+                } else {
+                    st.projected = st.monthExpense; // tháng đã qua: số thật
+                }
+                status.postValue(st);
             } catch (ApiException e) {
                 message.postValue(new Event<>(e.getMessage()));
             } finally {
