@@ -20,7 +20,7 @@ supabase/
                         dispatch-notification, cleanup-attachments; _shared/ là code dùng chung + unit test
   seed.sql              Chỉ cho local: secret Vault để database gọi được Edge Function
   seed_sample_prices.sql  Cửa hàng + bảng giá MẪU cho demo so sánh giá
-scripts/                seed-demo.mjs (dữ liệu demo), seed-perf.mjs (2.000 giao dịch), test-rls.mjs, test-functions.mjs
+scripts/                seed-demo.mjs (dữ liệu demo), seed-perf.mjs (2.000 giao dịch), deploy-supabase.mjs, test-rls.mjs, test-functions.mjs
 spike/ocr/              Script đo độ chính xác đọc hóa đơn của các model OpenAI (PLAN Phase 0)
 .github/workflows/      CI: test Android + build APK, test Edge Function, test database
 ```
@@ -130,43 +130,50 @@ Bảng kết quả ghi ở `spike/ocr/results/`. Chọn model rẻ nhất đạt
 
 ## Đưa backend lên Supabase thật (free tier)
 
-1. Tạo project trên supabase.com, rồi liên kết và đẩy schema:
+Script `scripts/deploy-supabase.mjs` làm hết, chạy lại được nhiều lần. Phần **bạn phải tự làm** là tài khoản và key:
+
+1. Đăng ký supabase.com, rồi đăng nhập CLI (mở trình duyệt):
 
    ```bash
-   npx supabase link --project-ref <project-ref>
+   npx supabase login
    ```
+
+2. Chạy script lần đầu — nó tạo `supabase/functions/.env.production` (không commit, `INTERNAL_SECRET` sinh sẵn)
+   rồi dừng lại:
 
    ```bash
-   npx supabase db push
+   npm run deploy:supabase
    ```
 
-2. Nạp cửa hàng + bảng giá mẫu: mở SQL Editor của project, dán nội dung `supabase/seed_sample_prices.sql` và chạy.
-3. Tạo hai secret Vault để database gọi được Edge Function (SQL Editor). `internal_secret` là một chuỗi ngẫu nhiên dài:
-
-   ```sql
-   select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
-   select vault.create_secret('<chuỗi ngẫu nhiên>', 'internal_secret');
-   ```
-
-4. Đặt secret cho Edge Function (cùng giá trị `INTERNAL_SECRET` như trên) rồi deploy:
+3. Điền `OPENAI_API_KEY` vào file đó. Tuỳ chọn: `FIREBASE_SERVICE_ACCOUNT` (push) và `EMAIL_PROVIDER=brevo` +
+   `BREVO_API_KEY`, `EMAIL_FROM` (email). Để trống thì push tắt, email chỉ ghi log.
+4. Chạy lại, thêm `--app` để ghi URL + anon key của project vào `local.properties` (giá trị local cũ được giữ lại
+   dạng comment), rồi build lại app:
 
    ```bash
-   npx supabase secrets set --env-file supabase/functions/.env.production
+   npm run deploy:supabase -- --app
    ```
 
-   ```bash
-   npx supabase functions deploy
-   ```
+Script lần lượt: tạo project `qlct` ở Singapore (`--ref <project-ref>` để dùng project có sẵn, `--name`, `--region`,
+`--org` để đổi) → `link` → `db push` → `config push` (cấu hình auth trong `supabase/config.toml`, quan trọng nhất là
+tắt xác nhận email) → nạp `seed_sample_prices.sql` → tạo / cập nhật secret Vault `project_url`, `internal_secret` →
+`secrets set` → `functions deploy` → gọi thử REST và Edge Function. Mật khẩu database sinh ngẫu nhiên, lưu ở
+`supabase/.deploy.local.json` (không commit). `--dry-run` chỉ in các bước.
 
-5. Trong OpenAI dashboard, đặt **budget limit** cho project để không bị tính tiền ngoài dự kiến (PLAN R2).
-6. App: đổi `SUPABASE_URL` / `SUPABASE_ANON_KEY` trong `local.properties` sang project thật rồi build lại.
-7. Dữ liệu demo trên project thật:
+Không dùng `db push --include-seed`: `supabase/seed.sql` chứa secret Vault của máy local (`http://kong:8000`),
+đẩy lên project thật thì database sẽ gọi Edge Function sai địa chỉ.
 
-   ```bash
-   SUPABASE_URL=... SUPABASE_ANON_KEY=... SUPABASE_SERVICE_ROLE_KEY=... DEMO_PASSWORD=... npm run db:seed-demo
-   ```
+Dữ liệu demo trên project thật (dùng mật khẩu riêng, không dùng `demo1234`):
 
-Lưu ý free tier: project tạm dừng khi lâu không hoạt động — mở dashboard trước buổi demo (PLAN R3).
+```bash
+DEMO_PASSWORD=<mật khẩu riêng> npm run deploy:supabase -- --seed-demo
+```
+
+Trước buổi demo:
+
+- Đặt **budget limit** cho project trong OpenAI dashboard (PLAN R2).
+- Free tier tạm dừng project khi lâu không hoạt động — mở dashboard, bấm Restore nếu cần (PLAN R3). Script cũng báo
+  khi project đang tạm dừng.
 
 ## Bảo mật
 

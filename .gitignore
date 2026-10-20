@@ -7,6 +7,7 @@ supabase/.temp
 supabase/functions/.env
 supabase/functions/.env.production
 supabase/.env
+supabase/.deploy.local.json
 
 # Android
 *.iml

@@ -141,7 +141,8 @@ Backend:
 
 - [ ] **P1.1** [BE] Tạo Supabase project; khởi tạo thư mục `supabase/` bằng Supabase CLI; secret
   `OPENAI_API_KEY`.
-  ↳ Local đã xong (`supabase/`). **Cần người làm:** tạo project trên supabase.com và đặt secret — README mục "Đưa backend lên Supabase thật".
+  ↳ Local đã xong (`supabase/`). Deploy tự động: `npm run deploy:supabase` (tạo project, migration, Vault, secret,
+  function). **Cần người làm:** đăng ký supabase.com, `npx supabase login`, điền key vào `.env.production`.
 - [x] **P1.2** [BE] Migration đầu: extension `unaccent`; bảng `profiles`, `ledgers`, `ledger_members`,
   `categories`, `transactions` (đủ cột `version`, `deleted_at`, `updated_at`), `transaction_revisions`;
   check constraint và index ở DESIGN 4.2.
@@ -382,7 +383,7 @@ App:
   1.3, dark mode.
 - [ ] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
   và số dư OpenAI (R2, R3).
-  ↳ **Cần người làm** trước buổi demo (project thật, số dư OpenAI).
+  ↳ **Cần người làm** trước buổi demo (project thật, số dư OpenAI). Dữ liệu demo: `npm run deploy:supabase -- --seed-demo`.
 - [x] **P9.5** [DOC] Hoàn thiện báo cáo (ghép các sơ đồ đã vẽ ở từng phase), slide, quay video demo.
   ↳ Báo cáo: [`BAO-CAO.md`](BAO-CAO.md). Slide 12 trang (artifact riêng). Video 3 phút 31 giây quay trên Redmi Note 8
   với backend local (`demo-video/qlct-demo.mp4`, không đưa vào git): giao dịch, thêm khoản chi tự phân loại,
