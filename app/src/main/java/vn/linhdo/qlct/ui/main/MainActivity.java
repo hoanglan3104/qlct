@@ -92,6 +92,8 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(b.toolbar, nav, config);
         NavigationUI.setupWithNavController(b.bottomNav, nav);
         nav.addOnDestinationChangedListener((controller, destination, args) -> {
+            // Sheet (chi tiết giao dịch) nổi trên màn đang xem: giữ nguyên thanh tiêu đề và thanh tab.
+            if (destination instanceof androidx.navigation.FloatingWindow) return;
             onTopLevel = TOP_LEVEL.contains(destination.getId());
             updateTitle(destination);
             updateBottomNav();

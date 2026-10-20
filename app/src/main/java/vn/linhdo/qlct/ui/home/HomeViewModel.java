@@ -16,6 +16,7 @@ import vn.linhdo.qlct.core.AppExecutors;
 import vn.linhdo.qlct.core.DateUtils;
 import vn.linhdo.qlct.core.Event;
 import vn.linhdo.qlct.data.model.BudgetStatus;
+import vn.linhdo.qlct.data.model.CategoryStat;
 import vn.linhdo.qlct.data.model.Ledger;
 import vn.linhdo.qlct.data.model.PeriodStat;
 import vn.linhdo.qlct.data.model.Transaction;
@@ -36,6 +37,16 @@ public class HomeViewModel extends ViewModel {
         public long budgetSpent;
         /** Hạn mức an toàn hôm nay = phần ngân sách còn lại chia đều cho các ngày còn lại của tháng (kể cả hôm nay). */
         public long safeToday;
+        /** Ước tính chi cả tháng nếu giữ nhịp hiện tại (tuyến tính theo số ngày đã qua). */
+        public long projectedMonth;
+    }
+
+    /** Thẻ quỹ chung trên Tổng quan: quỹ đầu tiên người dùng tham gia. */
+    public static final class FundCard {
+        public Ledger ledger;
+        public long balance;
+        public long contribution;
+        public long expense;
     }
 
     private final LedgerRepository ledgers;
@@ -45,6 +56,8 @@ public class HomeViewModel extends ViewModel {
 
     private final MutableLiveData<Summary> summary = new MutableLiveData<>();
     private final MutableLiveData<List<Transaction>> recent = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<List<CategoryStat>> categories = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<FundCard> fund = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<Event<String>> message = new MutableLiveData<>();
 
@@ -59,6 +72,9 @@ public class HomeViewModel extends ViewModel {
     public LiveData<Ledger> ledger() { return ledgers.current(); }
     public LiveData<Summary> summary() { return summary; }
     public LiveData<List<Transaction>> recent() { return recent; }
+    public LiveData<List<CategoryStat>> categories() { return categories; }
+    public LiveData<FundCard> fund() { return fund; }
+    public void select(Ledger l) { ledgers.select(l); }
     public LiveData<Boolean> loading() { return loading; }
     public LiveData<Event<String>> message() { return message; }
     public LiveData<Long> changes() { return transactions.changes(); }
@@ -91,7 +107,10 @@ public class HomeViewModel extends ViewModel {
                 s.budget = total > 0 ? total : sum;
                 s.budgetSpent = total > 0 ? totalSpent : sumSpent;
                 s.safeToday = safeToday(s.budget, s.budgetSpent, today);
+                s.projectedMonth = projectMonth(s.monthExpense, today);
                 summary.postValue(s);
+                categories.postValue(stats.byCategory(l.id, first, today, "expense"));
+                fund.postValue(fundCard(l));
 
                 TransactionRepository.Filter f = new TransactionRepository.Filter();
                 f.limit = 5;
@@ -102,6 +121,29 @@ public class HomeViewModel extends ViewModel {
                 loading.postValue(false);
             }
         });
+    }
+
+    /** Quỹ chung đầu tiên (khác sổ đang xem); null nếu chưa tham gia quỹ nào. */
+    private FundCard fundCard(Ledger current) throws ApiException {
+        List<Ledger> all = ledgers.ledgers().getValue();
+        if (all == null) return null;
+        for (Ledger x : all) {
+            if (!x.isShared() || x.id.equals(current.id)) continue;
+            vn.linhdo.qlct.data.model.Balance b = ledgers.balance(x.id);
+            FundCard c = new FundCard();
+            c.ledger = x;
+            c.balance = b.balance;
+            c.contribution = b.contribution;
+            c.expense = b.expense;
+            return c;
+        }
+        return null;
+    }
+
+    /** Chi cả tháng nếu giữ nhịp: đã chi / số ngày đã qua × số ngày của tháng. */
+    static long projectMonth(long spentSoFar, LocalDate today) {
+        if (spentSoFar <= 0) return 0;
+        return Math.round(spentSoFar * (double) today.lengthOfMonth() / today.getDayOfMonth());
     }
 
     /** (ngân sách − đã chi) / số ngày còn lại của tháng, tính cả hôm nay; hết ngân sách → 0. */

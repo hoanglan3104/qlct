@@ -528,6 +528,13 @@ public class TransactionFormFragment extends Fragment {
             b.categoryHint.setText("✦ " + hintFor(e.categorySource == null ? "ai" : e.categorySource));
         }
 
+        // Mức tin cậy (docs/ui-upgrade "Đã trích xuất · Mức tin cậy %"): tỉ lệ trường AI chắc chắn trên các trường đã đọc.
+        int pct = confidence(e);
+        b.aiBanner.setText("AI đã điền sẵn từ ảnh · mức tin cậy " + pct + "%. "
+                + (e.lowConfidence == null || e.lowConfidence.isEmpty()
+                ? "Kiểm tra lại rồi bấm Lưu — giao dịch chỉ được lưu khi bạn xác nhận."
+                : "Kiểm tra các ô tô vàng rồi bấm Lưu — giao dịch chỉ được lưu khi bạn xác nhận."));
+
         // Tô vàng trường AI không chắc chắn (F1.2 AC5).
         mark(e, "amount", b.amountLayout);
         mark(e, "occurredOn", b.dateLayout);
@@ -540,6 +547,15 @@ public class TransactionFormFragment extends Fragment {
             b.categoryGrid.setBackgroundResource(R.drawable.bg_warning_field);
             b.categoryHint.setText("AI chưa chắc chắn — hãy kiểm tra lại");
         }
+    }
+
+    /** Các trường AI đọc ra; trường nào nằm trong lowConfidence thì trừ điểm. */
+    static final String[] READ_FIELDS = {"amount", "occurredOn", "occurredAt", "merchantName", "counterparty", "note", "items", "suggestedCategoryId"};
+
+    static int confidence(Extraction e) {
+        int low = 0;
+        for (String f : READ_FIELDS) if (e.isLowConfidence(f)) low++;
+        return Math.round(100f * (READ_FIELDS.length - low) / READ_FIELDS.length);
     }
 
     private void mark(Extraction e, String field, TextInputLayout layout) {

@@ -24,4 +24,11 @@ public class HomeViewModelTest {
         assertEquals(0, HomeViewModel.safeToday(0, 100, LocalDate.of(2026, 10, 1)));
         assertEquals(0, HomeViewModel.safeToday(1_000_000, 1_200_000, LocalDate.of(2026, 10, 1)));
     }
+
+    @Test
+    public void uocTinhChiCaThangTheoNhipHienTai() {
+        // 20/10 đã chi 12.861.000 → 31 ngày: 12.861.000 × 31 / 20.
+        assertEquals(Math.round(12_861_000 * 31 / 20.0), HomeViewModel.projectMonth(12_861_000, LocalDate.of(2026, 10, 20)));
+        assertEquals(0, HomeViewModel.projectMonth(0, LocalDate.of(2026, 10, 5)));
+    }
 }

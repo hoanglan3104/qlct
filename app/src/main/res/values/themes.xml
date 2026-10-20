@@ -279,6 +279,32 @@
         <item name="android:textSize">16sp</item>
     </style>
 
+    <!-- Ô số liệu nhỏ 3 cột (màn Giao dịch) -->
+    <style name="Qlct.StatTile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_option</item>
+        <item name="android:backgroundTint">@color/surface</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+
+    <style name="Qlct.StatTileValue" parent="">
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeMaxTextSize">16sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
     <!-- Ô số liệu (Thống kê, thói quen) -->
     <style name="Qlct.TileLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
@@ -367,6 +393,9 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:minHeight">44dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:maxLines">1</item>
         <item name="backgroundTint">@color/segment_bg</item>
         <item name="android:textColor">@color/segment_text</item>
         <item name="strokeColor">@color/outline</item>

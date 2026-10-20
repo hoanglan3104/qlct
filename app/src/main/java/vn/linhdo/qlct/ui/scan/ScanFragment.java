@@ -75,6 +75,17 @@ public class ScanFragment extends Fragment {
             }
         });
 
+        // Mở từ sheet Thêm giao dịch (tab Hóa đơn): bấm sẵn Chụp ảnh / Chọn ảnh một lần (docs/ui-upgrade).
+        String launch = requireArguments().getString("launch");
+        if (state == null && launch != null) {
+            requireArguments().remove("launch");
+            view.post(() -> {
+                if (b == null) return;
+                if ("camera".equals(launch)) b.camera.performClick();
+                else if ("gallery".equals(launch)) b.gallery.performClick();
+            });
+        }
+
         vm.busy().observe(getViewLifecycleOwner(), busy -> {
             Ui.visible(b.progress, busy);
             b.camera.setEnabled(!busy);

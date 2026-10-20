@@ -44,10 +44,15 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         vm = new ViewModelProvider(this).get(HomeViewModel.class);
         b.refresh.setOnRefreshListener(vm::load);
-        b.add.setOnClickListener(v -> openForm());
+        b.add.setOnClickListener(v -> {
+            vn.linhdo.qlct.data.model.Ledger l = vm.ledger().getValue();
+            vn.linhdo.qlct.ui.transaction.AddSheet.show(this, l != null && l.isShared());
+        });
         b.report.setOnClickListener(v -> tab(R.id.statsFragment));
         b.seeAll.setOnClickListener(v -> tab(R.id.transactionsFragment));
         b.budgetCard.setOnClickListener(v -> nav().navigate(R.id.budgetFragment));
+        b.mixDetail.setOnClickListener(v -> tab(R.id.statsFragment));
+        b.noticeMore.setOnClickListener(v -> tab(R.id.insightFragment));
         quick(b.quickManual, R.drawable.ic_edit_note, "Nhập tay", v -> openForm());
         quick(b.quickReceipt, R.drawable.ic_document_scanner, "Hóa đơn", v -> openScan("auto", "Hóa đơn hoặc bill — để AI tự nhận"));
         quick(b.quickProduct, R.drawable.ic_photo_camera, "Sản phẩm", v -> openScan("product_photo", "Ảnh sản phẩm (nhập giá tay)"));
@@ -68,6 +73,8 @@ public class HomeFragment extends Fragment {
         });
         vm.loading().observe(getViewLifecycleOwner(), l -> b.refresh.setRefreshing(Boolean.TRUE.equals(l)));
         vm.summary().observe(getViewLifecycleOwner(), this::showSummary);
+        vm.categories().observe(getViewLifecycleOwner(), this::showMix);
+        vm.fund().observe(getViewLifecycleOwner(), this::showFund);
         vm.recent().observe(getViewLifecycleOwner(), list -> {
             recent.submitList(TransactionAdapter.group(list));
             Ui.visible(b.recentEmpty, list.isEmpty());
@@ -102,6 +109,7 @@ public class HomeFragment extends Fragment {
         boolean has = s.budget > 0;
         Ui.visible(b.budgetSet, has);
         Ui.visible(b.budgetEmpty, !has);
+        showNotice();
         if (!has) return;
         long left = s.budget - s.budgetSpent;
         int pct = (int) Math.round(s.budgetSpent * 100.0 / s.budget);
@@ -115,6 +123,73 @@ public class HomeFragment extends Fragment {
         b.budgetPercent.setText(pct + "%");
         Ui.visible(b.safeRow, left > 0);
         b.safeToday.setText(Money.format(s.safeToday));
+        showNotice();
+    }
+
+    /** 4 danh mục chi lớn nhất tháng này, thanh % màu danh mục; chạm → giao dịch của danh mục (F4.2 AC2). */
+    private void showMix(java.util.List<vn.linhdo.qlct.data.model.CategoryStat> list) {
+        b.mixList.removeAllViews();
+        Ui.visible(b.mixCard, !list.isEmpty());
+        b.mixTitle.setText("Cơ cấu chi tiêu tháng " + DateUtils.today().getMonthValue());
+        for (int i = 0; i < Math.min(4, list.size()); i++) {
+            vn.linhdo.qlct.data.model.CategoryStat c = list.get(i);
+            vn.linhdo.qlct.databinding.ItemCategoryStatBinding row =
+                    vn.linhdo.qlct.databinding.ItemCategoryStatBinding.inflate(getLayoutInflater(), b.mixList, false);
+            vn.linhdo.qlct.data.model.Category cat = new vn.linhdo.qlct.data.model.Category();
+            cat.id = c.categoryId;
+            cat.name = c.categoryName;
+            cat.icon = c.icon;
+            Ui.categoryTile(row.icon, row.avatar, cat);
+            row.name.setText(c.categoryName);
+            row.amount.setText(Money.format(c.amount));
+            double pct = c.percent == null ? 0 : c.percent;
+            row.detail.setText(String.valueOf(Math.round(pct)) + "%");
+            row.bar.setProgressCompat((int) Math.round(pct), false);
+            row.bar.setIndicatorColor(ContextCompat.getColor(requireContext(), Ui.categoryColor(cat)));
+            row.row.setOnClickListener(v -> {
+                Bundle args = new Bundle();
+                java.time.LocalDate today = DateUtils.today();
+                args.putString("title", c.categoryName + " · tháng " + today.getMonthValue());
+                args.putString("categoryId", c.categoryId);
+                args.putString("from", DateUtils.startOfMonth(today).toString());
+                args.putString("to", today.toString());
+                nav().navigate(R.id.filteredTransactionsFragment, args);
+            });
+            b.mixList.addView(row.getRoot());
+        }
+        showNotice();
+    }
+
+    /** "Nếp nhận thấy": dựng từ số liệu đã có (danh mục lớn nhất + nhịp chi cả tháng so ngân sách), không gọi AI. */
+    private void showNotice() {
+        java.util.List<vn.linhdo.qlct.data.model.CategoryStat> cats = vm.categories().getValue();
+        HomeViewModel.Summary s = vm.summary().getValue();
+        boolean has = cats != null && !cats.isEmpty() && s != null;
+        Ui.visible(b.noticeCard, has);
+        if (!has) return;
+        vn.linhdo.qlct.data.model.CategoryStat top = cats.get(0);
+        long pct = top.percent == null ? 0 : Math.round(top.percent);
+        b.noticeTitle.setText(top.categoryName + " chiếm " + pct + "% chi tiêu tháng này");
+        StringBuilder body = new StringBuilder("Nếu giữ nhịp chi như hiện nay, cuối tháng chi khoảng ")
+                .append(Money.format(s.projectedMonth));
+        if (s.budget > 0) {
+            long diff = s.budget - s.projectedMonth;
+            body.append(diff >= 0 ? ", vẫn dưới ngân sách " + Money.format(diff) : ", vượt ngân sách " + Money.format(-diff));
+        }
+        b.noticeBody.setText(body.append('.'));
+    }
+
+    private void showFund(HomeViewModel.FundCard f) {
+        Ui.visible(b.fundCard, f != null);
+        if (f == null) return;
+        b.fundBalance.setText(Money.format(f.balance));
+        b.fundDetail.setText(f.ledger.name + " · đóng góp " + Money.format(f.contribution));
+        View.OnClickListener open = v -> {
+            vm.select(f.ledger);
+            tab(R.id.fundFragment);
+        };
+        b.fundCard.setOnClickListener(open);
+        b.fundOpen.setOnClickListener(open);
     }
 
     private void quick(ItemActionTileBinding t, int icon, String label, View.OnClickListener onClick) {

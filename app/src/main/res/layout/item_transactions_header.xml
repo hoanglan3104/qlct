@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Đầu danh sách (docs/ui-redesign "Giao dịch"): thẻ số dư có thanh ngân sách tháng, hàng kỳ ‹ Tháng › + nút Lọc.
-     Tìm kiếm mở từ icon trên thanh tiêu đề; loại / danh mục / khoảng ngày nằm trong sheet Lọc (F1.1 AC5). -->
+<!-- Đầu danh sách (docs/ui-upgrade "Giao dịch"): 3 ô Chi · Thu · Số giao dịch, ô tìm kiếm, chip danh mục,
+     hàng kỳ ‹ Tháng › + nút Lọc (loại, khoảng ngày) (F1.1 AC5). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,159 +8,35 @@
     android:orientation="vertical"
     android:paddingTop="4dp">
 
-    <com.google.android.material.card.MaterialCardView
+    <!-- 3 ô Chi · Thu · Số giao dịch của kỳ đang xem (docs/ui-upgrade "Giao dịch"); số dư nằm ở Tổng quan. -->
+    <LinearLayout
         android:id="@+id/balance_card"
-        style="@style/Qlct.Card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        app:cardBackgroundColor="@color/hero_mid"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="6dp"
-        app:contentPadding="0dp"
-        android:outlineSpotShadowColor="@color/brand">
+        android:baselineAligned="false">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_hero"
-            android:orientation="vertical"
-            android:padding="18dp">
+        <LinearLayout style="@style/Qlct.StatTile" android:layout_marginEnd="5dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:text="Số dư"
-                android:textColor="@color/on_hero_2"
-                android:textSize="12.5sp" />
+            <TextView style="@style/Qlct.TileLabel" android:text="Chi tiêu" />
 
-            <TextView
-                android:id="@+id/balance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="14dp"
-                android:textAppearance="?attr/textAppearanceDisplaySmall"
-                android:textColor="@color/on_hero" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_hero_inner"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="2dp"
-                        android:gravity="center_vertical"
-                        android:maxLines="1"
-                        android:text="Thu tháng này"
-                        app:autoSizeMaxTextSize="12.5sp"
-                        app:autoSizeMinTextSize="9sp"
-                        app:autoSizeTextType="uniform"
-                        android:textColor="@color/on_hero_2"
-                        android:textSize="12.5sp"
-                        app:drawableStartCompat="@drawable/ic_south_west_small"
-                        app:drawableTint="@color/on_hero_2" />
-
-                    <TextView
-                        android:id="@+id/month_income"
-                        style="@style/Qlct.HeroBoxValue"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/plus_jakarta_sans_bold"
-                        android:maxLines="1"
-                        android:textColor="@color/on_hero"
-                        android:textSize="15sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_hero_inner"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="2dp"
-                        android:gravity="center_vertical"
-                        android:maxLines="1"
-                        android:text="Chi tháng này"
-                        app:autoSizeMaxTextSize="12.5sp"
-                        app:autoSizeMinTextSize="9sp"
-                        app:autoSizeTextType="uniform"
-                        android:textColor="@color/on_hero_2"
-                        android:textSize="12.5sp"
-                        app:drawableStartCompat="@drawable/ic_north_east_small"
-                        app:drawableTint="@color/on_hero_2" />
-
-                    <TextView
-                        android:id="@+id/month_expense"
-                        style="@style/Qlct.HeroBoxValue"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/plus_jakarta_sans_bold"
-                        android:maxLines="1"
-                        android:textColor="@color/on_hero"
-                        android:textSize="15sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/budget_row"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ngân sách tháng"
-                    android:textColor="@color/on_hero_2"
-                    android:textSize="12.5sp" />
-
-                <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:id="@+id/budget_bar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="10dp"
-                    android:layout_weight="1"
-                    android:max="100"
-                    app:indicatorColor="@color/near"
-                    app:trackColor="#2EFFFFFF"
-                    app:trackCornerRadius="6dp"
-                    app:trackThickness="6dp" />
-
-                <TextView
-                    android:id="@+id/budget_percent"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:textColor="@color/on_hero_2"
-                    android:textSize="12.5sp" />
-            </LinearLayout>
+            <TextView android:id="@+id/month_expense" style="@style/Qlct.StatTileValue" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout style="@style/Qlct.StatTile" android:layout_marginHorizontal="5dp">
+
+            <TextView style="@style/Qlct.TileLabel" android:text="Thu nhập" />
+
+            <TextView android:id="@+id/month_income" style="@style/Qlct.StatTileValue" android:textColor="@color/income" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Qlct.StatTile" android:layout_marginStart="5dp">
+
+            <TextView style="@style/Qlct.TileLabel" android:text="Giao dịch" />
+
+            <TextView android:id="@+id/tx_count" style="@style/Qlct.StatTileValue" />
+        </LinearLayout>
+    </LinearLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/search_layout"
@@ -169,8 +45,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="12dp"
-        android:hint="Tìm theo ghi chú, cửa hàng"
-        android:visibility="gone"
+        android:hint="Tìm giao dịch"
         app:boxBackgroundColor="@color/surface"
         app:boxCornerRadiusBottomEnd="16dp"
         app:boxCornerRadiusBottomStart="16dp"
@@ -186,6 +61,25 @@
             android:imeOptions="actionSearch"
             android:inputType="text" />
     </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Chip danh mục cuộn ngang: Tất cả + danh mục của sổ -->
+    <HorizontalScrollView
+        android:id="@+id/category_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/category_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true" />
+    </HorizontalScrollView>
 
     <LinearLayout
         android:id="@+id/period_row"

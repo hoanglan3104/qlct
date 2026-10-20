@@ -7,7 +7,9 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
@@ -27,7 +29,8 @@ import vn.linhdo.qlct.databinding.FragmentTransactionDetailBinding;
 import vn.linhdo.qlct.ui.common.Ui;
 
 @AndroidEntryPoint
-public class TransactionDetailFragment extends Fragment {
+/** Chi tiết giao dịch dạng bottom sheet (docs/ui-upgrade "Chi tiết", UI-UPGRADE-PLAN U2.6). */
+public class TransactionDetailFragment extends BottomSheetDialogFragment {
     private FragmentTransactionDetailBinding b;
     private TransactionDetailViewModel vm;
     private String id;
@@ -40,10 +43,23 @@ public class TransactionDetailFragment extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        // Mở cao hết nội dung; kéo xuống một lần là đóng (không dừng ở nửa màn).
+        if (getDialog() instanceof BottomSheetDialog) {
+            BottomSheetBehavior<?> behavior = ((BottomSheetDialog) getDialog()).getBehavior();
+            behavior.setSkipCollapsed(true);
+            behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        }
+    }
+
+    @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         vm = new ViewModelProvider(this).get(TransactionDetailViewModel.class);
         id = requireArguments().getString("transactionId");
 
+        // Trong sheet, kéo xuống là đóng sheet — tắt kéo-để-tải-lại để không tranh cử chỉ.
+        b.refresh.setEnabled(false);
         b.refresh.setOnRefreshListener(() -> vm.load(id));
         b.edit.setOnClickListener(v -> {
             Bundle args = new Bundle();

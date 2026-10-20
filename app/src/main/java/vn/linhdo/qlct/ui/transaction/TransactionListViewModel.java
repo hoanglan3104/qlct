@@ -44,6 +44,9 @@ public class TransactionListViewModel extends ViewModel {
         /** Ngân sách tháng (tổng, hoặc cộng các danh mục nếu không đặt tổng); 0 = chưa đặt. */
         public long budget;
         public long budgetSpent;
+        /** Tổng thu (gồm đóng góp) / chi của kỳ đang xem — cho 3 ô đầu màn Giao dịch (docs/ui-upgrade). */
+        public long periodIncome;
+        public long periodExpense;
     }
 
     private final LedgerRepository ledgers;
@@ -224,6 +227,10 @@ public class TransactionListViewModel extends ViewModel {
         load();
     }
 
+    public String categoryId() {
+        return filter.categoryId;
+    }
+
     public void setCategory(String categoryId) {
         filter.categoryId = categoryId;
         resetPaging();
@@ -275,6 +282,12 @@ public class TransactionListViewModel extends ViewModel {
                 List<PeriodStat> monthStats = stats.byPeriod(id, "month", DateUtils.startOfMonth(today), today);
                 Summary s = new Summary();
                 s.balance = b;
+                LocalDate pf = filter.from != null ? filter.from : LocalDate.of(2000, 1, 1);
+                LocalDate pt = filter.to != null ? filter.to : today;
+                for (PeriodStat ps : stats.byPeriod(id, "month", pf, pt)) {
+                    s.periodIncome += ps.income + ps.contribution;
+                    s.periodExpense += ps.expense;
+                }
                 if (!monthStats.isEmpty()) {
                     s.monthIncome = monthStats.get(0).income + monthStats.get(0).contribution;
                     s.monthExpense = monthStats.get(0).expense;

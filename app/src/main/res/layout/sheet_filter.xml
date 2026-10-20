@@ -50,13 +50,17 @@
         <com.google.android.material.chip.Chip android:id="@+id/chip_contribution" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đóng góp" />
     </com.google.android.material.chip.ChipGroup>
 
+    <!-- Danh mục chọn bằng chip ngay trên màn Giao dịch (docs/ui-upgrade); giữ ở đây cho danh sách đã lọc. -->
     <TextView
+        android:id="@+id/category_label"
         style="@style/Qlct.SheetLabel"
-        android:text="Danh mục" />
+        android:text="Danh mục"
+        android:visibility="gone" />
 
     <com.google.android.material.chip.Chip
         android:id="@+id/chip_category"
         style="@style/Widget.Material3.Chip.Assist"
+        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:checkable="true"

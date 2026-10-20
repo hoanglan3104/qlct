@@ -44,9 +44,7 @@ import vn.linhdo.qlct.data.model.Transaction;
 import vn.linhdo.qlct.data.repo.CategoryRepository;
 import vn.linhdo.qlct.data.repo.TransactionRepository;
 import vn.linhdo.qlct.databinding.FragmentTransactionsBinding;
-import vn.linhdo.qlct.databinding.ItemSheetOptionBinding;
 import vn.linhdo.qlct.databinding.ItemTransactionsHeaderBinding;
-import vn.linhdo.qlct.databinding.SheetAddBinding;
 import vn.linhdo.qlct.databinding.SheetFilterBinding;
 import vn.linhdo.qlct.ui.common.Ui;
 
@@ -96,12 +94,14 @@ public class TransactionListFragment extends Fragment {
             boolean periodFree = args.getString("from") == null && !args.getBoolean("deletedOnly");
             Ui.visible(header.periodRow, periodFree);
             Ui.visible(filterSheet.chipCategory, false);
+            Ui.visible(header.categoryScroll, false);
+            Ui.visible(header.searchLayout, false);
             // Danh sách lọc trống: chỉ ghi "không có", không mời quét hóa đơn.
             b.emptyTitle.setText("Không có giao dịch nào");
             Ui.visible(b.emptyHint, false);
             Ui.visible(b.emptyScan, false);
         } else {
-            requireActivity().addMenuProvider(searchMenu, getViewLifecycleOwner());
+            // Ô tìm kiếm luôn hiện ở đầu danh sách (docs/ui-upgrade); không cần icon tìm trên thanh tiêu đề.
         }
 
         adapter = new TransactionAdapter(t -> nav().navigate(R.id.transactionDetailFragment, detailArgs(t.id)));
@@ -121,7 +121,10 @@ public class TransactionListFragment extends Fragment {
         b.refresh.setOnRefreshListener(vm::refresh);
         b.retry.setOnClickListener(v -> vm.refresh());
         b.add.setOnClickListener(v -> showAddSheet());
-        b.emptyScan.setOnClickListener(v -> openScan("auto", "Quét hóa đơn"));
+        b.emptyScan.setOnClickListener(v -> {
+            if (filtersActive()) clearFilters();
+            else openScan("auto", "Quét hóa đơn");
+        });
         header.prevMonth.setOnClickListener(v -> vm.shiftMonth(-1));
         header.nextMonth.setOnClickListener(v -> vm.shiftMonth(1));
         header.periodLabel.setOnClickListener(v -> showFilterSheet());
@@ -133,28 +136,18 @@ public class TransactionListFragment extends Fragment {
             adapter.setShowCreator(ledger != null && ledger.isShared());
             if (isResumed() && ledger != null) vm.startPolling(ledger.isShared());
             Ui.visible(filterSheet.chipContribution, ledger != null && ledger.isShared());
+            if (!filteredMode) loadCategoryChips(ledger);
         });
         vm.items().observe(getViewLifecycleOwner(), s -> {
             b.refresh.setRefreshing(s.loading && s.data != null);
             List<Object> data = s.data != null ? s.data : new ArrayList<>();
             adapter.submitList(data);
             Ui.visible(b.empty, !s.loading && data.isEmpty() && s.error == null);
+            if (!filteredMode) showEmptyState();
             if (s.error != null) Ui.snack(b.getRoot(), s.error);
             updatePeriodRow(data);
         });
-        vm.summary().observe(getViewLifecycleOwner(), sum -> {
-            header.balance.setText(Money.format(sum.balance.balance));
-            header.monthIncome.setText(Money.format(sum.monthIncome));
-            header.monthExpense.setText(Money.format(sum.monthExpense));
-            Ui.visible(header.budgetRow, sum.budget > 0);
-            if (sum.budget > 0) {
-                int pct = (int) Math.round(sum.budgetSpent * 100.0 / sum.budget);
-                header.budgetBar.setProgressCompat(Math.min(100, pct), true);
-                header.budgetBar.setIndicatorColor(ContextCompat.getColor(requireContext(),
-                        pct >= 100 ? R.color.danger_on_hero : R.color.near));
-                header.budgetPercent.setText(pct + "%");
-            }
-        });
+        vm.summary().observe(getViewLifecycleOwner(), sum -> updateTiles());
         vm.offlineSince().observe(getViewLifecycleOwner(), since -> {
             Ui.visible(b.offline, since != null);
             if (since != null) b.offlineText.setText(since.isEmpty() ? "Mất kết nối" : "Mất kết nối · đang hiện dữ liệu lúc " + since);
@@ -207,6 +200,7 @@ public class TransactionListFragment extends Fragment {
     /** Hàng kỳ: "Tháng 10/2026" + số giao dịch; ‹ › chỉ khi đang xem theo tháng. */
     private void updatePeriodRow(List<Object> data) {
         if (header == null) return;
+        shown = data;
         int count = 0;
         for (Object o : data) if (o instanceof Transaction) count++;
         java.time.LocalDate month = vm.month();
@@ -216,6 +210,8 @@ public class TransactionListFragment extends Fragment {
         else title = filterSheet.chipCustom.getText().toString();
         header.periodTitle.setText(title);
         header.periodCount.setText(count + (vm.endReached() ? "" : "+") + " giao dịch" + activeFilterNote());
+        header.txCount.setText(count + (vm.endReached() ? "" : "+"));
+        updateTiles();
         header.prevMonth.setEnabled(month != null);
         header.prevMonth.setAlpha(month != null ? 1f : 0.3f);
         boolean canNext = month != null && month.isBefore(vn.linhdo.qlct.core.DateUtils.startOfMonth(vn.linhdo.qlct.core.DateUtils.today()));
@@ -227,8 +223,101 @@ public class TransactionListFragment extends Fragment {
     private String activeFilterNote() {
         int n = 0;
         if (!filterSheet.typeChips.getCheckedChipIds().isEmpty()) n++;
-        if (filterSheet.chipCategory.isChecked()) n++;
+        if (vm.categoryId() != null) n++;
         return n == 0 ? "" : " · đang lọc " + n;
+    }
+
+    /**
+     * 3 ô Chi · Thu · Giao dịch. Đang lọc (danh mục / loại / tìm kiếm) và đã tải đủ danh sách → cộng từ các dòng đang
+     * hiện, để cả 3 ô cùng theo bộ lọc; còn lại dùng tổng cả kỳ từ RPC (chính xác cả khi danh sách đang phân trang).
+     */
+    /** Dữ liệu đang hiện (submitList chạy bất đồng bộ nên không đọc lại từ adapter). */
+    private List<Object> shown = new ArrayList<>();
+
+    private void updateTiles() {
+        if (header == null) return;
+        TransactionListViewModel.Summary sum = vm.summary().getValue();
+        long income = sum == null ? 0 : sum.periodIncome;
+        long expense = sum == null ? 0 : sum.periodExpense;
+        if (filtersActive() && vm.endReached()) {
+            income = 0;
+            expense = 0;
+            for (Object o : shown) {
+                if (!(o instanceof Transaction)) continue;
+                Transaction t = (Transaction) o;
+                if (t.isIncoming()) income += t.amount;
+                else expense += t.amount;
+            }
+        }
+        header.monthIncome.setText(Money.format(income));
+        header.monthExpense.setText(Money.format(expense));
+    }
+
+    private boolean filtersActive() {
+        String q = header.search.getText() == null ? "" : header.search.getText().toString().trim();
+        return !q.isEmpty() || vm.categoryId() != null || !filterSheet.typeChips.getCheckedChipIds().isEmpty();
+    }
+
+    /** Trống vì đang lọc → "Không tìm thấy giao dịch" + Xóa bộ lọc; trống thật → mời quét hóa đơn. */
+    private void showEmptyState() {
+        boolean filtered = filtersActive();
+        b.emptyTitle.setText(filtered ? "Không tìm thấy giao dịch" : "Chưa có giao dịch nào");
+        b.emptyHint.setText(filtered ? "Thử từ khóa khác hoặc bỏ bộ lọc danh mục." : "Chụp một hóa đơn, AI sẽ điền sẵn giúp bạn.");
+        b.emptyScan.setText(filtered ? "Xóa bộ lọc" : "Quét hóa đơn");
+        b.emptyScan.setIcon(filtered ? null : ContextCompat.getDrawable(requireContext(), R.drawable.ic_document_scanner));
+    }
+
+    private void clearFilters() {
+        header.search.setText("");
+        vm.setSearch(null);
+        filterSheet.typeChips.clearCheck();
+        if (allChipId != View.NO_ID) header.categoryChips.check(allChipId);
+        vm.setCategory(null);
+    }
+
+    private int allChipId = View.NO_ID;
+    private String chipsLedger;
+
+    /** Chip danh mục cuộn ngang: "Tất cả" + danh mục của sổ đang xem; chọn là lọc ngay. */
+    private void loadCategoryChips(Ledger ledger) {
+        if (ledger == null || ledger.id.equals(chipsLedger)) return;
+        chipsLedger = ledger.id;
+        executors.io(() -> {
+            try {
+                List<Category> list = categories.categories(ledger.id);
+                executors.main(() -> {
+                    if (b == null) return;
+                    header.categoryChips.removeAllViews();
+                    com.google.android.material.chip.Chip all = chip("Tất cả");
+                    allChipId = all.getId();
+                    header.categoryChips.addView(all);
+                    for (Category c : list) {
+                        // Danh mục đóng góp chỉ có nghĩa trong quỹ chung.
+                        if (Transaction.CONTRIBUTION.equals(c.type) && !ledger.isShared()) continue;
+                        com.google.android.material.chip.Chip ch = chip(c.name);
+                        ch.setTag(c.id);
+                        header.categoryChips.addView(ch);
+                    }
+                    header.categoryChips.check(allChipId);
+                    header.categoryChips.setOnCheckedStateChangeListener((g, ids) -> {
+                        if (ids.isEmpty()) return;
+                        Object tag = g.findViewById(ids.get(0)).getTag();
+                        String id = tag == null ? null : tag.toString();
+                        if (!java.util.Objects.equals(id, vm.categoryId())) vm.setCategory(id);
+                    });
+                });
+            } catch (Exception e) {
+                executors.main(() -> Ui.snack(b == null ? null : b.getRoot(), e.getMessage()));
+            }
+        });
+    }
+
+    private com.google.android.material.chip.Chip chip(String text) {
+        com.google.android.material.chip.Chip c = new com.google.android.material.chip.Chip(requireContext());
+        c.setId(View.generateViewId());
+        c.setText(text);
+        c.setCheckable(true);
+        return c;
     }
 
     @Override
@@ -291,6 +380,7 @@ public class TransactionListFragment extends Fragment {
             filterSheet.typeChips.clearCheck();
             filterSheet.chipCategory.setChecked(false);
             filterSheet.chipCategory.setText("Tất cả danh mục");
+            if (allChipId != View.NO_ID) header.categoryChips.check(allChipId);
             vm.setCategory(null);
             filterSheet.periodChips.check(R.id.chip_this_month);
         });
@@ -406,47 +496,10 @@ public class TransactionListFragment extends Fragment {
         });
     }
 
-    /** Một nút Thêm mở sheet 4 lựa chọn; Quét hóa đơn nổi bật nhất vì là tính năng chính. */
+    /** Sheet Thêm giao dịch 3 tab, dùng chung với Tổng quan (AddSheet). */
     private void showAddSheet() {
-        BottomSheetDialog dialog = new BottomSheetDialog(requireContext());
-        SheetAddBinding sheet = SheetAddBinding.inflate(getLayoutInflater());
         Ledger l = vm.ledger().getValue();
-        boolean shared = l != null && l.isShared();
-        option(sheet.optScan, true, R.drawable.ic_document_scanner, "Quét hóa đơn", "Chụp hoặc chọn ảnh — AI tự điền", () -> {
-            dialog.dismiss();
-            openScan("auto", "Hóa đơn hoặc bill — để AI tự nhận");
-        });
-        option(sheet.optTransfer, false, R.drawable.ic_account_balance, "Bill chuyển khoản", "Ảnh chụp màn hình ngân hàng / ví", () -> {
-            dialog.dismiss();
-            openScan("transfer_slip", "Bill chuyển khoản");
-        });
-        option(sheet.optManual, false, R.drawable.ic_edit_note, "Nhập tay",
-                shared ? "Khoản chi, khoản thu hoặc đóng góp vào quỹ" : "Khoản chi hoặc khoản thu", () -> {
-            dialog.dismiss();
-            openForm(Transaction.EXPENSE);
-        });
-        option(sheet.optProduct, false, R.drawable.ic_photo_camera, "Ảnh sản phẩm", "Ghi giá để so sánh", () -> {
-            dialog.dismiss();
-            openScan("product_photo", "Ảnh sản phẩm (nhập giá tay)");
-        });
-        dialog.setContentView(sheet.getRoot());
-        dialog.show();
-    }
-
-    private void option(ItemSheetOptionBinding o, boolean primary, int icon, String title, String subtitle, Runnable onClick) {
-        Context ctx = requireContext();
-        int fg = ContextCompat.getColor(ctx, primary ? R.color.on_brand : R.color.text);
-        o.option.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, primary ? R.color.brand : R.color.surface_2)));
-        o.optionIcon.setImageResource(icon);
-        o.optionIcon.setImageTintList(ColorStateList.valueOf(primary ? fg : ContextCompat.getColor(ctx, R.color.brand)));
-        o.optionIcon.setBackgroundTintList(ColorStateList.valueOf(primary ? 0x2EFFFFFF : ContextCompat.getColor(ctx, R.color.surface)));
-        o.optionTitle.setText(title);
-        o.optionTitle.setTextColor(fg);
-        o.optionSubtitle.setText(subtitle);
-        o.optionSubtitle.setTextColor(primary ? fg : ContextCompat.getColor(ctx, R.color.text_2));
-        o.optionSubtitle.setAlpha(primary ? 0.85f : 1f);
-        o.optionChevron.setImageTintList(ColorStateList.valueOf(fg));
-        o.option.setOnClickListener(v -> onClick.run());
+        AddSheet.show(this, l != null && l.isShared());
     }
 
     private void openScan(String kind, String title) {
