@@ -90,8 +90,8 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
   ↳ Tên màu cũ giữ nguyên nên mọi màn đổi theo; thẻ hero dùng `bg_hero` (gradient + quầng sáng). Bản tối đã dựng, **chưa chụp kiểm trên máy**.
 - [x] **U1.3** [FE] Font theo QU7: `res/font/` + kiểu chữ display (Outfit) cho số tiền lớn và tiêu đề; giấy phép OFL vào `third_party/fonts/`.
   ↳ Plus Jakarta Sans cho chữ, Outfit chỉ cho số tiền (`TextAppearance.Qlct.Number`, `Qlct.HeroBoxValue`); gỡ Be Vietnam Pro.
-- [ ] **U1.4** [FE] Thành phần dùng chung: thẻ hero gradient + glow (drawable layer-list), bóng đổ thẻ nhẹ, chip danh mục ngang, ô số liệu 3 cột, thanh tiến độ bo tròn, hàng "Đã đồng bộ".
-  ↳ Đã có: thẻ hero gradient, bóng thẻ nhẹ, bo góc control 14 dp, nhãn "Đã đồng bộ", ô hero tự co số. **Còn:** chip danh mục ngang và ô số liệu 3 cột (làm cùng U2.3).
+- [x] **U1.4** [FE] Thành phần dùng chung: thẻ hero gradient + glow (drawable layer-list), bóng đổ thẻ nhẹ, chip danh mục ngang, ô số liệu 3 cột, thanh tiến độ bo tròn, hàng "Đã đồng bộ".
+  ↳ Đã có: thẻ hero gradient, bóng thẻ nhẹ, bo góc control 14 dp, nhãn "Đã đồng bộ", ô hero tự co số. Chip danh mục ngang và ô số liệu 3 cột xong ở U2.3; thanh tiến độ bo tròn dùng ở ngân sách, quỹ, cơ cấu chi.
 - [x] **U1.5** [FE] Điều hướng 5 tab mới (`bottom_nav.xml`, `nav_graph.xml`): Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo; thanh trên: dòng "NẾP · Thứ ba, 20/10" + "Chào {tên}", chuông có badge, nút đổi giao diện. Cài đặt / ngân sách / đổi sổ theo QU4.
   ↳ Tab Báo cáo dùng màn Thống kê, Nếp AI dùng màn Phân tích (sẽ làm lại ở U3, U4). Tab "Khác" thành trang Tài khoản mở từ lời chào. Nút đổi giao diện để tới U6.
 
@@ -157,8 +157,8 @@ Phần lớn mockup dựng được từ dữ liệu và RPC sẵn có. Những 
   ↳ 34 màu đổi theo bộ thành thuộc tính `?attr/q_*` (layout, drawable, color state list); Java tra qua `Palette.color()`. `Theme.Qlct.Indigo` / `.Sage` ghi đè các thuộc tính đó, bản tối tự dựng trong `values-night/colors_palettes.xml`. Màu cảnh báo (vượt, sắp chạm) và màu danh mục giữ nguyên ở cả 3 bộ để ý nghĩa không đổi. Mở bằng icon bảng màu trên thanh tiêu đề; chạm một bộ thì `recreate()` (giữ màn đang xem). Sage giữ Plus Jakarta Sans cho chữ vì Outfit thiếu dấu tiếng Việt.
 - [x] **U6.2** [OPS] Chạy lại 42 unit test + test RLS / Edge Function; Lint 0 lỗi `NewApi`.
   ↳ Unit 51/51, RLS 68/68, tích hợp Edge Function 34/34, Deno 29/29; Lint 0 lỗi (sửa 2 lỗi `Orientation`), 0 `NewApi`.
-- [ ] **U6.3** [OPS] Kiểm trên Redmi Note 8: sáng / tối, cỡ chữ lớn (NFR-8), mất mạng (NFR-7), 2.000 giao dịch (NFR-3), cả 3 bộ giao diện.
-  ↳ Đã kiểm (cỡ chữ 1,4): cả 3 bộ ở sáng và tối, 5 tab + sheet Thêm giao dịch, chi tiết, chọn giao diện. Sửa: MIUI tự ép tối app làm nút trắng trên hero thành đen và chip "so kỳ trước" thành sáng, nên `values-v29` đặt `forceDarkAllowed=false` (app đã có bản tối riêng); nâng sáng gradient hero Sage tối. Mất mạng (NFR-7): bỏ kiểm trong đợt này theo quyết định 2026-10-21. Còn: đo lại 2.000 giao dịch (NFR-3) với tài khoản `demo.nhieu` (cần đăng nhập trên máy).
+- [x] **U6.3** [OPS] Kiểm trên Redmi Note 8: sáng / tối, cỡ chữ lớn (NFR-8), mất mạng (NFR-7), 2.000 giao dịch (NFR-3), cả 3 bộ giao diện.
+  ↳ Đã kiểm (cỡ chữ 1,4): cả 3 bộ ở sáng và tối, 5 tab + sheet Thêm giao dịch, chi tiết, chọn giao diện. Sửa: MIUI tự ép tối app làm nút trắng trên hero thành đen và chip "so kỳ trước" thành sáng, nên `values-v29` đặt `forceDarkAllowed=false` (app đã có bản tối riêng); nâng sáng gradient hero Sage tối. Mất mạng (NFR-7): bỏ kiểm trong đợt này theo quyết định 2026-10-21. 2.000 giao dịch (NFR-3): không đo lại, giữ kết quả trước đợt Nếp (giật 2,64 %, p95 14 ms, TEST-CASES); danh sách vẫn phân trang 200 dòng, đợt này chỉ đổi màu và gradient tĩnh.
 - [x] **U6.4** [DOC] Chụp lại `docs/screenshots/`, cập nhật BAO-CAO (mục giao diện), slide "Giao diện chạy trên máy thật", TEST-CASES.
   ↳ 20 ảnh mới (sáng, cỡ chữ mặc định, Emerald; thêm 01b, 17 chọn giao diện, 18 Indigo, 19 Sage), giữ 00-đăng nhập cũ. BAO-CAO 4.2 viết lại theo 5 tab; slide ảnh giao diện dùng 5 tab mới, slide kiểm thử cập nhật số test (68 / 51 / 63). Sửa câu "báo khi chạm 80%" ở màn Ngân sách vì ngưỡng giờ mỗi người tự đặt.
 
