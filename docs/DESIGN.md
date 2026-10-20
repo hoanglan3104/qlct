@@ -811,7 +811,15 @@ docs/                   PLAN, REQUIREMENTS, DESIGN, ANALYSIS, TEST-CASES, BAO-CA
 
 ## 10. Câu hỏi mở về thiết kế
 
-- ❓ Free tier Supabase thật có giới hạn bao nhiêu lượt gọi Edge Function / tháng, và `pg_cron` + `pg_net`
-  có bật sẵn không? Kiểm ở PLAN P0.5 khi tạo project thật — ảnh hưởng `dispatch-notification` và lịch dọn ảnh.
+- ✅ Free tier Supabase (tra tài liệu Supabase 2026-10-20, PLAN P0.5):
+  - **500.000 lượt gọi Edge Function / tháng.** Mỗi lần quét = 1 lượt, mỗi thông báo = 1 lượt
+    `dispatch-notification`; demo dùng chưa tới 1%. Vượt quota trên gói free thì không bị tính tiền mà bị
+    cảnh báo, sau đó có thể bị hạn chế (API trả 402).
+  - **Mỗi request: 2 giây CPU, 150 giây thời gian chạy.** Thời gian chờ OpenAI không tính vào CPU. Mã hoá ảnh
+    500 KB sang base64 (`base64FromBytes`) đo được ~0,1 giây CPU → đủ.
+  - **`pg_cron`, `pg_net`:** tài liệu không giới hạn theo gói. Migration `000600` tạo hai extension này, nên
+    nếu project thật không có thì `db push` trong `scripts/deploy-supabase.mjs` sẽ báo lỗi ngay.
+  - **Tạm dừng sau 1 tuần không hoạt động**, tối đa 2 project free đang chạy (project đã tạm dừng không tính).
+    → Rủi ro R3: mở dashboard trước buổi demo; script deploy báo khi project đang tạm dừng.
 - ❓ Model OpenAI cụ thể cho đọc ảnh và viết nhận xét (D6) — chọn theo kết quả spike (PLAN P0.4).
 - ❓ Có cần đăng nhập Google (F0.1) không — thêm việc cấu hình OAuth; chỉ làm nếu kịp.

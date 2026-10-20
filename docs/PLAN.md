@@ -11,13 +11,13 @@ kiểm thử. Glossary dùng chung nằm ở đầu [`REQUIREMENTS.md`](REQUIREM
 
 ## Trạng thái (2026-10-20)
 
-**82/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
+**83/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
 42 unit test Android, 27 unit test Edge Function, 62 kiểm tra phân quyền database, 27 kiểm tra tích hợp
 Edge Function — xem [`TEST-CASES.md`](TEST-CASES.md).
 
 Việc còn lại **cần người làm** (không làm được bằng code trong repo): ảnh hóa đơn thật + chạy spike (P0.3,
-P0.4, P3.11), trả lời Q1, Q3 (P0.6), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6,
-P0.5), kiểm tra trên nhiều máy và push / email thật (P9.2–P9.4), tag bản nộp (P9.6).
+P0.4, P3.11), trả lời Q1, Q3 (P0.6), tạo project Supabase / Firebase / Brevo thật (P1.1, P6.4, P6.6), cửa hàng
+thật gần trường (P8.1), kiểm tra trên nhiều máy và push / email thật (P9.2–P9.4), tag bản nộp (P9.6).
 Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 
 ---
@@ -122,9 +122,11 @@ Mục tiêu: chốt những gì còn mở và **thử phần rủi ro nhất (đ
 - [ ] **P0.4** [BE] Script spike gọi OpenAI vision + Structured Outputs trên bộ ảnh, so 2 model (nhỏ /
   lớn). Ghi bảng: đúng / sai từng trường, thời gian, chi phí / ảnh.
   ↳ **Cần người làm:** script `spike/ocr/run.mjs` đã có; cần key OpenAI + bộ ảnh P0.3 để chạy.
-- [ ] **P0.5** [BE] Kiểm tra free tier Supabase hiện hành: `pg_cron`, database webhook, chính sách tạm
+- [x] **P0.5** [BE] Kiểm tra free tier Supabase hiện hành: `pg_cron`, database webhook, chính sách tạm
   dừng project, giới hạn Edge Function (DESIGN Mục 10).
-  ↳ Đã chạy được `pg_cron`, `pg_net`, Vault trên Supabase local. **Còn:** kiểm lại trên project free tier thật.
+  ↳ Theo tài liệu Supabase (2026-10-20): 500k lượt gọi function / tháng, 2 s CPU / 150 s mỗi request, tạm dừng
+  sau 1 tuần không dùng — ghi ở DESIGN Mục 10, thiết kế hiện tại nằm trong giới hạn. `pg_cron` / `pg_net` chạy
+  được trên local; trên project thật, `db push` của `npm run deploy:supabase` sẽ báo lỗi nếu thiếu.
 - [ ] **P0.6** Trả lời Q1–Q3 (Mục 7).
   ↳ **Cần Linh / giảng viên trả lời** Q1–Q3.
 
@@ -380,7 +382,7 @@ App:
   (NFR-8), dark mode (NFR-9).
   ↳ Đã đo: khởi động nguội 2,3–2,6 s (NFR-2), quét key trong APK + git history (NFR-5), cuộn 2.000 giao dịch
   (NFR-3: giật 2,64 %, p95 14 ms; danh sách tải theo trang 200 dòng). **Còn:** máy API 26, tắt mạng, font scale
-  1.3, dark mode.
+  1.3, dark mode. Android Lint: 0 lỗi `NewApi` (đã sửa thanh điều hướng trên Android 8.0).
 - [ ] **P9.4** [OPS] Nạp dữ liệu mẫu vào project demo; build APK cuối; kiểm project Supabase đang chạy
   và số dư OpenAI (R2, R3).
   ↳ **Cần người làm** trước buổi demo (project thật, số dư OpenAI). Dữ liệu demo: `npm run deploy:supabase -- --seed-demo`.

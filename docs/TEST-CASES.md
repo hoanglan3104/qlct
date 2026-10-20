@@ -140,7 +140,7 @@ bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
 
 | ID | Tiêu chí | Cách kiểm | Kết quả |
 |---|---|---|---|
-| NFR-1 | Android 8.0+ | `minSdk 26`; chạy trên Android 11 | 🟡 chưa có máy Android 8 |
+| NFR-1 | Android 8.0+ | `minSdk 26`; chạy trên Android 11. Android Lint (`lintDebug`): 0 lỗi `NewApi` sau khi sửa theme thanh điều hướng | 🟡 chưa chạy trên máy Android 8 |
 | NFR-2 | Mở app ≤ 3 giây | MÁY `am start -W`: 2.313–2.578 ms (lần đầu sau khi cài chậm hơn) | ✅ |
 | NFR-3 | 2.000 giao dịch cuộn không giật | MÁY: `scripts/seed-perf.mjs` (2.000 giao dịch), lọc "Tất cả", vuốt nhanh 35 lần tới giao dịch #1 (tải theo trang 200 dòng). `dumpsys gfxinfo`: 3.290 khung hình, giật 2,64 %, p50 8 ms, p95 14 ms, p99 19 ms; bộ nhớ ~120 MB; không crash | ✅ |
 | NFR-4 | Quyền kiểm ở server | RLS (62 kiểm tra) | ✅ |
@@ -174,3 +174,4 @@ bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
 | Hoàn tác xoá chỉ hiện khi mở từ danh sách chính | Rà soát code | Snackbar gắn vào Activity + `TransactionRepository.changes()` |
 | AI trả JSON hỏng → 502 thay vì 422 | Rà soát code | `AiError` có `retryable`; test DENO |
 | Xoá tài khoản bị chặn vì khoá ngoại | Seed lại dữ liệu demo | `created_by` → null khi xoá tài khoản; test RLS |
+| Android 8.0: nút điều hướng trắng trên nền sáng, gần như không thấy (`windowLightNavigationBar` cần API 27) | Android Lint `NewApi` | Theme tách `values-v27`; API 26 dùng nền đen |

@@ -140,7 +140,7 @@ Một số con số đáng đưa vào báo cáo:
 - Phân loại tự động đúng **50/50** giao dịch mẫu — nhưng bộ mẫu do chính người viết từ điển soạn, nên đây là
   cận trên; cần đo lại trên dữ liệu người dùng thật.
 - Khởi động app nguội **2,3–2,6 giây** trên Redmi Note 8 (yêu cầu ≤ 3 giây).
-- Kiểm thử trên máy thật tìm ra **8 lỗi** đã sửa (bảng cuối TEST-CASES).
+- Kiểm thử trên máy thật, rà soát code và Android Lint tìm ra **9 lỗi**, đã sửa hết (bảng cuối TEST-CASES).
 
 **[BỔ SUNG sau spike:]** bảng độ chính xác đọc hóa đơn theo model (`spike/ocr/results/`), thời gian p90.
 
