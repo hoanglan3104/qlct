@@ -115,7 +115,9 @@ function loadEnvProduction() {
   if (!existsSync(ENV_PROD)) {
     const text = readFileSync(ENV_EXAMPLE, 'utf8')
       .replace(/^INTERNAL_SECRET=.*$/m, `INTERNAL_SECRET=${randomBytes(32).toString('hex')}`)
-      .replace(/^AI_PROVIDER=.*$/m, 'AI_PROVIDER=openai');
+      .replace(/^AI_PROVIDER=.*$/m, 'AI_PROVIDER=openai')
+      // Bản cloud gửi email thật qua Brevo khi điền BREVO_API_KEY + EMAIL_FROM; "log" chỉ dùng khi dev local.
+      .replace(/^EMAIL_PROVIDER=.*$/m, 'EMAIL_PROVIDER=brevo');
     if (!DRY) writeFileSync(ENV_PROD, text, { mode: 0o600 });
     fail(`${DRY ? 'Sẽ tạo' : 'Đã tạo'} ${rel(ENV_PROD)} (INTERNAL_SECRET đã sinh sẵn). Điền OPENAI_API_KEY (và FCM / Brevo nếu có) rồi chạy lại.`);
   }
@@ -136,7 +138,11 @@ function loadEnvProduction() {
   }
   if (provider === 'fake') console.log('  ⚠ AI_PROVIDER=fake: quét hoá đơn và nhận xét dùng AI giả.');
   if (!vars.FIREBASE_SERVICE_ACCOUNT) console.log('  ⚠ Chưa có FIREBASE_SERVICE_ACCOUNT: không gửi push, thông báo vẫn có trong app.');
-  if ((vars.EMAIL_PROVIDER || 'log') === 'log') console.log('  ⚠ EMAIL_PROVIDER=log: email chỉ ghi vào log.');
+  if (vars.EMAIL_PROVIDER === 'log') {
+    console.log(`  ⚠ EMAIL_PROVIDER=log: email chỉ ghi vào log${vars.BREVO_API_KEY ? ' (đã có BREVO_API_KEY — đổi thành EMAIL_PROVIDER=brevo để gửi thật)' : ''}.`);
+  } else if (!vars.BREVO_API_KEY || !vars.EMAIL_FROM) {
+    console.log('  ⚠ Chưa có BREVO_API_KEY / EMAIL_FROM: không gửi email, thông báo vẫn có trong app.');
+  }
   return vars;
 }
 
