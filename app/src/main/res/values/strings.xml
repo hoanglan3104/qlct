@@ -147,7 +147,7 @@
     <string name="forecast_note">Nếp dựa trên lịch sử chi các tháng trước và các khoản định kỳ đã biết. Đây là ước tính, không phải cam kết.</string>
     <string name="report_insight_tag">Nhận xét AI</string>
     <string name="report_insight_cta">Mở trợ lý Nếp</string>
-    <string name="report_footnote">Dữ liệu trong bản prototype là dữ liệu minh họa cho tháng 10/2026.</string>
+    <string name="report_footnote">Số liệu theo sổ đang xem.</string>
 
     <!-- Add transaction -->
     <string name="add_kicker">Ghi chép</string>
@@ -201,7 +201,7 @@
     <string name="field_product_name">Tên sản phẩm</string>
     <string name="field_price">Giá mua</string>
     <string name="hint_product_name">Ví dụ: Tai nghe Bluetooth</string>
-    <string name="product_note">Ảnh chỉ được lưu trên thiết bị trong bản prototype.</string>
+    <string name="product_note">Ảnh được lưu kèm giao dịch để xem lại sau.</string>
     <string name="product_image_desc">Ảnh sản phẩm đã chọn</string>
     <string name="toast_saved_receipt">Đã lưu giao dịch từ hóa đơn.</string>
     <string name="toast_saved_product">Đã thêm sản phẩm vào sổ chi tiêu.</string>
@@ -228,7 +228,7 @@
     <string name="budget_field">Ngân sách tháng</string>
     <string name="budget_save">Lưu ngân sách</string>
     <string name="budget_too_small">Đặt ngân sách từ 1.000.000 ₫ trở lên.</string>
-    <string name="budget_too_large">Hạn mức tối đa trong prototype là 500.000.000 ₫.</string>
+    <string name="budget_too_large">Hạn mức tối đa là 500.000.000 ₫.</string>
     <string name="toast_budget_saved">Đã cập nhật ngân sách tháng.</string>
 
     <!-- Contribution -->
@@ -301,7 +301,7 @@
     <string name="notif_test">Lưu email nhận thông báo</string>
     <string name="notif_test_done">Email thông báo sẽ gửi tới %1$s.</string>
     <string name="notif_email_invalid">Email chưa đúng định dạng.</string>
-    <string name="notif_footnote">Trong bản prototype, email và thông báo đẩy được mô phỏng.</string>
+    <string name="notif_footnote">Push và email gửi theo cài đặt ở trên; mọi thông báo vẫn có trong danh sách này.</string>
     <string name="toast_notifications_read">Đã đánh dấu tất cả thông báo là đã đọc.</string>
 
     <!-- Report dynamic copy -->
