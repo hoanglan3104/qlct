@@ -9,6 +9,7 @@ Bài tập lớn — app viết bằng **Java** (XML View, MVVM, Hilt, Retrofit)
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Hệ thống phải làm gì: yêu cầu chức năng kèm tiêu chí nghiệm thu, yêu cầu phi chức năng |
 | [docs/DESIGN.md](docs/DESIGN.md) | Làm thế nào: kiến trúc, quyết định thiết kế, ERD, phân quyền, API, thuật toán |
 | [docs/PLAN.md](docs/PLAN.md) | Làm theo thứ tự nào: các phase, task, rủi ro, kịch bản demo |
+| [docs/SETUP-PRODUCTION.md](docs/SETUP-PRODUCTION.md) | Đưa backend lên production từ A đến Z: Supabase, AI, Firebase (push), Brevo (email), deploy, kiểm tra, xử lý sự cố |
 
 ## Cấu trúc repo
 
@@ -96,7 +97,7 @@ giao dịch trong 365 ngày.
 APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Bản release (`./gradlew assembleRelease`) ký bằng debug key
 để cài thẳng lên máy — đủ cho bài tập lớn, không dùng để lên Google Play.
 
-**Push notification (không bắt buộc):** tạo project Firebase, thêm app Android `vn.linhdo.qlct`, tải
+**Push notification (không bắt buộc, chi tiết: [SETUP-PRODUCTION bước 4](docs/SETUP-PRODUCTION.md#4-push-firebase-cloud-messaging)):** tạo project Firebase, thêm app Android `vn.linhdo.qlct`, tải
 `google-services.json` vào `app/` (đã có trong `.gitignore`). Không có file này app vẫn chạy, thông báo vẫn xem được
 trong app, chỉ không có push. Phía server: tải service account JSON của project Firebase, đặt nguyên nội dung (một dòng)
 vào `FIREBASE_SERVICE_ACCOUNT` trong `supabase/functions/.env`. Tạo project ở tài khoản Google **không thuộc tổ chức** (Google Workspace / Cloud organization):
@@ -139,6 +140,24 @@ Bảng kết quả ghi ở `spike/ocr/results/`. Chọn model rẻ nhất đạt
 `OPENAI_MODEL_VISION`.
 
 ## Đưa backend lên Supabase thật (free tier)
+
+Hướng dẫn đầy đủ từng bước: [docs/SETUP-PRODUCTION.md](docs/SETUP-PRODUCTION.md).
+
+1. [Chuẩn bị: công cụ, các tài khoản cần có](docs/SETUP-PRODUCTION.md#1-chuẩn-bị)
+2. [Supabase: tài khoản và đăng nhập CLI](docs/SETUP-PRODUCTION.md#2-supabase-tài-khoản-và-cli)
+3. [AI: OpenAI hoặc endpoint tương thích (key, model, budget)](docs/SETUP-PRODUCTION.md#3-ai-openai-hoặc-endpoint-tương-thích)
+4. [Push: tạo project Firebase, `google-services.json`, service account](docs/SETUP-PRODUCTION.md#4-push-firebase-cloud-messaging)
+5. [Email: Brevo (người gửi, API key, `EMAIL_PROVIDER=brevo`)](docs/SETUP-PRODUCTION.md#5-email-brevo)
+6. [Điền `supabase/functions/.env.production` (bảng biến)](docs/SETUP-PRODUCTION.md#6-điền-envproduction)
+7. [Chạy script deploy và các tham số](docs/SETUP-PRODUCTION.md#7-chạy-script-deploy)
+8. [Trỏ app sang project thật, build và cài APK](docs/SETUP-PRODUCTION.md#8-trỏ-app-sang-project-thật-và-build-apk)
+9. [Dữ liệu demo trên project thật](docs/SETUP-PRODUCTION.md#9-dữ-liệu-demo)
+10. [Kiểm tra sau khi deploy: trọn luồng AI, push, email](docs/SETUP-PRODUCTION.md#10-kiểm-tra-sau-khi-deploy)
+11. [Vận hành: lịch `pg_cron`, migration mới, đổi secret, project bị tạm dừng](docs/SETUP-PRODUCTION.md#11-vận-hành-và-cập-nhật)
+12. [Xử lý sự cố thường gặp](docs/SETUP-PRODUCTION.md#12-xử-lý-sự-cố)
+13. [Bảo mật và xoay khoá](docs/SETUP-PRODUCTION.md#13-bảo-mật)
+
+Tóm tắt:
 
 Script `scripts/deploy-supabase.mjs` làm hết, chạy lại được nhiều lần, **không cần Docker** (Docker chỉ cần cho
 Supabase local). Phần **bạn phải tự làm** là tài khoản và key:
