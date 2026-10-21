@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Nền cho trường AI đọc không chắc chắn (REQUIREMENTS F1.2 AC5). -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/warning_bg" />
-    <corners android:radius="8dp" />
-</shape>

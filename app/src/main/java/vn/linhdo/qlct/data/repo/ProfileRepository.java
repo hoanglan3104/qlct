@@ -59,6 +59,15 @@ public class ProfileRepository {
         update(changes);
     }
 
+    /** Email nhận thông báo; rỗng = dùng email đăng nhập. */
+    public void setNotifyEmail(String email) throws ApiException {
+        JsonObject changes = new JsonObject();
+        String v = email == null ? "" : email.trim();
+        if (v.isEmpty()) changes.add("notify_email", com.google.gson.JsonNull.INSTANCE);
+        else changes.addProperty("notify_email", v);
+        update(changes);
+    }
+
     public void updatePref(String key, boolean enabled) throws ApiException {
         Profile p = me(false);
         JsonObject prefs = p != null && p.notifyPrefs != null ? p.notifyPrefs.deepCopy() : new JsonObject();

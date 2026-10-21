@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_under">vẫn dưới ngân sách %1$s</string>
+    <string name="forecast_over">vượt ngân sách %1$s</string>
+    <string name="home_insight_body">Dự báo cuối tháng khoảng %1$s, %2$s. Ăn uống là nhóm đang tăng nhanh nhất.</string>
+    <string name="home_insight_title">%1$s chiếm %2$d%% chi tiêu tháng này</string>
+    <string name="home_insight_empty">Tháng này chưa có khoản chi nào</string>
+    <string name="ai_summary">Dự báo cuối tháng khoảng %1$s, %2$s. %3$s; Ăn uống đang tăng nhanh nhất trong 7 ngày.</string>
+    <string name="ai_top_category">%1$s là nhóm lớn nhất (%2$d%%)</string>
+    <string name="ai_no_top">Chưa có nhóm chi tiêu nổi bật</string>
+    <string name="ai_anomaly_body">Bạn đã chi %1$s cho ăn uống trong 7 ngày, cao hơn tuần trước khoảng 27.000 ₫. Thử giữ mức 700.000 ₫/tuần để cân bằng.</string>
+    <string name="ai_hero_over">Dự báo đang vượt ngân sách.</string>
+
+    <string name="report_amount_range">Tổng chi tiêu · %1$s</string>
+    <string name="report_analysis_lead">Chi tiêu tăng nhẹ so với tháng 9.</string>
+    <string name="report_analysis_top_two">Hai nhóm chi lớn nhất là %1$s và %2$s.</string>
+    <string name="report_analysis_top_one">Nhóm chi lớn nhất là %1$s.</string>
+    <string name="report_analysis_none">Tháng này chưa có khoản chi nào.</string>
+    <string name="report_analysis_safe">Nếu giữ nhịp hiện tại, bạn kết thúc tháng với khoảng %1$s dư.</string>
+    <string name="report_analysis_over">Nếu giữ nhịp hiện tại, dự báo vượt ngân sách khoảng %1$s.</string>
+
+    <string name="period_day_kicker">Hôm nay · 20/10/2026</string>
+    <string name="period_day_title">Dòng tiền hôm nay</string>
+    <string name="period_day_delta">Hôm nay</string>
+    <string name="period_day_range">hôm nay</string>
+    <string name="period_week_kicker">7 ngày · 14–20/10</string>
+    <string name="period_week_title">Dòng tiền 7 ngày</string>
+    <string name="period_week_delta">7 ngày</string>
+    <string name="period_week_range">7 ngày gần nhất</string>
+    <string name="period_month_kicker">Tháng 10 · 2026</string>
+    <string name="period_month_title">Dòng tiền tháng 10</string>
+    <string name="period_month_range">tháng 10</string>
+    <string name="period_year_kicker">Năm 2026</string>
+    <string name="period_year_title">Dòng tiền năm 2026</string>
+    <string name="period_year_delta">10 tháng</string>
+    <string name="period_year_range">10 tháng đầu năm</string>
+
+    <string name="detail_date_value">%1$s · %2$s</string>
+    <string name="ocr_name">Siêu thị An Khê</string>
+    <string name="ocr_note">Trích xuất từ hóa đơn</string>
+    <string name="product_note_photo">Sản phẩm có ảnh, nhập giá thủ công</string>
+    <string name="product_note_no_photo">Sản phẩm không có hóa đơn</string>
+    <string name="product_preview_desc">Ảnh sản phẩm</string>
+    <string name="chart_description">Biểu đồ chi tiêu</string>
+    <string name="threshold_value">%1$d%%</string>
+    <string name="toast_route_selected">Đã chọn %1$s cho chuyến đi chợ.</string>
+</resources>

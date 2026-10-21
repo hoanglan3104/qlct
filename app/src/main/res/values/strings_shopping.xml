@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_prices_info">Giá mẫu tham khảo của các cửa hàng trong hệ thống, có thể khác giá thực tế.</string>
+    <string name="shopping_save_fastest">Nhanh nhất</string>
+    <string name="shopping_no_extra">Không phát sinh thêm</string>
+    <string name="shopping_route_explain_1">Bạn đang ưu tiên thời gian: mua đủ 6 món ở một điểm, không phát sinh thêm chặng. Chênh lệch giá không đáng để ghé thêm.</string>
+    <string name="shopping_route_explain_2">Đây là điểm cân bằng: tiết kiệm 14.000 ₫ so với mua một điểm, đổi lại thêm 14 phút di chuyển.</string>
+    <string name="shopping_route_explain_3">Ba điểm chỉ rẻ hơn phương án hai điểm 2.000 ₫ hàng hóa nhưng tốn thêm 12 phút và 11.000 ₫ đi lại.</string>
+    <string name="pref_save_short">Tiết kiệm</string>
+    <string name="shopping_route_saved">Đã lưu lộ trình %1$s cho chuyến đi cuối tuần.</string>
+    <string name="shopping_price_save">Rẻ hơn %1$s</string>
+</resources>

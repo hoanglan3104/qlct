@@ -1,41 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một giao dịch trong thẻ nhóm ngày (docs/ui-redesign "Giao dịch"). Nền + đường kẻ do adapter đặt theo vị trí. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/row_frame"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:background="@drawable/bg_row_single">
+    android:orientation="vertical">
 
     <LinearLayout
-        android:id="@+id/row"
+        android:id="@+id/txRow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_vertical"
-        android:minHeight="64dp"
         android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="10dp">
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
 
-        <ImageView
-            android:id="@+id/icon"
+        <FrameLayout
+            android:id="@+id/txIconTile"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="@drawable/bg_cat_tile"
-            android:importantForAccessibility="no"
-            android:padding="9dp"
-            android:scaleType="fitCenter" />
+            android:background="@drawable/bg_icon_soft_jade">
 
-        <TextView
-            android:id="@+id/avatar"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_cat_tile"
-            android:gravity="center"
-            android:importantForAccessibility="no"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:visibility="gone" />
+            <ImageView
+                android:id="@+id/txIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_food"
+                app:tint="@color/jade" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="0dp"
@@ -45,58 +43,45 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/title"
+                android:id="@+id/txName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Qlct.RowTitle" />
+                android:text="Bún chả Hàng Mành"
+                android:textColor="@color/ink"
+                android:textSize="14.5sp" />
 
             <TextView
-                android:id="@+id/subtitle"
+                android:id="@+id/txMeta"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Qlct.Caption" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:gravity="end"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/amount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Qlct.RowAmount" />
-
-            <TextView
-                android:id="@+id/badge"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:background="@drawable/bg_pill"
-                android:backgroundTint="?attr/q_brand_container"
-                android:paddingHorizontal="7dp"
-                android:paddingVertical="1dp"
-                android:textAppearance="?attr/textAppearanceLabelSmall"
-                android:textColor="?attr/q_on_brand_container"
-                android:visibility="gone" />
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Ăn uống · 12:15"
+                android:textColor="@color/muted"
+                android:textSize="11.5sp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/txAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/ibm_plex_sans_semibold"
+            android:letterSpacing="-0.01"
+            android:text="−65.000 ₫"
+            android:textColor="@color/ink"
+            android:textSize="13.5sp" />
     </LinearLayout>
 
     <View
-        android:id="@+id/divider"
+        android:id="@+id/txDivider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_gravity="top"
-        android:layout_marginStart="66dp"
-        android:layout_marginEnd="14dp"
-        android:alpha="0.7"
-        android:background="?attr/q_outline" />
-</FrameLayout>
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@color/line" />
+</LinearLayout>

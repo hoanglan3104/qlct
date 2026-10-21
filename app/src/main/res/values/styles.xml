@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Lớp theo API: API 26 chưa có windowLightNavigationBar nên thanh điều hướng nền đen (NFR-1); values-v27 dùng nền
+         sáng + nút tối; values-v29 thêm tắt ép tối của hệ thống (MIUI). -->
+    <style name="Platform.Theme.Nep" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
+    <style name="Theme.Nep" parent="Platform.Theme.Nep">
+        <item name="colorPrimary">@color/jade</item>
+        <item name="colorPrimaryVariant">@color/jade_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/jade</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorError">@color/red</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_regular</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.Nep.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Nep.Dialog</item>
+    </style>
+
+    <style name="Theme.Nep.BottomSheet" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Nep.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Nep.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="android:background">@drawable/bg_sheet</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Nep.Sheet</item>
+    </style>
+
+    <style name="Shape.Nep.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Theme.Nep.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog" />
+
+    <!-- Typography -->
+    <style name="TextAppearance.Nep.Kicker" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">10.5sp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+
+    <style name="TextAppearance.Nep.CardKicker" parent="TextAppearance.Nep.Kicker">
+        <item name="android:textSize">10.5sp</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <style name="TextAppearance.Nep.CardTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:letterSpacing">-0.018</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+
+    <style name="TextAppearance.Nep.SectionTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">@font/lora</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+
+    <style name="TextAppearance.Nep.Display" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">@font/lora</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <style name="TextAppearance.Nep.Body" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ink_2</item>
+        <item name="android:lineSpacingMultiplier">1.55</item>
+    </style>
+
+    <style name="TextAppearance.Nep.Helper" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
+
+    <style name="TextAppearance.Nep.Footnote" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:lineSpacingMultiplier">1.55</item>
+    </style>
+
+    <style name="TextAppearance.Nep.Label" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ink_2</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+
+    <style name="TextAppearance.Nep.Tab" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <!-- Widgets -->
+    <style name="Widget.Nep.Card" parent="">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:clipToPadding">true</item>
+    </style>
+
+    <style name="Widget.Nep.IconButton" parent="">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/ink_2</item>
+    </style>
+
+    <style name="Widget.Nep.TextButton" parent="">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/jade</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.Nep.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="cornerRadius">@dimen/control_radius</item>
+        <item name="backgroundTint">@color/jade_fill</item>
+        <item name="iconTint">@color/white</item>
+        <item name="iconPadding">7dp</item>
+        <item name="iconSize">18dp</item>
+        <item name="rippleColor">#1FFFFFFF</item>
+    </style>
+
+    <style name="Widget.Nep.Button.Primary" parent="Widget.Nep.Button" />
+
+    <style name="Widget.Nep.Button.Secondary" parent="Widget.Nep.Button">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="strokeColor">@color/line_strong</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="iconTint">@color/ink</item>
+        <item name="rippleColor">#1413211D</item>
+    </style>
+
+    <style name="Widget.Nep.Button.Light" parent="Widget.Nep.Button">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/forest</item>
+        <item name="iconTint">@color/forest</item>
+        <item name="rippleColor">#140B3029</item>
+    </style>
+
+    <style name="Widget.Nep.Button.GhostLight" parent="Widget.Nep.Button">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="strokeColor">@color/white_32</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+        <item name="rippleColor">#33FFFFFF</item>
+    </style>
+
+    <style name="Widget.Nep.Button.DangerGhost" parent="Widget.Nep.Button">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="strokeColor">#E8C8C8</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/red</item>
+        <item name="rippleColor">#14A93E3E</item>
+    </style>
+
+    <style name="Widget.Nep.Button.Small">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Widget.Nep.Button.Chip" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/ink_2</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="backgroundTint">@color/surface</item>
+        <item name="strokeColor">@color/line_strong</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">#1413211D</item>
+    </style>
+
+    <style name="Widget.Nep.Input" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@null</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/placeholder</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_regular</item>
+    </style>
+
+    <style name="Widget.Nep.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">52dp</item>
+        <item name="thumbTint">@color/white</item>
+        <item name="trackTint">@color/switch_track</item>
+        <item name="android:thumbTint">@color/white</item>
+        <item name="android:trackTint">@color/switch_track</item>
+    </style>
+
+    <style name="Widget.Nep.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/line</item>
+    </style>
+
+</resources>

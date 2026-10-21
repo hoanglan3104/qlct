@@ -1,514 +1,782 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tab Tổng quan (docs/ui-upgrade "Tổng quan", UI-UPGRADE-PLAN U2.1): hero số dư, ngân sách + hạn mức an toàn hôm nay,
-     ghi chép nhanh 3 cách, giao dịch gần đây. -->
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/refresh"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-    <androidx.core.widget.NestedScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="24dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
 
+        <!-- Balance hero -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="4dp">
+            android:padding="20dp">
 
-            <!-- Hero -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Qlct.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:outlineSpotShadowColor="?attr/q_brand"
-                app:cardBackgroundColor="?attr/q_hero_mid"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="6dp"
-                app:contentPadding="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_hero"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:id="@+id/balance_label"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/plus_jakarta_sans_medium"
-                            android:text="Số dư"
-                            android:textColor="?attr/q_on_hero_2"
-                            android:textSize="12.5sp" />
-
-                        <TextView
-                            android:id="@+id/synced"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill"
-                            android:backgroundTint="@color/hero_inner"
-                            android:fontFamily="@font/plus_jakarta_sans_semibold"
-                            android:paddingHorizontal="8dp"
-                            android:paddingVertical="2dp"
-                            android:text="● Đã đồng bộ"
-                            android:textColor="?attr/q_on_hero_2"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/balance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginBottom="14dp"
-                        android:textAppearance="?attr/textAppearanceDisplaySmall"
-                        android:textColor="@color/on_hero" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:baselineAligned="false">
-
-                        <LinearLayout style="@style/Qlct.HeroBox" android:layout_marginEnd="5dp">
-
-                            <TextView style="@style/Qlct.HeroBoxLabel" android:text="Thu nhập tháng" />
-
-                            <TextView android:id="@+id/month_income" style="@style/Qlct.HeroBoxValue" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/Qlct.HeroBox" android:layout_marginStart="5dp">
-
-                            <TextView style="@style/Qlct.HeroBoxLabel" android:text="Chi tiêu tháng" />
-
-                            <TextView android:id="@+id/month_expense" style="@style/Qlct.HeroBoxValue" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/add"
-                            style="@style/Widget.Material3.Button"
-                            android:layout_width="0dp"
-                            android:layout_height="48dp"
-                            android:layout_marginEnd="5dp"
-                            android:layout_weight="1"
-                            android:maxLines="1"
-                            android:paddingHorizontal="8dp"
-                            android:text="Thêm giao dịch"
-                            android:textColor="?attr/q_hero_end"
-                            android:textSize="13.5sp"
-                            app:backgroundTint="@android:color/white"
-                            app:cornerRadius="14dp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/report"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="0dp"
-                            android:layout_height="48dp"
-                            android:layout_marginStart="5dp"
-                            android:layout_weight="1"
-                            android:maxLines="1"
-                            android:paddingHorizontal="8dp"
-                            android:text="Xem báo cáo"
-                            android:textColor="@color/on_hero"
-                            android:textSize="13.5sp"
-                            app:cornerRadius="14dp"
-                            app:strokeColor="#59FFFFFF" />
-                    </LinearLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Ngân sách tháng -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/budget_card"
-                style="@style/Qlct.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:contentDescription="Chỉnh ngân sách tháng"
-                android:focusable="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:id="@+id/budget_title"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:textAppearance="@style/TextAppearance.Qlct.LabelLarge"
-                            android:textColor="?attr/q_text_2" />
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_edit"
-                            app:tint="?attr/q_text_3" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/budget_set"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:baselineAligned="true">
-
-                            <TextView
-                                android:id="@+id/budget_left"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textAppearance="@style/TextAppearance.Qlct.Number" />
-
-                            <TextView
-                                android:id="@+id/budget_left_label"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:text="còn lại"
-                                android:textColor="?attr/q_text_2" />
-                        </LinearLayout>
-
-                        <com.google.android.material.progressindicator.LinearProgressIndicator
-                            android:id="@+id/budget_bar"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:max="100"
-                            app:trackColor="?attr/q_surface_2"
-                            app:trackCornerRadius="8dp"
-                            app:trackThickness="8dp" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp">
-
-                            <TextView
-                                android:id="@+id/budget_spent"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textAppearance="@style/TextAppearance.Qlct.Caption" />
-
-                            <TextView
-                                android:id="@+id/budget_percent"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/plus_jakarta_sans_bold"
-                                android:textColor="?attr/q_text_2"
-                                android:textSize="12.5sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/safe_row"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_banner"
-                            android:backgroundTint="?attr/q_surface_2"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="10dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Hạn mức an toàn hôm nay"
-                                android:textColor="?attr/q_text_2"
-                                android:textSize="13sp" />
-
-                            <TextView
-                                android:id="@+id/safe_today"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/outfit_bold"
-                                android:textColor="?attr/q_brand"
-                                android:textSize="16sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/budget_empty"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Chưa đặt ngân sách. Chạm để đặt hạn mức chi tháng này."
-                        android:textColor="?attr/q_text_2"
-                        android:visibility="gone" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Ghi chép nhanh: 3 cách -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical">
+                android:orientation="horizontal">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Ghi chép nhanh"
-                    android:textAppearance="?attr/textAppearanceTitleMedium" />
+                    android:orientation="vertical">
 
-                <TextView
+                    <TextView
+                        android:id="@+id/homeBalanceLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_medium"
+                        android:text="@string/balance_total"
+                        android:textColor="@color/hero_label"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/balanceValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/lora"
+                        android:letterSpacing="-0.04"
+                        android:maxLines="1"
+                        android:text="72.480.000 ₫"
+                        android:textColor="@color/white"
+                        android:textSize="34sp" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="3 cách"
-                    android:textColor="?attr/q_text_3"
-                    android:textSize="12.5sp" />
+                    android:layout_marginStart="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:background="@drawable/bg_sync_dot" />
+
+                    <TextView
+                        android:id="@+id/homeSyncLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="@font/ibm_plex_sans_medium"
+                        android:text="@string/sync_done"
+                        android:textColor="@color/jade_pill_text"
+                        android:textSize="10sp" />
+                </LinearLayout>
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/white_14" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/income_month"
+                        android:textColor="@color/hero_stat_label"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:id="@+id/heroIncome"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:letterSpacing="-0.01"
+                        android:text="28.500.000 ₫"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/white_14" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/expense_month"
+                        android:textColor="@color/hero_stat_label"
+                        android:textSize="10.5sp" />
+
+                    <TextView
+                        android:id="@+id/heroExpense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:letterSpacing="-0.01"
+                        android:text="12.861.000 ₫"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/heroAddButton"
+                    style="@style/Widget.Nep.Button.Light"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="@string/cd_add_transaction"
+                    android:textSize="13.5sp"
+                    app:icon="@drawable/ic_plus"
+                    app:iconSize="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/heroReportsButton"
+                    style="@style/Widget.Nep.Button.GhostLight"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="0.78"
+                    android:text="@string/action_view_reports"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Budget -->
+        <LinearLayout
+            style="@style/Widget.Nep.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/homeBudgetKicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/budget_month_kicker"
+                        android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                    <TextView
+                        android:id="@+id/budgetRemaining"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/budget_remaining"
+                        android:textAppearance="@style/TextAppearance.Nep.CardTitle" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/editBudgetBtn"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_button_small"
+                    android:contentDescription="@string/cd_budget_edit"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_edit"
+                    app:tint="@color/ink_2" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/budgetProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="16dp"
+                android:max="100"
+                android:progress="61"
+                android:progressDrawable="@drawable/progress_budget" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:baselineAligned="false">
+                android:orientation="horizontal">
 
-                <include
-                    android:id="@+id/quick_manual"
-                    layout="@layout/item_action_tile"
+                <TextView
+                    android:id="@+id/budgetSpent"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1" />
+                    android:layout_weight="1"
+                    android:text="Đã chi 12.861.000 ₫"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
 
-                <include
-                    android:id="@+id/quick_receipt"
-                    layout="@layout/item_action_tile"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/budgetPercent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1" />
-
-                <include
-                    android:id="@+id/quick_product"
-                    layout="@layout/item_action_tile"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1" />
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:text="61%"
+                    android:textColor="@color/ink"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Cơ cấu chi tiêu tháng này -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mix_card"
-                style="@style/Qlct.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:id="@+id/mix_title"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Cơ cấu chi tiêu"
-                            android:textAppearance="?attr/textAppearanceTitleMedium" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/mix_detail"
-                            style="@style/Widget.Material3.Button.TextButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Chi tiết" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/mix_list"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Nếp nhận thấy: câu dựng từ số liệu (không gọi AI) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/notice_card"
-                style="@style/Qlct.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardBackgroundColor="?attr/q_brand_container">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="6dp"
-                        android:fontFamily="@font/plus_jakarta_sans_bold"
-                        android:gravity="center_vertical"
-                        android:text="Nếp nhận thấy"
-                        android:textColor="?attr/q_on_brand_container"
-                        android:textSize="12.5sp"
-                        app:drawableStartCompat="@drawable/ic_auto_awesome"
-                        app:drawableTint="?attr/q_on_brand_container" />
-
-                    <TextView
-                        android:id="@+id/notice_title"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/q_on_brand_container" />
-
-                    <TextView
-                        android:id="@+id/notice_body"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="?attr/q_on_brand_container"
-                        android:textSize="13.5sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/notice_more"
-                        style="@style/Widget.Material3.Button.TextButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="-12dp"
-                        android:text="Xem phân tích"
-                        android:textColor="?attr/q_on_brand_container" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Giao dịch gần đây -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/bg_marker" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/budget_safe_today"
+                    android:textColor="@color/ink_2"
+                    android:textSize="12.5sp" />
+
+                <TextView
+                    android:id="@+id/safeToday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:text="678.250 ₫"
+                    android:textColor="@color/ink"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Quick actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Giao dịch gần đây"
-                    android:textAppearance="?attr/textAppearanceTitleMedium" />
+                    android:text="@string/quick_title"
+                    android:textAppearance="@style/TextAppearance.Nep.SectionTitle" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/see_all"
-                    style="@style/Widget.Material3.Button.TextButton"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tất cả" />
+                    android:text="@string/quick_note"
+                    android:textColor="@color/muted"
+                    android:textSize="11.5sp" />
             </LinearLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recent"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="-16dp"
-                android:nestedScrollingEnabled="false" />
-
-            <TextView
-                android:id="@+id/recent_empty"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="8dp"
-                android:text="Chưa có giao dịch nào. Bắt đầu bằng một cách ghi chép ở trên."
-                android:textColor="?attr/q_text_2"
-                android:visibility="gone" />
-
-            <!-- Quỹ chung -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/fund_card"
-                style="@style/Qlct.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:visibility="gone">
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical">
+                    android:id="@+id/quickManual"
+                    android:layout_width="0dp"
+                    android:layout_height="88dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="bottom"
+                    android:orientation="vertical"
+                    android:padding="12dp">
 
-                    <ImageView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:background="@drawable/bg_avatar"
-                        android:importantForAccessibility="no"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_group"
-                        app:tint="?attr/q_on_brand_container" />
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_quick_icon">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_edit"
+                            app:tint="@color/jade" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="@string/quick_manual"
+                        android:textColor="@color/ink_2"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/quickReceipt"
+                    android:layout_width="0dp"
+                    android:layout_height="88dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="bottom"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_quick_icon">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_scan"
+                            app:tint="@color/jade" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="@string/quick_receipt"
+                        android:textColor="@color/ink_2"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/quickProduct"
+                    android:layout_width="0dp"
+                    android:layout_height="88dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="bottom"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_quick_icon">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_camera"
+                            app:tint="@color/jade" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="@string/quick_product"
+                        android:textColor="@color/ink_2"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Category donut -->
+        <LinearLayout
+            style="@style/Widget.Nep.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/homeMonthKicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/month_label"
+                        android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/category_structure"
+                        android:textAppearance="@style/TextAppearance.Nep.CardTitle" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/homeReportsLink"
+                    style="@style/Widget.Nep.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:text="@string/action_detail" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="132dp"
+                    android:layout_height="132dp">
+
+                    <vn.linhdo.qlct.nep.ui.charts.DonutChartView
+                        android:id="@+id/homeDonut"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
+                        android:layout_gravity="center"
+                        android:gravity="center"
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/fund_balance"
+                            android:id="@+id/homeDonutTotal"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/outfit_bold"
-                            android:textColor="?attr/q_text"
-                            android:textSize="18sp" />
+                            android:fontFamily="@font/lora"
+                            android:letterSpacing="-0.03"
+                            android:text="12,9 tr"
+                            android:textColor="@color/ink"
+                            android:textSize="22sp" />
 
                         <TextView
-                            android:id="@+id/fund_detail"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textAppearance="@style/TextAppearance.Qlct.Caption" />
+                            android:layout_marginTop="2dp"
+                            android:text="@string/donut_center_label"
+                            android:textColor="@color/muted"
+                            android:textSize="10sp" />
                     </LinearLayout>
+                </FrameLayout>
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/fund_open"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                <LinearLayout
+                    android:id="@+id/homeLegend"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- AI insight -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_insight"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_spark"
+                        app:tint="@color/jade_dark" />
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mở quỹ" />
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:letterSpacing="0.1"
+                        android:text="@string/insight_tag"
+                        android:textAllCaps="true"
+                        android:textColor="@color/jade_dark"
+                        android:textSize="10.5sp" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_chip_soft"
+                    android:fontFamily="@font/ibm_plex_sans_bold"
+                    android:gravity="center"
+                    android:letterSpacing="0.06"
+                    android:paddingStart="7dp"
+                    android:paddingEnd="7dp"
+                    android:text="AI"
+                    android:textColor="@color/jade_dark"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/homeInsightTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lora"
+                android:letterSpacing="-0.025"
+                android:lineSpacingMultiplier="1.25"
+                android:text="Nhà ở chiếm 35% chi tiêu tháng này"
+                android:textColor="@color/forest"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/homeInsightBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingMultiplier="1.55"
+                android:textColor="@color/insight_body"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/homeInsightLink"
+                style="@style/Widget.Nep.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:drawableEnd="@drawable/ic_arrow_right"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/jade_dark"
+                android:text="@string/insight_link"
+                android:textColor="@color/jade_dark" />
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <!-- Recent -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/recent_title"
+                    android:textAppearance="@style/TextAppearance.Nep.SectionTitle" />
+
+                <TextView
+                    android:id="@+id/homeAllTransactions"
+                    style="@style/Widget.Nep.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:text="@string/action_see_all" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/homeRecentList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp" />
+        </LinearLayout>
+
+        <!-- Shared fund teaser -->
+        <LinearLayout
+            android:id="@+id/sharedTeaser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_shared_teaser"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:letterSpacing="0.12"
+                    android:text="@string/shared_kicker"
+                    android:textAllCaps="true"
+                    android:textColor="@color/jade_dark"
+                    android:textSize="10.5sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/homeAvatar1"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_avatar_mini_jade"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:gravity="center"
+                        android:text="M"
+                        android:textColor="@color/white"
+                        android:textSize="9sp" />
+
+                    <TextView
+                        android:id="@+id/homeAvatar2"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="-8dp"
+                        android:background="@drawable/bg_avatar_mini_light"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:gravity="center"
+                        android:text="L"
+                        android:textColor="@color/jade_dark"
+                        android:textSize="9sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/homeSharedBalance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/lora"
+                android:letterSpacing="-0.03"
+                android:text="18.400.000 ₫"
+                android:textColor="@color/forest"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/homeSharedCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/shared_caption"
+                android:textColor="@color/ink_2"
+                android:textSize="11.5sp" />
+
+            <ProgressBar
+                android:id="@+id/homeSharedProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="10dp"
+                android:max="100"
+                android:progress="61"
+                android:progressDrawable="@drawable/progress_teaser" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/homeSharedPct"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:text="61% mục tiêu"
+                    android:textColor="@color/jade_dark"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/ic_arrow_right"
+                    android:drawablePadding="3dp"
+                    android:drawableTint="@color/jade_dark"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:text="@string/shared_open"
+                    android:textColor="@color/jade_dark"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
