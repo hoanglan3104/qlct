@@ -247,8 +247,27 @@ Kế hoạch: [`UI-UPGRADE-PLAN.md`](UI-UPGRADE-PLAN.md). Thay D14 dần theo ph
 - **Font (U0.3, kiểm bảng ký tự 2026-10-20):** Plus Jakarta Sans đủ toàn bộ dấu tiếng Việt → dùng cho **mọi chữ**.
   Outfit thiếu 110 ký tự (ơ, ư, ạ, ả, ẫ, ỹ…) nhưng đủ chữ số, ".", "đ", "%", "×", "−" → **chỉ dùng cho chuỗi số tiền**
   (số dư, số tiền lớn, ô số liệu; kiểu `TextAppearance.Qlct.Number`). Bỏ Be Vietnam Pro (thay D14).
-- **Không làm trong đợt này:** duyệt chi trong quỹ (QU5). "Hỏi nhanh" dựng câu trả lời từ RPC, không gọi AI
+- **Không làm trong đợt này:** duyệt chi trong quỹ (QU5; về sau làm ở D16). "Hỏi nhanh" dựng câu trả lời từ RPC, không gọi AI
   mỗi lần hỏi (QU6).
+
+### D16. Giao diện Nếp mới (nhánh `new-design-update`) nối vào backend 🔄 (người dùng chọn, 2026-10-21)
+
+Kế hoạch: [`NEW-DESIGN-PLAN.md`](NEW-DESIGN-PLAN.md). Thay giao diện D15.
+
+- **Mã nguồn:** code giao diện mới chuyển từ `com.nep.expense` sang `vn.linhdo.qlct.nep`; `applicationId` giữ
+  `vn.linhdo.qlct` để push Firebase không phải đăng ký lại. Giữ `core`, `data`, `di`, `domain` của app cũ (client
+  Supabase, token, repository, thuật toán đã có test); màn hình cũ (`vn.linhdo.qlct.ui`) xoá.
+- **Dữ liệu:** `nep/data/Repo` là lớp mặt tiền giữ API đồng bộ của bản prototype (các màn đọc trường / gọi hàm, đăng
+  ký listener) nhưng là bản chụp tải từ Supabase qua repository cũ (Hilt EntryPoint); tải lại trên luồng nền, ghi
+  xong thì tải lại; lỗi hiện toast của thiết kế. Không còn chữ / số cố định của prototype (ngày 20/10, Minh & Lan…).
+- **Duyệt chi (F3.5):** yêu cầu nằm ở bảng riêng `expense_requests`; duyệt thì mới thành dòng `transactions`, nên mọi
+  RPC số dư / thống kê / ngân sách / dự báo không phải sửa. Trigger `tx_validate` chặn thành viên ghi thẳng khoản từ
+  ngưỡng; `review_expense_request()` (security definer, chỉ chủ quỹ) tạo giao dịch đứng tên người gửi.
+- **Màu và chữ:** bảng màu Nếp (xanh rừng / jade), font IBM Plex Sans (đủ dấu tiếng Việt và "₫") + Lora cho tiêu đề.
+  Thêm bản tối (`values-night`, `jade_fill` cho nền đặc chữ trắng) vì NFR-9; tắt ép tối của hệ thống ở API 29+.
+  Bỏ ba bộ màu Emerald / Indigo / Sage của D15.
+- **Danh sách dài (NFR-3):** tải 300 giao dịch gần nhất (+ đủ tháng hiện tại), dựng 60 dòng mỗi lần, nút "Xem thêm"
+  dựng tiếp hoặc tải thêm 300 dòng từ server. Mất mạng: thẻ hero ghi "Mất mạng · dữ liệu cũ", giữ bản chụp cũ.
 
 ## 3. App Android
 

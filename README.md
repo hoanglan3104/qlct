@@ -9,12 +9,14 @@ Bài tập lớn — app viết bằng **Java** (XML View, MVVM, Hilt, Retrofit)
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Hệ thống phải làm gì: yêu cầu chức năng kèm tiêu chí nghiệm thu, yêu cầu phi chức năng |
 | [docs/DESIGN.md](docs/DESIGN.md) | Làm thế nào: kiến trúc, quyết định thiết kế, ERD, phân quyền, API, thuật toán |
 | [docs/PLAN.md](docs/PLAN.md) | Làm theo thứ tự nào: các phase, task, rủi ro, kịch bản demo |
+| [docs/NEW-DESIGN-PLAN.md](docs/NEW-DESIGN-PLAN.md) | Giao diện Nếp mới (nhánh `new-design-update`) nối vào backend: đối chiếu, backend mới, tiến độ |
 | [docs/SETUP-PRODUCTION.md](docs/SETUP-PRODUCTION.md) | Đưa backend lên production từ A đến Z: Supabase, AI, Firebase (push), Brevo (email), deploy, kiểm tra, xử lý sự cố |
 
 ## Cấu trúc repo
 
 ```text
-app/                    App Android (Java). Mã nguồn: app/src/main/java/vn/linhdo/qlct/
+app/                    App Android (Java). Mã nguồn: app/src/main/java/vn/linhdo/qlct/ — giao diện ở nep/,
+                        dữ liệu / thuật toán ở core/, data/, domain/, push ở push/
 supabase/
   migrations/           Schema, RLS, trigger, RPC — áp theo thứ tự tên file
   functions/            Edge Functions (TypeScript/Deno): extract-receipt, monthly-insight,

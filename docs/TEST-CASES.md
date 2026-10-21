@@ -181,6 +181,22 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | Giao diện Nếp (DESIGN D15): đổi bộ Emerald → Indigo & Mint → Sage từ icon bảng màu | ✅ áp ngay (Activity `recreate()`), giữ tab đang xem; mở lại app vẫn giữ bộ đã chọn |
 | 3 bộ giao diện ở sáng và tối, cỡ chữ 1,4 | ✅ 5 tab + sheet; đã sửa hero Sage tối quá sát nền |
 
+## Giao diện Nếp mới (NEW-DESIGN-PLAN, 2026-10-21)
+
+Redmi Note 8, APK trỏ project thật, tài khoản `demo.an`:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| 5 tab hiện dữ liệu thật, không còn chữ / số cố định của prototype (ngày, tên Minh / Lan, tháng 10) | ✅ |
+| Quỹ chung: thành viên An / Bình 50% / 50%, tên quỹ, mục tiêu tháng | ✅ |
+| Duyệt chi (F3.5): bật trong app → yêu cầu 1.200.000 đ của Bình → push cho chủ quỹ → Duyệt → giao dịch đứng tên Bình, đủ món | ✅ (RLS 28 kiểm tra mới) |
+| Nếp AI: nhóm tăng nhanh, gợi ý từ nhận xét AI đã cache, câu hỏi nhanh | ✅ |
+| Tối ưu đi chợ: giá mẫu 7 cửa hàng, phương án + lộ trình | ✅ |
+| Thông báo: danh sách thật, chưa đọc, badge | ✅ |
+| Giao dịch: "Xem thêm" tải tiếp giao dịch cũ hơn (NFR-3) | ✅ |
+| Bản tối (NFR-9) | ✅ 5 tab, ép chế độ tối trong bản build thử |
+| Đọc hoá đơn bằng ảnh thật trên giao diện mới | ⬜ cần ảnh hoá đơn thật (PLAN P0.3) |
+
 ## Kịch bản demo (PLAN Mục 6)
 
 | # | Kịch bản | Kết quả |
@@ -209,4 +225,7 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | Điền khoá Brevo nhưng không có email nào được gửi | CLOUD | `.env.production` sinh từ `.env.example` có `EMAIL_PROVIDER=log`; script deploy giờ đặt `brevo` và cảnh báo khi còn `log` |
 | Push do hệ thống tự hiện (app chạy nền) có icon ô vuông xám | MÁY | `default_notification_icon` / `default_notification_color` trong manifest |
 | Token FCM trong DB không nhận được tin sau khi đổi `google-services.json` | MÁY (FCM trả 200 nhưng máy không nhận) | Cài lại APK để app lấy token mới; ghi vào README |
+| Giao diện Nếp mới: badge chuông không đổi khi có thông báo mới | MÁY | `refreshUnread()` trả số đếm thay vì đọc LiveData chưa kịp cập nhật |
+| Giao diện Nếp mới: tab "Tháng" đang chọn ở Báo cáo chữ trắng trên nền sáng (bản tối) | MÁY (ép chế độ tối) | Chữ tab chọn dùng màu `surface` (đảo theo chế độ) |
+| Giao diện Nếp mới: "Gạo tẻ rẻ hơn 99.500 đ" (so với gạo ST25) | MÁY | Chênh lệch giá chỉ so cùng sản phẩm |
 | Chế độ tối: nút "Thêm giao dịch" trên hero thành viên đen, chip "so kỳ trước" nền sáng chữ mờ | MÁY (MIUI ép tối app) | `android:forceDarkAllowed=false` trong `values-v29` (app có bản tối riêng) |
