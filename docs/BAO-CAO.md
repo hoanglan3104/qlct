@@ -110,7 +110,7 @@ Quỹ chung · Báo cáo; chạm dòng nhỏ trên đầu để đổi sổ / qu
 | Tổng quan: số dư, thu / chi tháng, ngân sách + hạn mức an toàn hôm nay, ghi chép nhanh, cơ cấu chi, "Nếp nhận thấy" | ![](screenshots/01-tong-quan.png) ![](screenshots/01b-tong-quan-duoi.png) |
 | Giao dịch: tổng hợp, tìm kiếm, lọc danh mục, nhóm theo ngày | ![](screenshots/02-giao-dich-ca-nhan.png) |
 | Thêm giao dịch: nhập tay, đọc hoá đơn bằng AI | ![](screenshots/17-them-giao-dich.png) ![](screenshots/17b-hoa-don.png) |
-| Chi tiết + lịch sử sửa | ![](screenshots/15-chi-tiet-lich-su.png) |
+| Chi tiết + lịch sử sửa, giao dịch đã xoá (khôi phục) | ![](screenshots/15-chi-tiet-lich-su.png) ![](screenshots/16b-giao-dich-da-xoa.png) |
 | Báo cáo: dòng tiền theo kỳ, cơ cấu danh mục, 6 tháng, dự báo 3 tháng | ![](screenshots/03-thong-ke.png) ![](screenshots/03b-bao-cao-du-bao.png) |
 | Nếp AI: dự báo, nhịp 7 ngày, cần chú ý, gợi ý ngân sách, hỏi nhanh | ![](screenshots/04-phan-tich.png) ![](screenshots/05-phan-tich-du-bao.png) ![](screenshots/06-phan-tich-thoi-quen.png) |
 | Tối ưu đi chợ: giá tốt nhất, phương án, lộ trình | ![](screenshots/11-lo-trinh.png) ![](screenshots/12-lo-trinh-ket-qua.png) |

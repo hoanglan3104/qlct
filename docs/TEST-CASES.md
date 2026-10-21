@@ -194,6 +194,7 @@ Redmi Note 8, APK trỏ project thật, tài khoản `demo.an`:
 | Tối ưu đi chợ: giá mẫu 7 cửa hàng, phương án + lộ trình | ✅ |
 | Thông báo: danh sách thật, chưa đọc, badge | ✅ |
 | Giao dịch: "Xem thêm" tải tiếp giao dịch cũ hơn (NFR-3) | ✅ |
+| Xoá → toast Hoàn tác; "Giao dịch đã xoá" → khôi phục (F1.1 AC4, F3.4 AC2) | ✅ `deleted_at` về null trên cloud |
 | Bản tối (NFR-9) | ✅ 5 tab, ép chế độ tối trong bản build thử |
 | Đọc hoá đơn bằng ảnh thật trên giao diện mới | ⬜ cần ảnh hoá đơn thật (PLAN P0.3) |
 

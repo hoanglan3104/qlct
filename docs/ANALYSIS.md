@@ -66,7 +66,7 @@ chủ quỹ quản lý thành viên, đặt ngân sách quỹ, và sửa / xoá 
 | UC03 Ghi bằng ảnh hóa đơn / bill | F1.2, F1.4 | `17b-hoa-don.png` (chưa chụp với hoá đơn thật) |
 | UC04 Ghi bằng ảnh sản phẩm | F1.3 | `17-them-giao-dich.png` (tab Sản phẩm) |
 | UC05 Xem, lọc, tìm giao dịch | F1.1 AC5 | `02-giao-dich-ca-nhan.png` |
-| UC06 Sửa / xoá / khôi phục | F1.1 AC3–AC4, F3.4 AC2 | `15-chi-tiet-lich-su.png` (xoá có Hoàn tác; giao diện mới chưa có màn "Giao dịch đã xoá") |
+| UC06 Sửa / xoá / khôi phục | F1.1 AC3–AC4, F3.4 AC2 | `15-chi-tiet-lich-su.png`, `16b-giao-dich-da-xoa.png` (xoá có Hoàn tác; khôi phục từ "Giao dịch đã xoá") |
 | UC07 Xem thống kê | F4.1–F4.3 | `03-thong-ke.png` |
 | UC08 Đặt ngân sách | F5.1a | `08-ngan-sach.png` |
 | UC09 Xem phân tích AI | F2.1, F2.2, F4.4, F4.5, F5.1b | `04-phan-tich.png`, `05-…`, `06-…` |

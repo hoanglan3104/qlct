@@ -89,7 +89,7 @@ dữ liệu mẫu bằng Supabase thật; thêm phần backend giao diện mới
   (300 gần nhất + đủ tháng hiện tại), số dư, ngân sách tổng, 12 tháng, đóng góp, hoạt động quỹ, yêu cầu chờ duyệt, cài đặt
   thông báo. Lỗi hiện toast của thiết kế. `Dates` dùng ngày thật thay ngày cố định 20/10/2026. Mất mạng: hero ghi "Mất mạng · dữ liệu cũ".
 - [x] **N2.2** Thêm / sửa / xoá (xoá mềm + Hoàn tác), chi tiết + lịch sử sửa, phân trang cho danh sách dài (NFR-3).
-  ↳ Xoá mềm có "Hoàn tác" trên toast; chi tiết có lịch sử sửa; danh sách dựng 60 dòng / lần, "Xem thêm" tải tiếp 300 dòng từ server.
+  ↳ Xoá mềm có "Hoàn tác" trên toast; "Giao dịch đã xoá" (dưới danh sách ở tab Giao dịch, thiết kế mới không có) để khôi phục khoản cũ; chi tiết có lịch sử sửa; danh sách dựng 60 dòng / lần, "Xem thêm" tải tiếp 300 dòng từ server.
 - [x] **N2.3** Tổng quan, Báo cáo (Ngày / Tuần / Tháng / Năm) từ RPC thống kê; hạn mức an toàn hôm nay, dự báo.
   ↳ Ngày / Tuần / Tháng tính từ giao dịch đã tải; Năm và "6 tháng gần đây" từ `stats_by_period`; dự báo 3 mốc từ `forecast_months`; câu so sánh tháng, nhãn xu hướng tính thật.
 - [x] **N2.4** Ngân sách (sheet), thông báo + cài đặt (push / email / bất thường / ngưỡng), badge chưa đọc.
@@ -127,6 +127,6 @@ dữ liệu mẫu bằng Supabase thật; thêm phần backend giao diện mới
 - [ ] **N5.2** Kiểm trên Redmi: sáng / tối, cỡ chữ lớn, push, email, 2 tài khoản cùng quỹ (duyệt chi).
   ↳ Đã kiểm: sáng, tối (ép trong bản build thử), duyệt chi (Bình giả lập bằng service role), push của thông báo chờ duyệt. Còn: tối theo cài đặt máy, cỡ chữ lớn, 2 máy thật.
 - [ ] **N5.3** Cập nhật DESIGN (D16), REQUIREMENTS (duyệt chi, tóm tắt tuần), TEST-CASES, BAO-CAO, README, ảnh chụp, slide.
-  ↳ Xong: DESIGN D16, REQUIREMENTS F3.5 + F5.2 AC5–AC6, TEST-CASES, README, chụp lại `docs/screenshots/` (giao diện mới, sáng, cỡ chữ mặc định) và bảng ảnh BAO-CAO 4.2. Còn: ảnh đăng nhập mới (phải đăng xuất), slide (đợi merge vào main), màn "Giao dịch đã xoá" (thiết kế mới không có; hiện khôi phục qua Hoàn tác).
+  ↳ Xong: DESIGN D16, REQUIREMENTS F3.5 + F5.2 AC5–AC6, TEST-CASES, README, chụp lại `docs/screenshots/` (giao diện mới, sáng, cỡ chữ mặc định) và bảng ảnh BAO-CAO 4.2. Còn: ảnh đăng nhập mới (phải đăng xuất), slide (đợi merge vào main).
 
 **Xong khi:** giao diện mới chạy với dữ liệu thật trên Supabase cloud, mọi test đạt, tài liệu khớp.
