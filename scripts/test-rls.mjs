@@ -178,6 +178,75 @@ await api.insert(A.token, 'transactions', { ledger_id: aPersonal, type: 'expense
 r = await api.select(A.token, `notifications?kind=eq.budget_80&payload->>budget_id=eq.${rows(await api.select(A.token, `budgets?ledger_id=eq.${aPersonal}&category_id=eq.${catId('Mua sắm')}&select=id`))[0]?.id}`);
 check('Chi 65% với ngưỡng 60% → báo "sắp chạm"', rows(r).length === 1, r);
 
+// --- Duyệt chi, quyền mời, email nhận, tóm tắt tuần (NEW-DESIGN-PLAN N4) ---
+r = await api.update(B.token, `ledgers?id=eq.${fund.id}`, { approval_threshold: 1 });
+check('Thành viên không bật được duyệt chi', isError(r) || rows(r).length === 0, r);
+r = await api.update(A.token, `ledgers?id=eq.${fund.id}`, { approval_threshold: 500000 });
+check('Chủ quỹ đặt ngưỡng duyệt chi 500.000', rows(r)[0]?.approval_threshold === 500000, r);
+const balanceOf = async (id) => rows(await api.rpc(A.token, 'ledger_balance', { p_ledger: id }))[0]?.balance;
+const fundBefore = await balanceOf(fund.id);
+r = await api.insert(B.token, 'transactions', { ledger_id: fund.id, type: 'expense', amount: 600000, category_id: catId('Ăn uống') });
+check('Thành viên không ghi thẳng khoản chi từ ngưỡng trở lên', isError(r) && r.data?.hint === 'approval_required', r);
+r = await api.insert(B.token, 'transactions', { ledger_id: fund.id, type: 'expense', amount: 100000, category_id: catId('Ăn uống'), note: 'Rau' });
+check('Khoản chi dưới ngưỡng vẫn ghi thẳng', r.status === 201, r);
+const smallTxB = rows(r)[0];
+r = await api.insert(A.token, 'transactions', { ledger_id: fund.id, type: 'expense', amount: 900000, category_id: catId('Ăn uống'), note: 'Chủ quỹ chi' });
+check('Chủ quỹ không cần duyệt', r.status === 201, r);
+r = await api.insert(B.token, 'expense_requests', { ledger_id: fund.id, amount: 600000, category_id: catId('Ăn uống'), occurred_on: today,
+  merchant_name: 'Siêu thị', items: [{ name: 'Gạo', quantity: 2, unit_price: 300000 }] });
+const req1 = rows(r)[0];
+check('Thành viên gửi yêu cầu duyệt chi', r.status === 201 && req1?.status === 'pending' && req1?.requested_by === B.id, r);
+r = await api.insert(B.token, 'expense_requests', { ledger_id: aPersonal, amount: 600000, category_id: catId('Ăn uống'), occurred_on: today });
+check('Không gửi yêu cầu vào sổ không phải thành viên', isError(r), r);
+r = await api.select(C.token, `expense_requests?id=eq.${req1?.id}`);
+check('Người ngoài quỹ không thấy yêu cầu', rows(r).length === 0, r);
+r = await api.select(A.token, `notifications?kind=eq.approval_request&payload->>request_id=eq.${req1?.id}`);
+check('Chủ quỹ nhận thông báo chờ duyệt', rows(r).length === 1, r);
+check('Khoản chờ duyệt chưa trừ vào số dư quỹ', (await balanceOf(fund.id)) === fundBefore - 100000 - 900000, await balanceOf(fund.id));
+r = await api.update(B.token, `expense_requests?id=eq.${req1?.id}`, { status: 'approved' });
+check('Thành viên không tự đổi trạng thái yêu cầu', isError(r) || rows(r).length === 0, r);
+r = await api.rpc(B.token, 'review_expense_request', { p_id: req1?.id, p_approve: true });
+check('Thành viên không tự duyệt được', isError(r), r);
+r = await api.rpc(A.token, 'review_expense_request', { p_id: req1?.id, p_approve: true, p_note: 'OK' });
+check('Chủ quỹ duyệt → trạng thái approved, có giao dịch', r.data?.status === 'approved' && r.data?.transaction_id, r);
+const approvedTx = rows(await api.select(A.token, `transactions?id=eq.${r.data?.transaction_id}&select=*,transaction_items(name,quantity,unit_price)`))[0];
+check('Giao dịch được duyệt đứng tên người gửi, đủ món', approvedTx?.created_by === B.id && approvedTx?.amount === 600000 && approvedTx?.transaction_items?.length === 1, approvedTx);
+check('Duyệt xong mới trừ vào số dư', (await balanceOf(fund.id)) === fundBefore - 100000 - 900000 - 600000, await balanceOf(fund.id));
+r = await api.select(B.token, `notifications?kind=eq.approval_result&payload->>request_id=eq.${req1?.id}`);
+check('Người gửi nhận kết quả duyệt', rows(r).length === 1 && /được duyệt/.test(rows(r)[0].title), r);
+r = await api.rpc(A.token, 'review_expense_request', { p_id: req1?.id, p_approve: true });
+check('Không duyệt lại yêu cầu đã xử lý', isError(r), r);
+r = await api.insert(B.token, 'expense_requests', { ledger_id: fund.id, amount: 700000, category_id: catId('Ăn uống'), occurred_on: today });
+const req2 = rows(r)[0];
+r = await api.rpc(A.token, 'review_expense_request', { p_id: req2?.id, p_approve: false, p_note: 'Để tháng sau' });
+check('Chủ quỹ từ chối → không có giao dịch', r.data?.status === 'rejected' && !r.data?.transaction_id, r);
+r = await api.update(B.token, `transactions?id=eq.${smallTxB?.id}&version=eq.${smallTxB?.version}`, { amount: 950000 });
+check('Thành viên không sửa khoản chi của mình lên quá ngưỡng', isError(r) && r.data?.hint === 'approval_required', r);
+r = await api.update(B.token, `transactions?id=eq.${smallTxB?.id}&version=eq.${smallTxB?.version}`, { amount: 120000 });
+check('Sửa trong ngưỡng vẫn được', rows(r)[0]?.amount === 120000, r);
+await api.update(A.token, `ledgers?id=eq.${fund.id}`, { approval_threshold: null });
+
+r = await api.rpc(B.token, 'create_invite', { p_ledger: fund.id });
+check('Mặc định thành viên không tạo được mã mời', isError(r), r);
+r = await api.update(A.token, `ledgers?id=eq.${fund.id}`, { members_can_invite: true });
+r = await api.rpc(B.token, 'create_invite', { p_ledger: fund.id });
+check('Chủ quỹ cho phép → thành viên tạo được mã mời', /^[A-Z0-9]{8}$/.test(r.data?.code ?? ''), r);
+await api.update(A.token, `ledgers?id=eq.${fund.id}`, { members_can_invite: false });
+
+r = await api.update(A.token, `profiles?id=eq.${A.id}`, { notify_email: 'khong-phai-email' });
+check('Email nhận thông báo sai định dạng bị từ chối', isError(r), r);
+r = await api.update(A.token, `profiles?id=eq.${A.id}`, { notify_email: `nhan-${run}@example.com` });
+check('A đặt email nhận thông báo', rows(r)[0]?.notify_email === `nhan-${run}@example.com`, r);
+r = await api.update(B.token, `profiles?id=eq.${A.id}`, { notify_email: 'b@example.com' });
+check('B không đổi được email nhận của A', isError(r) || rows(r).length === 0, r);
+
+r = await api.rpc(A.token, 'generate_weekly_digest', { p_week_start: today });
+check('Người dùng không tự chạy được tóm tắt tuần', isError(r), r);
+r = await api.rpc(env.serviceKey, 'generate_weekly_digest', { p_week_start: today });
+check('Tóm tắt tuần tạo thông báo cho người có giao dịch trong tuần', typeof r.data === 'number' && r.data >= 1, r);
+r = await api.select(A.token, 'notifications?kind=eq.weekly_digest');
+check('A nhận tóm tắt tuần', rows(r).length === 1 && /^Tóm tắt tuần/.test(rows(r)[0].title), r);
+
 // --- Ảnh đính kèm + Storage (NFR-6) ---
 const attId = randomUUID();
 const path = `${aPersonal}/${attId}.jpg`;
