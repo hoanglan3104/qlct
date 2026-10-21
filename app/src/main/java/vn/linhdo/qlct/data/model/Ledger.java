@@ -10,6 +10,10 @@ public class Ledger {
     public String createdAt;
     /** Mục tiêu số dư quỹ mỗi tháng, null = chưa đặt (UI-UPGRADE-PLAN U5.1). */
     public Long monthlyGoal;
+    /** Khoản chi của thành viên từ mức này trở lên cần chủ quỹ duyệt; null = tắt (NEW-DESIGN-PLAN N4.1). */
+    public Long approvalThreshold;
+    /** Chủ quỹ cho phép thành viên tạo mã mời (N4.2). */
+    public boolean membersCanInvite;
     /** Vai trò của người đang đăng nhập: "owner" | "member". Không phải cột của bảng. */
     public transient String myRole;
 

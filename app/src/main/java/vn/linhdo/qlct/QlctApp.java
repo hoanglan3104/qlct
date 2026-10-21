@@ -3,7 +3,7 @@ package vn.linhdo.qlct;
 import android.app.Application;
 
 import dagger.hilt.android.HiltAndroidApp;
-import vn.linhdo.qlct.ui.notification.Notifier;
+import vn.linhdo.qlct.push.Notifier;
 
 @HiltAndroidApp
 public class QlctApp extends Application {

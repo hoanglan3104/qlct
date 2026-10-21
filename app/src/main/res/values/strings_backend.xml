@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chuỗi cho phần nối backend (docs/NEW-DESIGN-PLAN.md): đăng nhập, chọn sổ, tài khoản, lỗi mạng. -->
+<resources>
+    <string name="auth_kicker">Nếp · Quản lý chi tiêu</string>
+    <string name="auth_title_sign_in">Chào mừng trở lại</string>
+    <string name="auth_title_sign_up">Tạo tài khoản</string>
+    <string name="auth_subtitle">Ghi chép, ngân sách và quỹ chung, đồng bộ trên mọi máy.</string>
+    <string name="auth_name">Tên hiển thị</string>
+    <string name="auth_name_hint">Ví dụ: Minh</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_email_hint">ban@example.com</string>
+    <string name="auth_password">Mật khẩu</string>
+    <string name="auth_password_hint">Ít nhất 6 ký tự</string>
+    <string name="auth_sign_in">Đăng nhập</string>
+    <string name="auth_sign_up">Đăng ký</string>
+    <string name="auth_to_sign_up">Chưa có tài khoản? Đăng ký</string>
+    <string name="auth_to_sign_in">Đã có tài khoản? Đăng nhập</string>
+    <string name="auth_footnote">Dữ liệu lưu trên máy chủ, phân quyền theo từng sổ.</string>
+
+    <!-- Nhãn động thay cho chữ cố định của prototype (ngày 20/10, Minh & Lan, tháng 10). -->
+    <string name="kicker_home_fmt">Nếp · %1$s</string>
+    <string name="greeting_fmt">Chào %1$s</string>
+    <string name="greeting_default">Xin chào</string>
+    <string name="balance_of_fmt">Số dư · %1$s</string>
+    <string name="budget_month_fmt">Ngân sách tháng %1$d</string>
+    <string name="month_fmt">Tháng %1$d</string>
+    <string name="sync_loading">Đang đồng bộ…</string>
+    <string name="sync_offline">Mất mạng · dữ liệu cũ</string>
+    <string name="shared_caption_fmt">Của %1$s · mục tiêu %2$s</string>
+    <string name="shared_caption_no_goal">Của %1$s · chưa đặt mục tiêu</string>
+    <string name="shared_none_title">Chưa có quỹ chung</string>
+    <string name="shared_none_caption">Tạo quỹ hoặc nhập mã mời để chi tiêu chung</string>
+
+    <!-- Quỹ chung: thành viên, mời, duyệt chi (NEW-DESIGN-PLAN N3.5, N4.1). -->
+    <string name="fund_invite">Mời</string>
+    <string name="members_count_fmt">%1$d người</string>
+    <string name="member_you_fmt">%1$s (bạn)</string>
+    <string name="member_owner">Chủ quỹ</string>
+    <string name="pending_title">Chờ duyệt</string>
+    <string name="pending_title_count_fmt">Chờ duyệt · %1$d</string>
+    <string name="pending_meta_fmt">%1$s · %2$s</string>
+    <string name="pending_approve">Duyệt</string>
+    <string name="pending_reject">Từ chối</string>
+    <string name="pending_cancel">Huỷ yêu cầu</string>
+    <string name="pending_waiting">Đang chờ chủ quỹ duyệt</string>
+    <string name="approval_sub_on_fmt">Khoản chi từ %1$s của thành viên cần chủ quỹ duyệt. Chạm để đổi mức.</string>
+    <string name="approval_sub_off">Tắt: thành viên ghi khoản chi ngay, không cần duyệt.</string>
+    <string name="approval_threshold_title">Mức cần duyệt</string>
+    <string name="approval_threshold_hint">Ví dụ: 1000000</string>
+    <string name="notify_all_sub">Nhận thông báo khi thành viên khác thêm giao dịch vào quỹ.</string>
+    <string name="invite_sub_on">Thành viên cũng tạo được mã mời.</string>
+    <string name="invite_sub_off">Chỉ chủ quỹ tạo được mã mời.</string>
+    <string name="owner_only_setting">Chỉ chủ quỹ đổi được cài đặt này.</string>
+    <string name="invite_code_title">Mã mời vào quỹ</string>
+    <string name="invite_code_body">Gửi mã %1$s cho người muốn mời. Mã dùng được nhiều lần, hết hạn sau 7 ngày.</string>
+    <string name="invite_share">Chia sẻ</string>
+    <string name="invite_share_text">Tham gia quỹ chung "%1$s" trên Nếp: mở qlct://invite/%2$s hoặc nhập mã %2$s.</string>
+    <string name="action_close_simple">Đóng</string>
+    <string name="action_cancel">Huỷ</string>
+
+    <string name="goal_line_fmt">Mục tiêu tháng %1$d · %2$s</string>
+    <!-- Chọn sổ, tạo / tham gia quỹ, tài khoản (NEW-DESIGN-PLAN N1.2, N1.3). -->
+    <string name="ledger_picker_title">Sổ đang xem</string>
+    <string name="ledger_personal_suffix">sổ cá nhân</string>
+    <string name="ledger_owner_suffix">chủ quỹ</string>
+    <string name="ledger_member_suffix">thành viên</string>
+    <string name="fund_create">Tạo quỹ chung</string>
+    <string name="fund_join">Nhập mã mời</string>
+    <string name="fund_name_hint">Tên quỹ, ví dụ: Nhà mình</string>
+    <string name="fund_code_hint">Mã mời 8 ký tự</string>
+    <string name="fund_name_required">Hãy nhập tên quỹ.</string>
+    <string name="fund_code_invalid">Mã mời gồm 8 ký tự.</string>
+    <string name="fund_join_confirm_fmt">Tham gia quỹ chung bằng mã %1$s?</string>
+    <string name="account_title">Tài khoản</string>
+    <string name="account_name">Đổi tên hiển thị</string>
+    <string name="account_ai_consent_on">Đang cho phép gửi ảnh hoá đơn cho AI · tắt</string>
+    <string name="account_ai_consent_off">Chưa cho phép gửi ảnh hoá đơn cho AI · bật</string>
+    <string name="account_sign_out">Đăng xuất</string>
+    <string name="account_sign_out_confirm">Đăng xuất khỏi tài khoản này?</string>
+
+    <!-- Nếp AI dựng từ số liệu thật (NEW-DESIGN-PLAN N3.3). -->
+    <string name="ai_kicker_fmt">Phân tích tháng %1$d</string>
+    <string name="ai_summary_fmt">Dự báo cuối tháng khoảng %1$s, %2$s. %3$s.</string>
+    <string name="ai_summary_growth_fmt">Dự báo cuối tháng khoảng %1$s, %2$s. %3$s; %4$s đang tăng nhanh nhất trong 7 ngày.</string>
+    <string name="ai_no_budget">chưa đặt ngân sách tháng</string>
+    <string name="ai_rhythm_fmt">%1$s chi nhiều nhất trong 7 ngày (%2$s). Tổng 7 ngày: %3$s.</string>
+    <string name="ai_rhythm_empty">Chưa có khoản chi nào trong 7 ngày gần nhất.</string>
+    <string name="ai_growth_title_fmt">%1$s tăng %2$d%% trong 7 ngày</string>
+    <string name="ai_growth_title_new_fmt">%1$s tăng trong 7 ngày</string>
+    <string name="ai_growth_body_fmt">Bạn đã chi %1$s cho %2$s trong 7 ngày, cao hơn tuần trước khoảng %3$s.</string>
+    <string name="ai_anomaly_title">Khoản chi bất thường</string>
+    <string name="ai_anomaly_item_fmt">%1$s cho %2$s ngày %3$s, cao gấp %4$s lần mức thường (%5$s).</string>
+    <string name="ai_calm_title">Không có gì bất thường</string>
+    <string name="ai_calm_body">7 ngày qua chi tiêu đều đặn so với tuần trước.</string>
+    <string name="ai_route_meta_real">So giá các cửa hàng, gợi ý nơi mua rẻ và đường đi.</string>
+    <string name="ai_suggest_over_fmt">Giảm khoảng %1$s mỗi ngày tới cuối tháng để không vượt ngân sách.</string>
+    <string name="ai_suggest_under_fmt">Giữ nhịp hiện tại: còn %1$s cho %2$d ngày tới.</string>
+    <string name="ai_suggest_no_budget">Đặt ngân sách tháng để Nếp tính hạn mức an toàn mỗi ngày.</string>
+    <string name="ai_suggest_top_fmt">%1$s chiếm %2$d%% chi tiêu tháng: đặt ngân sách riêng cho nhóm này để được cảnh báo sớm.</string>
+    <string name="ai_suggest_growth_fmt">%1$s tăng so với tuần trước: xem lại các khoản gần đây.</string>
+    <string name="ai_suggest_alert_fmt">Cảnh báo đang ở mức %1$d%% ngân sách: hạ xuống nếu muốn được nhắc sớm hơn.</string>
+    <string name="ai_suggest_budget_fmt">%1$s: ngân sách đề xuất %2$s. %3$s</string>
+    <string name="ai_answer_save_fmt">Nếu giảm 10%% hai nhóm chi lớn nhất (%1$s), bạn tiết kiệm khoảng %2$s trong tháng.</string>
+    <string name="ai_answer_save_empty">Chưa đủ chi tiêu trong tháng để gợi ý tiết kiệm.</string>
+    <string name="ai_answer_trend_fmt">Chi tiêu 7 ngày gần nhất là %1$s, %2$s tuần trước %3$s.%4$s</string>
+    <string name="ai_answer_trend_growth_fmt"> %1$s là nhóm tăng mạnh nhất.</string>
+    <string name="ai_higher">cao hơn</string>
+    <string name="ai_lower">thấp hơn</string>
+    <string name="ai_answer_anomaly_fmt">Có %1$d khoản bất thường trong 30 ngày. Lớn nhất: %2$s</string>
+    <string name="ai_answer_anomaly_none">Không có khoản chi bất thường trong 30 ngày.</string>
+    <string name="ai_loading">Nếp đang phân tích…</string>
+
+    <!-- Báo cáo (NEW-DESIGN-PLAN N2.3). -->
+    <string name="report_compare_fmt">Tháng %1$d (đến %2$s) %3$s tháng %4$d khoảng %5$s.</string>
+    <string name="report_compare_first">Chưa có dữ liệu tháng trước để so sánh.</string>
+    <string name="report_lead_up_fmt">Chi tiêu tháng này đang cao hơn tháng %1$d.</string>
+    <string name="report_lead_down_fmt">Chi tiêu tháng này đang thấp hơn tháng %1$d.</string>
+    <string name="report_lead_none">Đây là tháng đầu tiên có dữ liệu.</string>
+    <string name="report_footnote_real">Số liệu theo sổ đang xem; dự báo dựa trên lịch sử chi tiêu các tháng trước.</string>
+
+    <string name="ai_answer_idle_fmt">Chọn một câu hỏi để Nếp phân tích từ dữ liệu tháng %1$d.</string>
+    <string name="trend_up_fmt">Tăng %1$s</string>
+    <string name="trend_down_fmt">Giảm %1$s</string>
+    <string name="trend_flat">Ổn định</string>
+
+    <string name="contribution_hint_me_fmt">Khoản đóng góp ghi tên bạn vào quỹ %1$s.</string>
+    <string name="toast_contributed_me_fmt">Đã ghi đóng góp %1$s vào quỹ.</string>
+
+    <string name="notif_empty">Chưa có thông báo nào.</string>
+    <string name="notif_today_fmt">Hôm nay · %1$s</string>
+    <string name="notif_yesterday_fmt">Hôm qua · %1$s</string>
+
+    <!-- Đọc hoá đơn thật (NEW-DESIGN-PLAN N3.1, F1.2). -->
+    <string name="ocr_confidence_fmt">Mức tin cậy %1$d%%</string>
+    <string name="ocr_confidence_items_fmt">Mức tin cậy %1$d%% · %2$d món</string>
+    <string name="ocr_low_confidence">AI chưa chắc chắn — hãy kiểm tra lại</string>
+    <string name="ocr_failed">Không đọc được ảnh này. Thử ảnh rõ hơn hoặc nhập tay.</string>
+    <string name="consent_title">Gửi ảnh cho AI đọc?</string>
+    <string name="consent_body">Ảnh hoá đơn được gửi tới dịch vụ AI để đọc số tiền, ngày và các món. Hãy che số tài khoản trước khi chụp. Bạn đổi lại được trong Tài khoản.</string>
+    <string name="consent_accept">Đồng ý và đọc</string>
+
+    <!-- Tối ưu đi chợ (NEW-DESIGN-PLAN N3.4). -->
+    <string name="cart_kicker_fmt">Giỏ hàng · %1$d món · chạm để sửa</string>
+    <string name="cart_edit_title">Món cần mua</string>
+    <string name="cart_edit_hint">Mỗi món cách nhau bởi dấu phẩy</string>
+    <string name="shopping_body_fmt">Nếp so giá ở %1$d cửa hàng và tính cả tiền đi lại lẫn thời gian di chuyển.</string>
+    <string name="shopping_body_missing_fmt">Chưa có giá cho: %1$s.</string>
+    <string name="shopping_loading">Đang so giá…</string>
+    <string name="shopping_no_prices">Chưa tìm được cửa hàng nào có giá các món này.</string>
+    <string name="route_single">Mua một điểm</string>
+    <string name="route_multi_fmt">Kết hợp %1$d điểm</string>
+    <string name="route_home">Vị trí xuất phát</string>
+    <string name="route_start">Bắt đầu chuyến đi</string>
+    <string name="route_back">Về lại điểm xuất phát</string>
+    <string name="route_stop_fmt">%1$s · %2$s</string>
+    <string name="route_meta_fmt">%1$d phút · %2$s km</string>
+    <string name="route_explain_single">Mua đủ ở một điểm: ít di chuyển nhất. Ghé thêm cửa hàng không đáng so với chênh lệch giá.</string>
+    <string name="route_explain_save_fmt">Rẻ hơn mua một điểm %1$s (đã tính tiền đi lại), đổi lại thêm %2$d phút di chuyển.</string>
+    <string name="route_explain_more">Phương án này không rẻ hơn mua một điểm sau khi tính tiền đi lại.</string>
+    <string name="route_open_maps">Mở chỉ đường</string>
+
+    <string name="type_contribution">Đóng góp quỹ</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="history_title">Lịch sử thay đổi</string>
+    <string name="history_line_fmt">• %1$s — %2$s %3$s</string>
+    <string name="history_created">tạo giao dịch</string>
+    <string name="history_updated">sửa giao dịch</string>
+    <string name="history_deleted">xoá giao dịch</string>
+    <string name="history_restored">khôi phục giao dịch</string>
+    <string name="toast_restored">Đã khôi phục giao dịch.</string>
+
+    <string name="load_more">Xem thêm giao dịch</string>
+
+    <!-- Giao dịch đã xoá (F1.1 AC4, F3.4 AC2). -->
+    <string name="deleted_kicker">Thùng rác</string>
+    <string name="deleted_title">Giao dịch đã xoá</string>
+    <string name="deleted_loading">Đang tải…</string>
+    <string name="deleted_hint">Chạm một giao dịch để khôi phục. Lịch sử xoá vẫn được giữ.</string>
+    <string name="deleted_empty">Không có giao dịch nào đã xoá.</string>
+    <string name="deleted_restore_title">Khôi phục giao dịch?</string>
+    <string name="deleted_restore_body_fmt">%1$s · %2$s sẽ quay lại danh sách và được tính lại vào số dư.</string>
+    <string name="deleted_restore">Khôi phục</string>
+    <string name="deleted_open">Giao dịch đã xoá</string>
+</resources>

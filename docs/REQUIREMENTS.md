@@ -159,6 +159,16 @@ Mỗi requirement có Acceptance Criteria (AC) viết được thành test case.
 
 ⚠️ Giả định 2 vai trò. Vai trò "Chỉ xem" là Could.
 
+**F3.5 Duyệt chi trong quỹ** — Should (thêm 2026-10-21 theo giao diện Nếp mới, NEW-DESIGN-PLAN ND2)
+
+- AC1: Chủ quỹ bật / tắt duyệt chi và đặt mức (mặc định 1.000.000 đ); thành viên không đổi được.
+- AC2: Khi bật, khoản chi của thành viên từ mức đó trở lên không ghi thẳng mà thành yêu cầu "Chờ duyệt"; chủ quỹ
+  nhận thông báo.
+- AC3: Khoản chờ duyệt không tính vào số dư, thống kê, ngân sách, dự báo cho tới khi được duyệt.
+- AC4: Chủ quỹ duyệt (thành giao dịch đứng tên người gửi, giữ món và ảnh) hoặc từ chối (kèm lý do); người gửi nhận
+  kết quả. Người gửi huỷ được yêu cầu còn chờ.
+- AC5: Chủ quỹ cho phép / không cho phép thành viên tạo mã mời (mặc định chỉ chủ quỹ).
+
 - AC1: Mọi quyền trong bảng được **kiểm ở phía server**, không chỉ ẩn nút: thành viên gửi thẳng yêu
   cầu sửa giao dịch của người khác → bị từ chối.
 - AC2: Mở một giao dịch trong quỹ → xem được toàn bộ lịch sử: tạo bởi ai, lúc nào; mỗi lần sửa ghi giá
@@ -255,6 +265,8 @@ Mỗi requirement có Acceptance Criteria (AC) viết được thành test case.
 - AC2: Email: cảnh báo vượt 100% ngân sách và tóm tắt cuối tháng ⚠️.
 - AC3: Người dùng bật / tắt từng loại thông báo và từng kênh trong Cài đặt.
 - AC4: Trong quỹ chung, thành viên khác nhận thông báo khi có giao dịch mới (tắt được).
+- AC5: Tóm tắt tuần (thứ Hai, 8:00) bật / tắt được; gửi trong app, push và email (thêm 2026-10-21).
+- AC6: Người dùng đặt được địa chỉ email nhận thông báo khác email đăng nhập (thêm 2026-10-21).
 
 **F5.3 Phân tích thói quen sinh hoạt** — Could
 ❓ Chưa viết được AC — xem PLAN Q2. ⚠️ Nếu không có yêu cầu riêng, gộp vào F2.1.

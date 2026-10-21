@@ -40,10 +40,12 @@ public class NotificationRepository {
         return items;
     }
 
-    public void refreshUnread() throws ApiException {
+    /** Đếm thông báo chưa đọc; trả luôn số đếm vì LiveData cập nhật bất đồng bộ. */
+    public int refreshUnread() throws ApiException {
         List<NotificationItem> items = supabase.select("notifications",
                 Query.of().select("id").is("read_at", "null").limit(100), NotificationItem.class);
         unread.postValue(items.size());
+        return items.size();
     }
 
     public void markRead(String id) throws ApiException {

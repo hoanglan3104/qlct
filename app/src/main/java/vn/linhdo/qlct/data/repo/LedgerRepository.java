@@ -140,6 +140,28 @@ public class LedgerRepository {
         refresh();
     }
 
+    /** Chủ quỹ bật / tắt duyệt chi: khoản chi của thành viên từ {@code threshold} trở lên cần duyệt; null = tắt. */
+    public void setApprovalThreshold(String ledgerId, Long threshold) throws ApiException {
+        JsonObject changes = new JsonObject();
+        if (threshold == null) changes.add("approval_threshold", com.google.gson.JsonNull.INSTANCE);
+        else changes.addProperty("approval_threshold", threshold);
+        ownerUpdate(ledgerId, changes);
+    }
+
+    /** Chủ quỹ cho / không cho thành viên tạo mã mời. */
+    public void setMembersCanInvite(String ledgerId, boolean allowed) throws ApiException {
+        JsonObject changes = new JsonObject();
+        changes.addProperty("members_can_invite", allowed);
+        ownerUpdate(ledgerId, changes);
+    }
+
+    private void ownerUpdate(String ledgerId, JsonObject changes) throws ApiException {
+        if (supabase.update("ledgers", Query.of().eq("id", ledgerId), changes, Ledger.class).isEmpty()) {
+            throw new ApiException(403, "42501", "Chỉ chủ quỹ đổi được cài đặt này.");
+        }
+        refresh();
+    }
+
     public void deleteShared(String ledgerId) throws ApiException {
         supabase.delete("ledgers", Query.of().eq("id", ledgerId).eq("kind", "shared"));
         prefs.edit().remove(KEY_CURRENT).apply();

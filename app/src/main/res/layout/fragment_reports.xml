@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
+
+        <LinearLayout
+            android:id="@+id/periodTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_period_tabs"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/periodDay"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_period_tab_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
+                android:gravity="center"
+                android:text="@string/period_day"
+                android:textColor="@color/muted"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/periodWeek"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_period_tab_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
+                android:gravity="center"
+                android:text="@string/period_week"
+                android:textColor="@color/muted"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/periodMonth"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_period_tab_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
+                android:gravity="center"
+                android:text="@string/period_month"
+                android:textColor="@color/muted"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/periodYear"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_period_tab_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
+                android:gravity="center"
+                android:text="@string/period_year"
+                android:textColor="@color/muted"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Widget.Nep.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/reportKicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/report_kicker_month"
+                        android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                    <TextView
+                        android:id="@+id/reportTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/report_title_month"
+                        android:textAppearance="@style/TextAppearance.Nep.CardTitle" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/reportDelta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:text="+8,1%"
+                    android:textColor="@color/amber"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/reportAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/lora"
+                android:letterSpacing="-0.035"
+                android:text="12.861.000 ₫"
+                android:textColor="@color/ink"
+                android:textSize="30sp" />
+
+            <TextView
+                android:id="@+id/reportAmountLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/report_amount_label"
+                android:textColor="@color/muted"
+                android:textSize="10.5sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/bg_marker" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="@string/legend_income"
+                    android:textColor="@color/muted"
+                    android:textSize="10.5sp" />
+
+                <View
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_gravity="center_vertical"
+                    android:backgroundTint="@color/chart_expense"
+                    android:background="@drawable/bg_marker" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="@string/legend_expense"
+                    android:textColor="@color/muted"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <vn.linhdo.qlct.nep.ui.charts.FlowChartView
+                android:id="@+id/reportChart"
+                android:layout_width="match_parent"
+                android:layout_height="168dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Widget.Nep.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/month_label"
+                        android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/report_categories"
+                        android:textAppearance="@style/TextAppearance.Nep.CardTitle" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/reportAiLink"
+                    style="@style/Widget.Nep.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:text="@string/action_suggest" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="132dp"
+                    android:layout_height="132dp">
+
+                    <vn.linhdo.qlct.nep.ui.charts.DonutChartView
+                        android:id="@+id/reportDonut"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/reportDonutTotal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lora"
+                            android:letterSpacing="-0.03"
+                            android:text="12,9 tr"
+                            android:textColor="@color/ink"
+                            android:textSize="22sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/donut_center_label"
+                            android:textColor="@color/muted"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/reportLegend"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Widget.Nep.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/report_compare_kicker"
+                        android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/report_compare_title"
+                        android:textAppearance="@style/TextAppearance.Nep.CardTitle" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/unit_million"
+                    android:textColor="@color/muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <vn.linhdo.qlct.nep.ui.charts.ColumnChartView
+                android:id="@+id/monthBars"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                        android:id="@+id/reportCompareHelper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/report_compare_helper"
+                android:textAppearance="@style/TextAppearance.Nep.Body"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Widget.Nep.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/forecast_kicker"
+                        android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/forecast_title"
+                        android:textAppearance="@style/TextAppearance.Nep.CardTitle" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_trend_up"
+                        app:tint="@color/amber" />
+
+                    <TextView
+                        android:id="@+id/reportTrendPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="@string/trend_up"
+                        android:textColor="@color/amber"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <vn.linhdo.qlct.nep.ui.charts.ForecastChartView
+                android:id="@+id/forecastChart"
+                android:layout_width="match_parent"
+                android:layout_height="126dp"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:paddingTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/forecastLabel1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="31/10"
+                        android:textColor="@color/muted"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/forecast1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="19,9 tr"
+                        android:textColor="@color/ink"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/forecastLabel2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="30/11"
+                        android:textColor="@color/muted"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/forecast2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="18,7 tr"
+                        android:textColor="@color/ink"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/forecastLabel3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="31/12"
+                        android:textColor="@color/muted"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/forecast3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="20,2 tr"
+                        android:textColor="@color/ink"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/forecast_note"
+                android:textAppearance="@style/TextAppearance.Nep.Body"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_insight"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_spark"
+                android:drawablePadding="5dp"
+                android:drawableTint="@color/jade_dark"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
+                android:letterSpacing="0.1"
+                android:text="@string/report_insight_tag"
+                android:textAllCaps="true"
+                android:textColor="@color/jade_dark"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/reportAnalysisTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/lora"
+                android:letterSpacing="-0.025"
+                android:lineSpacingMultiplier="1.25"
+                android:text="@string/report_insight_title_safe"
+                android:textColor="@color/forest"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/reportAnalysisBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingMultiplier="1.55"
+                android:textColor="@color/insight_body"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/reportAnalysisLink"
+                style="@style/Widget.Nep.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:drawableEnd="@drawable/ic_arrow_right"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/jade_dark"
+                android:text="@string/report_insight_cta"
+                android:textColor="@color/jade_dark" />
+        </LinearLayout>
+
+        <TextView
+                        android:id="@+id/reportFootnote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/report_footnote"
+            android:textAppearance="@style/TextAppearance.Nep.Footnote" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

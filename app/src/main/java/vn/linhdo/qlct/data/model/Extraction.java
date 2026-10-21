@@ -19,6 +19,15 @@ public class Extraction {
         return lowConfidence != null && lowConfidence.contains(field);
     }
 
+    /** Các trường AI đọc từ ảnh; mỗi trường AI chưa chắc làm giảm mức tin cậy hiển thị (UI-UPGRADE-PLAN U2.5). */
+    public static final String[] READ_FIELDS = {"amount", "occurredOn", "occurredAt", "merchantName", "counterparty", "note", "items", "suggestedCategoryId"};
+
+    public int confidencePercent() {
+        int low = 0;
+        for (String f : READ_FIELDS) if (isLowConfidence(f)) low++;
+        return Math.round(100f * (READ_FIELDS.length - low) / READ_FIELDS.length);
+    }
+
     /** Bản nháp giao dịch — chưa lưu cho tới khi người dùng xác nhận (BR-3). */
     public static class Draft {
         public Long amount;

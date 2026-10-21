@@ -1,4 +1,310 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Quản lý chi tiêu</string>
+    <string name="app_name">Nếp</string>
+
+    <!-- Shared chrome -->
+    <string name="kicker_home">Nếp · Thứ ba, 20/10</string>
+    <string name="kicker_transactions">Nếp · Sổ chi tiêu</string>
+    <string name="kicker_ai">Nếp · Trợ lý AI</string>
+    <string name="kicker_shared">Nếp · Quỹ chung</string>
+    <string name="kicker_reports">Nếp · Tổng kết</string>
+    <string name="title_home">Chào Minh</string>
+    <string name="title_transactions">Giao dịch</string>
+    <string name="title_ai">Hiểu chi tiêu</string>
+    <string name="title_shared">Quỹ chung</string>
+    <string name="title_reports">Báo cáo</string>
+
+    <string name="tab_home">Tổng quan</string>
+    <string name="tab_transactions">Giao dịch</string>
+    <string name="tab_ai">Nếp AI</string>
+    <string name="tab_shared">Quỹ chung</string>
+    <string name="tab_reports">Báo cáo</string>
+
+    <string name="cd_add_transaction">Thêm giao dịch</string>
+    <string name="cd_notifications">Mở thông báo</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_see_all">Tất cả</string>
+    <string name="action_detail">Chi tiết</string>
+
+    <!-- Home -->
+    <string name="balance_total">Tổng số dư</string>
+    <string name="sync_done">Đã đồng bộ</string>
+    <string name="income_month">Thu nhập tháng</string>
+    <string name="expense_month">Chi tiêu tháng</string>
+    <string name="action_view_reports">Xem báo cáo</string>
+    <string name="budget_month_kicker">Ngân sách tháng 10</string>
+    <string name="budget_remaining">%1$s còn lại</string>
+    <string name="budget_spent">Đã chi %1$s</string>
+    <string name="budget_safe_today">Hạn mức an toàn hôm nay</string>
+    <string name="quick_title">Ghi chép nhanh</string>
+    <string name="quick_note">3 cách</string>
+    <string name="quick_manual">Nhập tay</string>
+    <string name="quick_receipt">Hóa đơn</string>
+    <string name="quick_product">Sản phẩm</string>
+    <string name="month_label">Tháng 10</string>
+    <string name="category_structure">Cơ cấu chi tiêu</string>
+    <string name="insight_tag">Nếp nhận thấy</string>
+    <string name="insight_link">Xem phân tích</string>
+    <string name="recent_title">Giao dịch gần đây</string>
+    <string name="shared_kicker">Quỹ chung</string>
+    <string name="shared_caption">Của Minh &amp; Lan · mục tiêu %1$s</string>
+    <string name="shared_goal_pct">%1$d%% mục tiêu</string>
+    <string name="shared_open">Mở quỹ</string>
+    <string name="cd_shared_open">Mở quỹ chung</string>
+    <string name="donut_center_label">chi tiêu</string>
+    <string name="category_other">Khác</string>
+
+    <!-- Transactions -->
+    <string name="stat_spent">Chi tiêu</string>
+    <string name="stat_income">Thu nhập</string>
+    <string name="stat_count">Giao dịch</string>
+    <string name="search_transactions">Tìm giao dịch</string>
+    <string name="search_placeholder">Tên cửa hàng, ghi chú…</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="cd_filter_categories">Lọc theo danh mục</string>
+    <string name="empty_title">Không tìm thấy giao dịch</string>
+    <string name="empty_body">Thử từ khóa khác hoặc bỏ bộ lọc danh mục.</string>
+    <string name="clear_filters">Xóa bộ lọc</string>
+    <string name="transaction_count">%1$d giao dịch</string>
+    <string name="group_today">Hôm nay · 20/10</string>
+    <string name="group_yesterday">Hôm qua · 19/10</string>
+    <string name="empty_transactions">Chưa có giao dịch. Thêm khoản chi đầu tiên nhé.</string>
+    <string name="tx_row_description">%1$s, %2$s %3$s, %4$s</string>
+    <string name="type_income">Thu nhập</string>
+    <string name="type_expense">Chi tiêu</string>
+
+    <!-- AI -->
+    <string name="ai_kicker">Phân tích tháng 10</string>
+    <string name="ai_headline">Chi tiêu vẫn trong tầm kiểm soát.</string>
+    <string name="ai_budget_left">Còn ngân sách</string>
+    <string name="ai_forecast">Dự báo cuối tháng</string>
+    <string name="ai_week_kicker">7 ngày gần nhất</string>
+    <string name="ai_rhythm_title">Nhịp chi tiêu</string>
+    <string name="trend_up">Tăng nhẹ</string>
+    <string name="ai_rhythm_helper">Thứ Bảy chi nhiều nhất vì có chuyến mua sắm 1,29 triệu ₫. Ăn uống chiếm 124.000 ₫ trong tuần.</string>
+    <string name="ai_attention">Cần chú ý</string>
+    <string name="ai_food_alert_title">Ăn uống tăng 28% trong 7 ngày</string>
+    <string name="action_adjust">Điều chỉnh</string>
+    <string name="route_kicker">Mua sắm thông minh</string>
+    <string name="route_title">Tối ưu đi chợ cuối tuần</string>
+    <string name="route_meta">Tiết kiệm 14.000 ₫ · 22 phút di chuyển</string>
+    <string name="ai_suggest_kicker">Gợi ý của Nếp</string>
+    <string name="ai_suggest_title">Một tháng tiết kiệm hơn</string>
+    <string name="ai_suggest_1">Giữ ngân sách ăn uống ở 3 triệu ₫ và đặt cảnh báo ở 80%.</string>
+    <string name="ai_suggest_2">Dời một buổi cà phê cuối tuần về nhà: tiết kiệm khoảng 118.000 ₫/tháng.</string>
+    <string name="ai_suggest_3">Gom mua đồ gia dụng theo tháng để giảm phí giao hàng và mua sắm ngẫu hứng.</string>
+    <string name="ai_budget_cta">Xem và chỉnh ngân sách</string>
+    <string name="ask_kicker">Hỏi nhanh</string>
+    <string name="ask_title">Nếp có thể giúp gì?</string>
+    <string name="ask_save">Tiết kiệm thêm?</string>
+    <string name="ask_trend">Xu hướng tháng này</string>
+    <string name="ask_anomaly">Chi tiêu bất thường</string>
+    <string name="ai_answer_idle">Chọn một câu hỏi để Nếp phân tích từ dữ liệu tháng 10.</string>
+    <string name="ai_answer_save">Nếu giữ mức ăn uống 700.000 ₫/tuần và dời hai buổi cà phê về nhà, bạn có thể tiết kiệm thêm khoảng 480.000 ₫ trong tháng 10.</string>
+    <string name="ai_answer_trend">Chi tiêu 7 ngày gần nhất là %1$s, cao hơn tuần trước 8%%. Mua sắm là nhóm tăng mạnh nhất.</string>
+    <string name="ai_answer_anomaly">Khoản 1.290.000 ₫ tại Điện máy Xanh cao gấp 3,4 lần mức chi trung bình mỗi giao dịch của bạn. Không có khoản nào khác bất thường.</string>
+
+    <!-- Shared fund -->
+    <string name="shared_goal_line">Mục tiêu tháng 10 · %1$s</string>
+    <string name="shared_contribute">Đóng góp</string>
+    <string name="members_title">Thành viên</string>
+    <string name="members_note">2 người</string>
+    <string name="member_admin">Quản trị viên</string>
+    <string name="member_member">Thành viên</string>
+    <string name="member_share">%1$d%% quỹ</string>
+    <string name="transparency_kicker">Minh bạch</string>
+    <string name="permissions_title">Quyền &amp; thông báo</string>
+    <string name="setting_admin_approval">Chỉ quản trị viên duyệt chi</string>
+    <string name="setting_admin_approval_sub">Khoản chi lớn cần Minh xác nhận.</string>
+    <string name="setting_notify_all">Thông báo mọi giao dịch</string>
+    <string name="setting_notify_all_sub">Cả hai thành viên đều nhận thông báo.</string>
+    <string name="setting_member_invite">Thành viên được mời người mới</string>
+    <string name="setting_member_invite_sub">Hiện chỉ quản trị viên có quyền mời.</string>
+    <string name="shared_locked_note">Lịch sử giao dịch được lưu đầy đủ và không thể sửa âm thầm.</string>
+    <string name="shared_activity_title">Hoạt động gần đây</string>
+    <string name="shared_synced">Đã đồng bộ</string>
+
+    <!-- Reports -->
+    <string name="period_day">Ngày</string>
+    <string name="period_week">Tuần</string>
+    <string name="period_month">Tháng</string>
+    <string name="period_year">Năm</string>
+    <string name="report_kicker_month">Tháng 10 · 2026</string>
+    <string name="report_title_month">Dòng tiền tháng 10</string>
+    <string name="report_amount_label">Tổng chi tiêu · tháng 10</string>
+    <string name="legend_income">Thu nhập</string>
+    <string name="legend_expense">Chi tiêu</string>
+    <string name="report_categories">Cơ cấu danh mục</string>
+    <string name="action_suggest">Gợi ý</string>
+    <string name="report_compare_kicker">6 tháng gần đây</string>
+    <string name="report_compare_title">So sánh chi tiêu</string>
+    <string name="unit_million">Triệu ₫</string>
+    <string name="report_compare_helper">Tháng 10 (đến 20/10) cao hơn tháng 9 khoảng 8,1%. Mức tăng chủ yếu đến từ mua sắm gia dụng.</string>
+    <string name="forecast_kicker">Dự báo</string>
+    <string name="forecast_title">Ba tháng tới</string>
+    <string name="forecast_note">Nếp dựa trên lịch sử chi các tháng trước và các khoản định kỳ đã biết. Đây là ước tính, không phải cam kết.</string>
+    <string name="report_insight_tag">Nhận xét AI</string>
+    <string name="report_insight_cta">Mở trợ lý Nếp</string>
+    <string name="report_footnote">Số liệu theo sổ đang xem.</string>
+
+    <!-- Add transaction -->
+    <string name="add_kicker">Ghi chép</string>
+    <string name="add_title">Thêm giao dịch</string>
+    <string name="add_tab_manual">Nhập tay</string>
+    <string name="add_tab_receipt">Hóa đơn</string>
+    <string name="add_tab_product">Sản phẩm</string>
+    <string name="type_expense_label">Chi tiêu</string>
+    <string name="type_income_label">Thu nhập</string>
+    <string name="field_amount">Số tiền</string>
+    <string name="field_name">Tên giao dịch</string>
+    <string name="field_category">Danh mục</string>
+    <string name="field_date">Ngày</string>
+    <string name="field_note">Ghi chú</string>
+    <string name="field_optional">(không bắt buộc)</string>
+    <string name="hint_amount">0</string>
+    <string name="hint_name_expense">Ví dụ: Ăn trưa</string>
+    <string name="hint_name_income">Ví dụ: Lương</string>
+    <string name="hint_note">Thêm mô tả ngắn</string>
+    <string name="save_transaction">Lưu giao dịch</string>
+    <string name="error_amount_zero">Nhập số tiền lớn hơn 0 để tiếp tục.</string>
+    <string name="error_amount_large">Số tiền quá lớn. Kiểm tra lại giúp Nếp nhé.</string>
+    <string name="error_name_empty">Thêm tên giao dịch để dễ tìm lại sau này.</string>
+    <string name="toast_added_expense">Đã thêm khoản chi mới.</string>
+    <string name="toast_added_income">Đã thêm khoản thu mới.</string>
+
+    <string name="receipt_upload_title">Tải hóa đơn hoặc bill chuyển khoản</string>
+    <string name="receipt_upload_hint">Chọn ảnh hoặc chụp trực tiếp · JPG, PNG tối đa 8MB</string>
+    <string name="choose_photo">Chọn ảnh</string>
+    <string name="use_sample_receipt">Dùng hóa đơn mẫu</string>
+    <string name="replace_photo">Chọn ảnh khác</string>
+    <string name="extract_ai">Trích xuất bằng AI</string>
+    <string name="ocr_reading">Đang đọc hóa đơn…</string>
+    <string name="ocr_engine">AI / OCR</string>
+    <string name="ocr_done">Đã trích xuất</string>
+    <string name="ocr_confidence">Mức tin cậy 96%</string>
+    <string name="ocr_check_note">Kiểm tra lại thông tin trước khi lưu.</string>
+    <string name="receipt_store">Siêu thị An Khê</string>
+    <string name="receipt_date">20/10/2026</string>
+    <string name="receipt_item_1">Gạo ST25 5kg</string>
+    <string name="receipt_item_2">Dầu ăn 1L</string>
+    <string name="receipt_item_3">Trứng gà 10 quả</string>
+    <string name="receipt_item_4">Sữa tươi 2 lốc</string>
+    <string name="receipt_item_5">Thịt heo 1kg</string>
+    <string name="receipt_item_6">Rau củ 1kg</string>
+    <string name="receipt_total">Tổng cộng</string>
+    <string name="receipt_pick_content_desc">Ảnh hóa đơn đã chọn</string>
+    <string name="product_upload_title">Ảnh sản phẩm</string>
+    <string name="product_upload_hint">Không bắt buộc · dùng khi sản phẩm không có hóa đơn</string>
+    <string name="product_pick">Chọn ảnh hoặc chụp</string>
+    <string name="field_product_name">Tên sản phẩm</string>
+    <string name="field_price">Giá mua</string>
+    <string name="hint_product_name">Ví dụ: Tai nghe Bluetooth</string>
+    <string name="product_note">Ảnh được lưu kèm giao dịch để xem lại sau.</string>
+    <string name="product_image_desc">Ảnh sản phẩm đã chọn</string>
+    <string name="toast_saved_receipt">Đã lưu giao dịch từ hóa đơn.</string>
+    <string name="toast_saved_product">Đã thêm sản phẩm vào sổ chi tiêu.</string>
+
+    <!-- Detail -->
+    <string name="detail_kicker">Chi tiết</string>
+    <string name="detail_title">Chi tiết giao dịch</string>
+    <string name="detail_type">Loại</string>
+    <string name="detail_category">Danh mục</string>
+    <string name="detail_date">Ngày</string>
+    <string name="detail_source">Nguồn</string>
+    <string name="detail_no_note">Không có ghi chú cho giao dịch này.</string>
+    <string name="delete_transaction">Xóa giao dịch</string>
+    <string name="delete_confirm">Nhấn lần nữa để xóa</string>
+    <string name="toast_deleted">Đã xóa giao dịch.</string>
+    <string name="source_manual">Thủ công</string>
+    <string name="source_ocr">OCR</string>
+    <string name="source_product_photo">Ảnh sản phẩm</string>
+
+    <!-- Budget -->
+    <string name="budget_sheet_kicker">Kế hoạch tháng</string>
+    <string name="budget_sheet_title">Chỉnh ngân sách</string>
+    <string name="budget_sheet_helper">Đặt hạn mức chi tiêu mỗi tháng. Nếp dùng con số này để tính hạn mức an toàn và cảnh báo.</string>
+    <string name="budget_field">Ngân sách tháng</string>
+    <string name="budget_save">Lưu ngân sách</string>
+    <string name="budget_too_small">Đặt ngân sách từ 1.000.000 ₫ trở lên.</string>
+    <string name="budget_too_large">Hạn mức tối đa là 500.000.000 ₫.</string>
+    <string name="toast_budget_saved">Đã cập nhật ngân sách tháng.</string>
+
+    <!-- Contribution -->
+    <string name="contribution_kicker">Quỹ chung</string>
+    <string name="contribution_title">Đóng góp vào quỹ</string>
+    <string name="contribution_amount">Số tiền đóng góp</string>
+    <string name="contribution_member">Thành viên đóng góp</string>
+    <string name="contribution_hint_minh">Khoản đóng góp của Minh sẽ được trừ từ số dư cá nhân.</string>
+    <string name="contribution_hint_lan">Khoản đóng góp của Lan được ghi nhận vào quỹ chung.</string>
+    <string name="contribution_confirm">Xác nhận đóng góp</string>
+    <string name="contribution_positive">Nhập số tiền đóng góp lớn hơn 0.</string>
+    <string name="contribution_insufficient">Số dư cá nhân không đủ. Nhập số nhỏ hơn hoặc chọn Lan.</string>
+    <string name="toast_contributed">Đã ghi nhận %1$s từ %2$s.</string>
+
+    <!-- Shopping optimizer -->
+    <string name="shopping_kicker">Nếp AI</string>
+    <string name="shopping_title">Tối ưu đi chợ</string>
+    <string name="shopping_intro_kicker">Giỏ hàng cuối tuần · 6 món</string>
+    <string name="shopping_intro_title">Mua ở đâu để vừa rẻ, vừa ít mất thời gian?</string>
+    <string name="shopping_intro_body">Nếp so sánh giá tại 3 cửa hàng và tính cả tiền đi lại lẫn thời gian di chuyển.</string>
+    <string name="shopping_compare_kicker">So sánh giá</string>
+    <string name="shopping_compare_title">Món có giá tốt nhất</string>
+    <string name="shopping_prices_note">Giá mẫu tham khảo.</string>
+    <string name="shopping_pref_kicker">Cách Nếp chọn</string>
+    <string name="shopping_pref_title">Bạn ưu tiên điều gì?</string>
+    <string name="shopping_pref_label">Ưu tiên tiết kiệm hay thời gian?</string>
+    <string name="shopping_pref_save">Tiết kiệm nhất</string>
+    <string name="shopping_pref_fast">Nhanh nhất</string>
+    <string name="shopping_pref_helper">Nếp quy đổi thời gian di chuyển thành chi phí ước tính để so sánh công bằng hơn.</string>
+    <string name="shopping_options">Phương án</string>
+    <string name="shopping_options_note">Đã gồm đi lại</string>
+    <string name="route_goods">Hàng hóa</string>
+    <string name="route_travel">Đi lại</string>
+    <string name="route_total">Tổng</string>
+    <string name="route_best">Nếp chọn</string>
+    <string name="shopping_route_kicker">Lộ trình đề xuất</string>
+    <string name="shopping_save_pill">Tiết kiệm %1$s</string>
+    <string name="shopping_use_route">Dùng lộ trình này</string>
+    <string name="toast_route_applied">Đã chọn lộ trình tối ưu cho chuyến đi chợ.</string>
+    <string name="pref_balanced">Cân bằng</string>
+    <string name="pref_saving">Ưu tiên tiết kiệm</string>
+    <string name="pref_fast">Ưu tiên thời gian</string>
+
+    <!-- Notifications -->
+    <string name="notifications_kicker">Trung tâm</string>
+    <string name="notifications_title">Thông báo</string>
+    <string name="notif_budget_title">Ngân sách tháng đã dùng 61%</string>
+    <string name="notif_budget_body">Còn 8.139.000 ₫. Bạn vẫn đang trong hạn mức.</string>
+    <string name="notif_budget_time">Hôm nay, 09:12</string>
+    <string name="notif_food_title">Ăn uống tăng 28% trong 7 ngày</string>
+    <string name="notif_food_body">Nếp gợi ý đặt mức 700.000 ₫/tuần cho nhóm này.</string>
+    <string name="notif_food_time">Hôm qua, 19:40</string>
+    <string name="notif_fund_title">Quỹ chung có khoản chi mới</string>
+    <string name="notif_fund_body">Lan ghi 860.000 ₫ tiền điện tháng 10.</string>
+    <string name="notif_fund_time">16/10, 08:02</string>
+    <string name="notif_settings_kicker">Tùy chỉnh</string>
+    <string name="notif_settings_title">Cách nhận thông báo</string>
+    <string name="notif_push">Thông báo trong ứng dụng</string>
+    <string name="notif_push_sub">Cảnh báo ngân sách và giao dịch bất thường.</string>
+    <string name="notif_email">Gửi email</string>
+    <string name="notif_email_sub">Tóm tắt tuần và cảnh báo quan trọng.</string>
+    <string name="notif_anomaly">Cảnh báo bất thường</string>
+    <string name="notif_anomaly_sub">Khi một giao dịch cao hơn 2 lần mức trung bình.</string>
+    <string name="notif_weekly">Báo cáo tuần</string>
+    <string name="notif_weekly_sub">Nhận vào sáng thứ Hai.</string>
+    <string name="notif_threshold_kicker">Ngưỡng cảnh báo</string>
+    <string name="notif_threshold_title">Cảnh báo khi đạt %1$d%%</string>
+    <string name="notif_threshold_label">Phần trăm ngân sách</string>
+    <string name="notif_email_field">Email nhận thông báo</string>
+    <string name="notif_test">Lưu email nhận thông báo</string>
+    <string name="notif_test_done">Email thông báo sẽ gửi tới %1$s.</string>
+    <string name="notif_email_invalid">Email chưa đúng định dạng.</string>
+    <string name="notif_footnote">Push và email gửi theo cài đặt ở trên; mọi thông báo vẫn có trong danh sách này.</string>
+    <string name="toast_notifications_read">Đã đánh dấu tất cả thông báo là đã đọc.</string>
+
+    <!-- Report dynamic copy -->
+    <string name="report_insight_title_safe">Tháng này chi nhiều hơn, nhưng chưa vượt ngân sách.</string>
+    <string name="report_insight_title_over">Dự báo tháng này sẽ vượt ngân sách.</string>
 </resources>

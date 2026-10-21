@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App đã có bản tối riêng (values-night, 3 bộ màu): không cho hệ thống ép tối thêm. -->
-    <style name="Platform.Theme.Qlct" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Như values-v27 + không cho hệ thống ép tối (MIUI đảo màu nút trắng, chip): app tự lo bản tối. -->
+    <style name="Platform.Theme.Nep" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
         <item name="android:forceDarkAllowed">false</item>
     </style>
 </resources>

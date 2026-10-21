@@ -63,19 +63,20 @@ chủ quỹ quản lý thành viên, đặt ngân sách quỹ, và sửa / xoá 
 |---|---|---|
 | UC01 Đăng ký / đăng nhập | F0.1 | `00-dang-nhap.png` |
 | UC02 Ghi giao dịch | F1.1, F1.4 | `02-giao-dich-ca-nhan.png` |
-| UC03 Ghi bằng ảnh hóa đơn / bill | F1.2, F1.4 | — (cần ảnh thật) |
-| UC04 Ghi bằng ảnh sản phẩm | F1.3 | — |
+| UC03 Ghi bằng ảnh hóa đơn / bill | F1.2, F1.4 | `17b-hoa-don.png` (chưa chụp với hoá đơn thật) |
+| UC04 Ghi bằng ảnh sản phẩm | F1.3 | `17-them-giao-dich.png` (tab Sản phẩm) |
 | UC05 Xem, lọc, tìm giao dịch | F1.1 AC5 | `02-giao-dich-ca-nhan.png` |
-| UC06 Sửa / xoá / khôi phục | F1.1 AC3–AC4, F3.4 AC2 | `15-chi-tiet-lich-su.png`, `16-giao-dich-da-xoa.png` |
+| UC06 Sửa / xoá / khôi phục | F1.1 AC3–AC4, F3.4 AC2 | `15-chi-tiet-lich-su.png`, `16b-giao-dich-da-xoa.png` (xoá có Hoàn tác; khôi phục từ "Giao dịch đã xoá") |
 | UC07 Xem thống kê | F4.1–F4.3 | `03-thong-ke.png` |
 | UC08 Đặt ngân sách | F5.1a | `08-ngan-sach.png` |
 | UC09 Xem phân tích AI | F2.1, F2.2, F4.4, F4.5, F5.1b | `04-phan-tich.png`, `05-…`, `06-…` |
 | UC10 So sánh giá & lộ trình | F2.3–F2.5 | `11-lo-trinh.png`, `12-lo-trinh-ket-qua.png` |
 | UC11 Tạo quỹ, mời thành viên | F3.1 | `13-quy-chung.png` |
-| UC12 Tham gia quỹ | F3.1 AC2 | — |
+| UC12 Tham gia quỹ | F3.1 AC2 | `16-chon-so.png` |
 | UC13 Quản lý thành viên | F3.4 | `13-quy-chung.png` |
 | UC14 Nhận thông báo | F5.1a, F5.1b, F5.2 | `09-thong-bao.png` |
-| UC15 Cài đặt | F5.2 AC3, F1.2 AC2 | `10-cai-dat.png` |
+| UC15 Cài đặt | F5.2 AC3, F1.2 AC2 | `10-cai-dat.png`, `07-khac.png` |
+| UC16 Duyệt chi trong quỹ | F3.5 | `19-duyet-chi.png` |
 
 ## 4. Đặc tả 5 use case chính
 
