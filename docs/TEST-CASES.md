@@ -131,8 +131,8 @@ bộ ảnh thật (PLAN P0.3, P0.4, P3.11).
 | F5.1b-1 | Khoản chi bất thường → thông báo kèm lý do | DB: thông báo `anomaly` cho "Lẩu nướng cuối tuần" 950.000 đ ("cao gấp 23,2 lần") | ✅ |
 | F5.1b-2 | < 5 giao dịch trước → không cảnh báo | SQL `anomaly_check` (n ≥ 5) | 🟡 không có test riêng |
 | F5.1b-3 | Phát hiện ≥ 4/5, báo nhầm ≤ 2 / tháng | FN: 5/5, 0 báo nhầm | ✅ |
-| F5.2-1 | Push hiện khi app đóng | — | ⬜ cần project Firebase (PLAN P6.4) |
-| F5.2-2 | Email cho vượt 100% + tóm tắt tháng | Code + `EMAIL_PROVIDER=log` | ⬜ cần tài khoản Brevo (PLAN P6.6) |
+| F5.2-1 | Push hiện khi app đóng | MÁY: app chạy nền, thêm thông báo → `dispatch-notification` gửi FCM → hiện ở khay hệ thống (ảnh `20-push-thong-bao.png`) | ✅ |
+| F5.2-2 | Email cho vượt 100% + tóm tắt tháng | CLOUD: thông báo `budget_100` → `dispatch-notification` → Brevo → hộp thư thật (Delivered, 2026-10-21). Tóm tắt tháng dùng cùng đường gửi, chạy bằng `pg_cron` ngày 1 | ✅ (tóm tắt tháng chưa chờ tới ngày 1) |
 | F5.2-3 | Bật / tắt từng loại, từng kênh | MÁY (`10-cai-dat.png`); SQL `wants_notification` | 🟡 chưa bật / tắt thử |
 | F5.2-4 | Thành viên khác nhận thông báo giao dịch quỹ | RLS | ✅ |
 
@@ -190,7 +190,7 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | 3 | Thống kê tháng: cột, donut, so sánh tháng trước | ✅ MÁY |
 | 4 | Máy A tạo quỹ, mời máy B, B đóng góp, A thấy cập nhật | 🟡 RLS (2 người dùng); phiên fork đo trên máy ~2,5 s; chưa thử 2 máy trong phiên này |
 | 5 | "sữa, trứng, gạo" → so giá, gợi ý nơi mua | ✅ MÁY |
-| 6 | Ngân sách Ăn uống, vượt 80% → thông báo | ✅ RLS + danh sách thông báo trên máy; push chưa có |
+| 6 | Ngân sách Ăn uống, vượt 80% → thông báo | ✅ RLS + danh sách thông báo trên máy; push thật qua FCM (2026-10-21) |
 | 7 | "Nhận xét tháng này": tăng mạnh nhất, bất thường, dự báo | ✅ MÁY (AI giả) |
 
 ## Lỗi tìm thấy khi kiểm thử và đã sửa
@@ -206,4 +206,7 @@ Trên điện thoại (Redmi Note 8, APK trỏ project thật, tài khoản `dem
 | AI trả JSON hỏng → 502 thay vì 422 | Rà soát code | `AiError` có `retryable`; test DENO |
 | Xoá tài khoản bị chặn vì khoá ngoại | Seed lại dữ liệu demo | `created_by` → null khi xoá tài khoản; test RLS |
 | Android 8.0: nút điều hướng trắng trên nền sáng, gần như không thấy (`windowLightNavigationBar` cần API 27) | Android Lint `NewApi` | Theme tách `values-v27`; API 26 dùng nền đen |
+| Điền khoá Brevo nhưng không có email nào được gửi | CLOUD | `.env.production` sinh từ `.env.example` có `EMAIL_PROVIDER=log`; script deploy giờ đặt `brevo` và cảnh báo khi còn `log` |
+| Push do hệ thống tự hiện (app chạy nền) có icon ô vuông xám | MÁY | `default_notification_icon` / `default_notification_color` trong manifest |
+| Token FCM trong DB không nhận được tin sau khi đổi `google-services.json` | MÁY (FCM trả 200 nhưng máy không nhận) | Cài lại APK để app lấy token mới; ghi vào README |
 | Chế độ tối: nút "Thêm giao dịch" trên hero thành viên đen, chip "so kỳ trước" nền sáng chữ mờ | MÁY (MIUI ép tối app) | `android:forceDarkAllowed=false` trong `values-v29` (app có bản tối riêng) |

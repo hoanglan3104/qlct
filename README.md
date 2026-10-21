@@ -99,7 +99,9 @@ APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Bản release (`./gra
 **Push notification (không bắt buộc):** tạo project Firebase, thêm app Android `vn.linhdo.qlct`, tải
 `google-services.json` vào `app/` (đã có trong `.gitignore`). Không có file này app vẫn chạy, thông báo vẫn xem được
 trong app, chỉ không có push. Phía server: tải service account JSON của project Firebase, đặt nguyên nội dung (một dòng)
-vào `FIREBASE_SERVICE_ACCOUNT` trong `supabase/functions/.env`.
+vào `FIREBASE_SERVICE_ACCOUNT` trong `supabase/functions/.env`. Tạo project ở tài khoản Google **không thuộc tổ chức** (Google Workspace / Cloud organization):
+tổ chức thường bật chính sách cấm tạo khoá service account. Đổi `google-services.json` thì cài lại APK để app lấy token
+FCM mới.
 
 ## Kiểm thử
 
@@ -156,7 +158,8 @@ Supabase local). Phần **bạn phải tự làm** là tài khoản và key:
 
 3. Điền `OPENAI_API_KEY`, `OPENAI_MODEL_VISION`, `OPENAI_MODEL_TEXT` vào file đó (dùng endpoint khác OpenAI thì thêm
    `OPENAI_BASE_URL`, phải truy cập được từ Internet vì Edge Function chạy trên cloud). Tuỳ chọn: `FIREBASE_SERVICE_ACCOUNT` (push) và `EMAIL_PROVIDER=brevo` +
-   `BREVO_API_KEY`, `EMAIL_FROM` (email). Để trống thì push tắt, email chỉ ghi log.
+   `BREVO_API_KEY`, `EMAIL_FROM` (email; địa chỉ người gửi phải xác minh trên Brevo, tạo API key cần xác minh số điện thoại,
+   chỉ cần quyền Transactional email). Để trống thì push tắt, không gửi email.
 4. Chạy lại, thêm `--app` để ghi URL + anon key của project vào `local.properties` (giá trị local cũ được giữ lại
    dạng comment), rồi build lại app:
 

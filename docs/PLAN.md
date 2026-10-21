@@ -11,12 +11,12 @@ kiểm thử. Glossary dùng chung nằm ở đầu [`REQUIREMENTS.md`](REQUIREM
 
 ## Trạng thái (2026-10-20)
 
-**87/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
-42 unit test Android, 27 unit test Edge Function, 62 kiểm tra phân quyền database, 27 kiểm tra tích hợp
+**89/95 task đã xong.** Code app + backend đã đủ phạm vi Must / Should / Could. Kiểm thử tự động đều đạt:
+51 unit test Android, 29 unit test Edge Function, 68 kiểm tra phân quyền database, 34 kiểm tra tích hợp
 Edge Function — xem [`TEST-CASES.md`](TEST-CASES.md).
 
 Việc còn lại **cần người làm** (không làm được bằng code trong repo): ảnh hóa đơn thật + chạy spike (P0.3,
-P0.4, P3.11), Firebase / Brevo (P6.4, P6.6), kiểm tra trên nhiều máy và push / email thật (P9.2, P9.3), tag bản
+P0.4, P3.11), kiểm tra trên nhiều máy (P9.2, P9.3), tag bản
 nộp (P9.6). Backend đã chạy trên Supabase thật (P1.1, P9.4).
 Task chưa xong có dòng "↳" ghi rõ còn thiếu gì.
 
@@ -305,14 +305,18 @@ Backend:
 - [x] **P6.2** [BE] `evaluate_budget()` trong trigger `tx_evaluate_alerts`: ngưỡng 80% / 100%, mỗi ngưỡng
   một lần mỗi tháng (F5.1a AC2).
 - [x] **P6.3** [BE] Trigger `tx_notify_members` cho quỹ chung (F5.2 AC4).
-- [ ] **P6.4** [BE] Tạo project Firebase chỉ để dùng FCM; service account vào Supabase secrets.
-  ↳ **Cần người làm:** tạo project Firebase, tải `google-services.json` và service account. Không có thì app vẫn chạy, chỉ tắt push.
+- [x] **P6.4** [BE] Tạo project Firebase chỉ để dùng FCM; service account vào Supabase secrets.
+  ↳ 2026-10-21: project Firebase `qlct-4d3f4` (Spark, tắt Analytics / Gemini), app Android `vn.linhdo.qlct`; service account vào
+  secret `FIREBASE_SERVICE_ACCOUNT`. Push thật lên Redmi khi app chạy nền (`dispatch-notification` → FCM HTTP v1), ảnh
+  `screenshots/20-push-thong-bao.png`. Thêm icon / màu mặc định cho push hệ thống tự hiện.
 - [x] **P6.5** [BE] Edge Function `dispatch-notification` + database webhook: gửi FCM HTTP v1, gửi email
   theo `notify_prefs`, xoá token hỏng (DESIGN Mục 7).
   ↳ Gọi qua trigger `notification_dispatch` + `pg_net` thay cho Database Webhook (DESIGN D9).
-- [ ] **P6.6** [BE] Chọn dịch vụ email có free tier; Edge Function `monthly-digest` chạy ngày 1 hằng
+- [x] **P6.6** [BE] Chọn dịch vụ email có free tier; Edge Function `monthly-digest` chạy ngày 1 hằng
   tháng.
-  ↳ Đã chọn Brevo, code gửi email xong; tóm tắt tháng là SQL `generate_monthly_digest()` + `pg_cron`. **Cần người làm:** tạo tài khoản Brevo, đặt `BREVO_API_KEY`, `EMAIL_FROM`.
+  ↳ Brevo (free 300 email / ngày); tóm tắt tháng là SQL `generate_monthly_digest()` + `pg_cron`. 2026-10-21: API key giới hạn
+  quyền Transactional email, người gửi đã xác minh; email "vượt ngân sách" qua `dispatch-notification` tới hộp thư thật
+  (nhật ký Brevo: Delivered). Gửi từ địa chỉ Gmail nên Brevo đổi người gửi hiển thị sang `…@brevosend.com` (DMARC).
 
 App:
 
@@ -380,7 +384,7 @@ App:
 - [x] **P9.1** [DOC] Bảng test case sinh từ toàn bộ Acceptance Criteria + 7 kịch bản demo (Mục 6).
   ↳ [`TEST-CASES.md`](TEST-CASES.md).
 - [ ] **P9.2** [OPS] Chạy hết test case trên máy thật; ghi kết quả; sửa bug.
-  ↳ Đã chạy phần lớn kịch bản trên Redmi Note 8 (xem TEST-CASES). **Còn:** chụp hóa đơn thật, push FCM, email, 2 máy cùng quỹ.
+  ↳ Đã chạy phần lớn kịch bản trên Redmi Note 8 (xem TEST-CASES). Push FCM (P6.4) và email Brevo (P6.6) thật đã chạy. **Còn:** chụp hóa đơn thật, 2 máy cùng quỹ.
 - [ ] **P9.3** [OPS] Kiểm NFR: API 26 và bản mới nhất (NFR-1), thời gian mở app (NFR-2), 2.000 giao dịch
   (NFR-3), tìm key trong APK và git history (NFR-5), tắt mạng ở từng màn (NFR-7), font scale 1.3
   (NFR-8), dark mode (NFR-9).
