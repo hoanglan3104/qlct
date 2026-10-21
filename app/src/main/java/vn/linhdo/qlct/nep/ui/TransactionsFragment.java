@@ -63,6 +63,7 @@ public class TransactionsFragment extends Fragment {
         filterRail = view.findViewById(R.id.filterRail);
         listView = view.findViewById(R.id.txList);
         emptyView = view.findViewById(R.id.txEmpty);
+        addDeletedLink();
 
         view.findViewById(R.id.openAddFromTx).setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
@@ -257,5 +258,24 @@ public class TransactionsFragment extends Fragment {
             });
             listView.addView(more, lp);
         }
+    }
+
+    /** Lối vào "Giao dịch đã xoá" dưới danh sách (cả khi danh sách rỗng). */
+    private void addDeletedLink() {
+        if (!(listView.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) listView.getParent();
+        TextView link = new TextView(requireContext());
+        link.setText(R.string.deleted_open);
+        link.setGravity(android.view.Gravity.CENTER);
+        link.setMinHeight(Ui.dp(requireContext(), 48));
+        link.setTextColor(ContextCompat.getColor(requireContext(), R.color.muted));
+        link.setTextSize(12.5f);
+        android.util.TypedValue ripple = new android.util.TypedValue();
+        requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
+        link.setBackgroundResource(ripple.resourceId);
+        link.setOnClickListener(v -> new DeletedSheet().show(getParentFragmentManager(), "deleted"));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(requireContext(), 8);
+        parent.addView(link, parent.indexOfChild(listView) + 1, lp);
     }
 }

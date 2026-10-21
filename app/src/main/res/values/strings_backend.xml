@@ -170,4 +170,15 @@
     <string name="toast_restored">Đã khôi phục giao dịch.</string>
 
     <string name="load_more">Xem thêm giao dịch</string>
+
+    <!-- Giao dịch đã xoá (F1.1 AC4, F3.4 AC2). -->
+    <string name="deleted_kicker">Thùng rác</string>
+    <string name="deleted_title">Giao dịch đã xoá</string>
+    <string name="deleted_loading">Đang tải…</string>
+    <string name="deleted_hint">Chạm một giao dịch để khôi phục. Lịch sử xoá vẫn được giữ.</string>
+    <string name="deleted_empty">Không có giao dịch nào đã xoá.</string>
+    <string name="deleted_restore_title">Khôi phục giao dịch?</string>
+    <string name="deleted_restore_body_fmt">%1$s · %2$s sẽ quay lại danh sách và được tính lại vào số dư.</string>
+    <string name="deleted_restore">Khôi phục</string>
+    <string name="deleted_open">Giao dịch đã xoá</string>
 </resources>

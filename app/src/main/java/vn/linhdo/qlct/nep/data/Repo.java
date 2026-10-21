@@ -834,6 +834,29 @@ public final class Repo {
         });
     }
 
+    /** Giao dịch đã xoá mềm của sổ đang xem (tối đa 100, mới xoá trước theo ngày giao dịch). */
+    public void loadDeleted(Consumer<List<Transaction>> onLoaded) {
+        Ledger target = ledger;
+        if (target == null) {
+            onLoaded.accept(new ArrayList<>());
+            return;
+        }
+        Map<String, Category> byId = new HashMap<>();
+        for (Category c : categories) byId.put(c.id, c);
+        deps.executors().io(() -> {
+            List<Transaction> out = new ArrayList<>();
+            try {
+                TransactionRepository.Filter f = new TransactionRepository.Filter();
+                f.deletedOnly = true;
+                f.limit = 100;
+                for (vn.linhdo.qlct.data.model.Transaction t : deps.transactions().list(target.id, f)) out.add(toUi(t, byId));
+            } catch (ApiException e) {
+                main.post(() -> reportError(e.getMessage()));
+            }
+            main.post(() -> onLoaded.accept(out));
+        });
+    }
+
     public boolean hasMoreTransactions() {
         return moreOnServer;
     }
