@@ -100,27 +100,28 @@ README mục "Cấu trúc repo"; DESIGN 3.2 (package app), DESIGN Mục 8 (repo)
 
 ### 4.2 Giao diện
 
-Giao diện "Nếp" (DESIGN D15): 5 tab Tổng quan · Giao dịch · Nếp AI · Quỹ chung · Báo cáo; Ngân sách, Thông báo,
-Cài đặt và Đi chợ mở từ trang Tài khoản (chạm lời chào "Chào …"). Ảnh chụp trên Redmi Note 8 (Android 11),
-chế độ sáng, cỡ chữ mặc định, bộ màu Emerald, dữ liệu demo 3 tháng (tài khoản `demo.an`).
+Giao diện Nếp mới (DESIGN D16, [`NEW-DESIGN-PLAN.md`](NEW-DESIGN-PLAN.md)): 5 tab Tổng quan · Giao dịch · Nếp AI ·
+Quỹ chung · Báo cáo; chạm dòng nhỏ trên đầu để đổi sổ / quỹ, chạm lời chào để mở tài khoản. Ảnh chụp trên Redmi Note 8
+(Android 11), chế độ sáng, cỡ chữ mặc định, dữ liệu demo trên Supabase thật (tài khoản `demo.an`), 21/10/2026.
 
 | Màn hình | Ảnh |
 |---|---|
-| Đăng nhập (giao diện trước đợt Nếp) | ![](screenshots/00-dang-nhap.png) |
-| Tổng quan: số dư, ngân sách + hạn mức an toàn hôm nay, ghi chép nhanh, cơ cấu chi, "Nếp nhận thấy" | ![](screenshots/01-tong-quan.png) ![](screenshots/01b-tong-quan-duoi.png) |
-| Giao dịch (sổ cá nhân) | ![](screenshots/02-giao-dich-ca-nhan.png) |
-| Báo cáo: dòng tiền, cơ cấu danh mục | ![](screenshots/03-thong-ke.png) |
-| Nếp AI: nhận xét tháng, nhịp 7 ngày, cần chú ý, gợi ý ngân sách, khoản bất thường | ![](screenshots/04-phan-tich.png) ![](screenshots/05-phan-tich-du-bao.png) ![](screenshots/06-phan-tich-thoi-quen.png) |
-| Tài khoản | ![](screenshots/07-khac.png) |
+| Đăng nhập (giao diện cũ, chưa chụp lại) | ![](screenshots/00-dang-nhap.png) |
+| Tổng quan: số dư, thu / chi tháng, ngân sách + hạn mức an toàn hôm nay, ghi chép nhanh, cơ cấu chi, "Nếp nhận thấy" | ![](screenshots/01-tong-quan.png) ![](screenshots/01b-tong-quan-duoi.png) |
+| Giao dịch: tổng hợp, tìm kiếm, lọc danh mục, nhóm theo ngày | ![](screenshots/02-giao-dich-ca-nhan.png) |
+| Thêm giao dịch: nhập tay, đọc hoá đơn bằng AI | ![](screenshots/17-them-giao-dich.png) ![](screenshots/17b-hoa-don.png) |
+| Chi tiết + lịch sử sửa | ![](screenshots/15-chi-tiet-lich-su.png) |
+| Báo cáo: dòng tiền theo kỳ, cơ cấu danh mục, 6 tháng, dự báo 3 tháng | ![](screenshots/03-thong-ke.png) ![](screenshots/03b-bao-cao-du-bao.png) |
+| Nếp AI: dự báo, nhịp 7 ngày, cần chú ý, gợi ý ngân sách, hỏi nhanh | ![](screenshots/04-phan-tich.png) ![](screenshots/05-phan-tich-du-bao.png) ![](screenshots/06-phan-tich-thoi-quen.png) |
+| Tối ưu đi chợ: giá tốt nhất, phương án, lộ trình | ![](screenshots/11-lo-trinh.png) ![](screenshots/12-lo-trinh-ket-qua.png) |
+| Quỹ chung: số dư, mục tiêu, thành viên, quyền, hoạt động; đóng góp | ![](screenshots/13-quy-chung.png) ![](screenshots/13b-quy-chung-quyen.png) ![](screenshots/14-dong-gop.png) |
+| Duyệt chi (F3.5): khoản chờ chủ quỹ duyệt | ![](screenshots/19-duyet-chi.png) |
 | Ngân sách | ![](screenshots/08-ngan-sach.png) |
-| Thông báo, Cài đặt | ![](screenshots/09-thong-bao.png) ![](screenshots/10-cai-dat.png) |
-| So sánh giá & lộ trình (thanh ưu tiên tiền ↔ thời gian) | ![](screenshots/11-lo-trinh.png) ![](screenshots/12-lo-trinh-ket-qua.png) |
-| Quỹ chung: mục tiêu tháng, % góp của thành viên; giao dịch quỹ | ![](screenshots/13-quy-chung.png) ![](screenshots/14-giao-dich-quy.png) |
-| Chi tiết + lịch sử sửa, giao dịch đã xoá | ![](screenshots/15-chi-tiet-lich-su.png) ![](screenshots/16-giao-dich-da-xoa.png) |
-| Chọn giao diện; bộ Indigo & Mint và Sage | ![](screenshots/17-chon-giao-dien.png) ![](screenshots/18-giao-dien-indigo.png) ![](screenshots/19-giao-dien-sage.png) |
+| Thông báo + cách nhận; push trên thanh thông báo | ![](screenshots/09-thong-bao.png) ![](screenshots/10-cai-dat.png) ![](screenshots/20-push-thong-bao.png) |
+| Tài khoản, chọn sổ / quỹ | ![](screenshots/07-khac.png) ![](screenshots/16-chon-so.png) |
+| Chế độ tối (NFR-9) | ![](screenshots/18-che-do-toi.png) |
 
-Cả 3 bộ màu có bản sáng và tối, theo chế độ của máy (NFR-9). Chữ dùng Plus Jakarta Sans, số tiền dùng Outfit
-(Outfit thiếu dấu tiếng Việt nên không dùng cho chữ, DESIGN D15).
+Chữ dùng IBM Plex Sans (đủ dấu tiếng Việt và "₫"), tiêu đề Lora; bảng màu xanh rừng / jade, có bản tối.
 
 **[BỔ SUNG:]** ảnh màn quét hóa đơn và màn xác nhận khi đã có ảnh hóa đơn thật + key OpenAI.
 

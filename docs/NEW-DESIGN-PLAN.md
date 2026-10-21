@@ -127,6 +127,6 @@ dữ liệu mẫu bằng Supabase thật; thêm phần backend giao diện mới
 - [ ] **N5.2** Kiểm trên Redmi: sáng / tối, cỡ chữ lớn, push, email, 2 tài khoản cùng quỹ (duyệt chi).
   ↳ Đã kiểm: sáng, tối (ép trong bản build thử), duyệt chi (Bình giả lập bằng service role), push của thông báo chờ duyệt. Còn: tối theo cài đặt máy, cỡ chữ lớn, 2 máy thật.
 - [ ] **N5.3** Cập nhật DESIGN (D16), REQUIREMENTS (duyệt chi, tóm tắt tuần), TEST-CASES, BAO-CAO, README, ảnh chụp, slide.
-  ↳ Xong: DESIGN D16, REQUIREMENTS F3.5 + F5.2 AC5–AC6, TEST-CASES. Còn: README, BAO-CAO, chụp lại `docs/screenshots/`, slide.
+  ↳ Xong: DESIGN D16, REQUIREMENTS F3.5 + F5.2 AC5–AC6, TEST-CASES, README, chụp lại `docs/screenshots/` (giao diện mới, sáng, cỡ chữ mặc định) và bảng ảnh BAO-CAO 4.2. Còn: ảnh đăng nhập mới (phải đăng xuất), slide (đợi merge vào main), màn "Giao dịch đã xoá" (thiết kế mới không có; hiện khôi phục qua Hoàn tác).
 
 **Xong khi:** giao diện mới chạy với dữ liệu thật trên Supabase cloud, mọi test đạt, tài liệu khớp.
