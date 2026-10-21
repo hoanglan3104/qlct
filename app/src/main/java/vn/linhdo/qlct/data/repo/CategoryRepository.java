@@ -52,6 +52,9 @@ public class CategoryRepository {
         List<Category> list = supabase.select("categories",
                 Query.of().select("*").or("(ledger_id.is.null,ledger_id.eq." + ledgerId + ")").order("sort_order.asc,name.asc"),
                 Category.class);
+        for (Category c : list) {
+            c.name = vn.linhdo.qlct.nep.util.TextFixer.fixCategory(c.name, c.icon);
+        }
         cache.put(ledgerId, list);
         return list;
     }

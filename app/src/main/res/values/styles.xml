@@ -42,7 +42,45 @@
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
-    <style name="Theme.Nep.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog" />
+    <style name="Theme.Nep.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="android:dialogCornerRadius">24dp</item>
+        <item name="shapeAppearanceOverlay">@style/Shape.Nep.Dialog</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/TextAppearance.Nep.DialogTitle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/TextAppearance.Nep.DialogBody</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Nep.DialogButton.Positive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Nep.DialogButton.Negative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Nep.DialogButton.Negative</item>
+    </style>
+
+    <style name="Shape.Nep.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="TextAppearance.Nep.DialogTitle" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="TextAppearance.Nep.DialogBody" parent="MaterialAlertDialog.MaterialComponents.Body.Text">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+
+    <style name="Widget.Nep.DialogButton.Positive" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/gold</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_semibold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Nep.DialogButton.Negative" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_medium</item>
+        <item name="android:textSize">14sp</item>
+    </style>
 
     <!-- Typography -->
     <style name="TextAppearance.Nep.Kicker" parent="TextAppearance.MaterialComponents.Caption">
@@ -70,14 +108,14 @@
     <style name="TextAppearance.Nep.SectionTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
         <item name="android:textSize">19sp</item>
         <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">@font/lora</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_bold</item>
         <item name="android:letterSpacing">-0.02</item>
         <item name="android:lineSpacingMultiplier">1.25</item>
     </style>
 
     <style name="TextAppearance.Nep.Display" parent="TextAppearance.MaterialComponents.Headline5">
         <item name="android:textColor">@color/ink</item>
-        <item name="android:fontFamily">@font/lora</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_bold</item>
         <item name="android:letterSpacing">-0.03</item>
         <item name="android:lineSpacingMultiplier">1.2</item>
     </style>
@@ -125,8 +163,8 @@
         <item name="android:layout_width">44dp</item>
         <item name="android:layout_height">44dp</item>
         <item name="android:background">@drawable/bg_icon_button</item>
-        <item name="android:padding">12dp</item>
-        <item name="android:scaleType">fitCenter</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">centerInside</item>
         <item name="android:tint">@color/ink_2</item>
     </style>
 

@@ -73,7 +73,7 @@ public class TransactionDetailSheet extends BottomSheetDialogFragment {
         icon.setImageResource(info.iconRes);
         icon.setColorFilter(ContextCompat.getColor(requireContext(), info.colorRes));
         ((TextView) view.findViewById(R.id.detailMerchant)).setText(transaction.merchant);
-        boolean incoming = transaction.isIncome() || transaction.isContribution();
+        boolean incoming = transaction.isIncome();
         amount.setText((incoming ? "+" : "−") + Money.format(transaction.amount));
         amount.setTextColor(ContextCompat.getColor(requireContext(), incoming ? R.color.jade : R.color.ink));
 

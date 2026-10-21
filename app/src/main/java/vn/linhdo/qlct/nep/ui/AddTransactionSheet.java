@@ -31,6 +31,7 @@ import vn.linhdo.qlct.nep.data.Transaction;
 import vn.linhdo.qlct.nep.util.Dates;
 import vn.linhdo.qlct.nep.util.Money;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -91,8 +92,24 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
     private Spinner productCategory;
     private TextView productDate;
 
-    private ActivityResultLauncher<String> receiptPicker;
-    private ActivityResultLauncher<String> productPicker;
+    private Uri pendingReceiptCameraUri;
+    private Uri pendingProductCameraUri;
+    private final ActivityResultLauncher<String> receiptPicker =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::showPickedReceipt);
+    private final ActivityResultLauncher<String> productPicker =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::showPickedProduct);
+    private final ActivityResultLauncher<Uri> receiptCameraLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (Boolean.TRUE.equals(success) && pendingReceiptCameraUri != null) {
+                    showPickedReceipt(pendingReceiptCameraUri);
+                }
+            });
+    private final ActivityResultLauncher<Uri> productCameraLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (Boolean.TRUE.equals(success) && pendingProductCameraUri != null) {
+                    showPickedProduct(pendingProductCameraUri);
+                }
+            });
 
     private String activeTab = "manual";
     private String manualType = "expense";
@@ -106,6 +123,11 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
     /** Kết quả AI đọc gần nhất: ảnh đã tải lên + món hàng, gắn vào giao dịch khi lưu. */
     private String scannedAttachmentId;
     private final java.util.List<vn.linhdo.qlct.data.model.TransactionItem> scannedItems = new java.util.ArrayList<>();
+
+    private vn.linhdo.qlct.data.model.Ledger targetLedger;
+    private View destinationWrap;
+    private TextView destinationName;
+    private ImageView destinationIcon;
 
     public AddTransactionSheet() {
         super(R.layout.sheet_add_transaction);
@@ -179,8 +201,7 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
         productCategory = view.findViewById(R.id.productCategory);
         productDate = view.findViewById(R.id.productDate);
 
-        receiptPicker = registerForActivityResult(new ActivityResultContracts.GetContent(), this::showPickedReceipt);
-        productPicker = registerForActivityResult(new ActivityResultContracts.GetContent(), this::showPickedProduct);
+
 
         view.findViewById(R.id.addClose).setOnClickListener(v -> dismiss());
         tabManual.setOnClickListener(v -> selectTab("manual"));
@@ -201,10 +222,22 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
         view.findViewById(R.id.ocrSave).setOnClickListener(v -> saveOcr());
         view.findViewById(R.id.productSave).setOnClickListener(v -> saveProduct());
 
+        View receiptCameraBtn = view.findViewById(R.id.receiptCameraBtn);
+        if (receiptCameraBtn != null) {
+            receiptCameraBtn.setOnClickListener(v -> takeReceiptPhoto());
+        }
+        View productCameraBtn = view.findViewById(R.id.productCameraBtn);
+        if (productCameraBtn != null) {
+            productCameraBtn.setOnClickListener(v -> takeProductPhoto());
+        }
+
         view.findViewById(R.id.receiptPick).setOnClickListener(v -> receiptPicker.launch("image/*"));
-        view.findViewById(R.id.replaceReceipt).setOnClickListener(v -> receiptPicker.launch("image/*"));
+        view.findViewById(R.id.replaceReceipt).setOnClickListener(v -> showImageSourceDialog(true));
+        receiptUploadZone.setOnClickListener(v -> showImageSourceDialog(true));
+
         view.findViewById(R.id.productPick).setOnClickListener(v -> productPicker.launch("image/*"));
-        view.findViewById(R.id.replaceProduct).setOnClickListener(v -> productPicker.launch("image/*"));
+        view.findViewById(R.id.replaceProduct).setOnClickListener(v -> showImageSourceDialog(false));
+        productUploadZone.setOnClickListener(v -> showImageSourceDialog(false));
 
         // Bản thật không có hoá đơn mẫu: chỉ đọc ảnh người dùng chọn.
         view.findViewById(R.id.useSampleReceipt).setVisibility(View.GONE);
@@ -212,8 +245,83 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
         startOcr.setOnClickListener(v -> runOcr());
 
         setManualType("expense");
+        destinationWrap = view.findViewById(R.id.addDestinationWrap);
+        destinationName = view.findViewById(R.id.addDestinationName);
+        destinationIcon = view.findViewById(R.id.addDestinationIcon);
+        targetLedger = repo().personalLedger();
+        updateDestinationUi();
+        if (destinationWrap != null) {
+            destinationWrap.setOnClickListener(v -> showDestinationPicker());
+        }
+
         String requested = getArguments() == null ? "manual" : getArguments().getString(ARG_TAB, "manual");
         selectTab(requested);
+    }
+
+    private void showDestinationPicker() {
+        List<vn.linhdo.qlct.data.model.Ledger> options = new ArrayList<>();
+        vn.linhdo.qlct.data.model.Ledger personal = repo().personalLedger();
+        if (personal != null) options.add(personal);
+        options.addAll(repo().sharedFunds());
+        if (options.isEmpty() || getContext() == null) return;
+
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_custom_list, null);
+        TextView titleView = dialogView.findViewById(R.id.dialogTitle);
+        TextView subtitleView = dialogView.findViewById(R.id.dialogSubtitle);
+        LinearLayout itemsContainer = dialogView.findViewById(R.id.dialogItems);
+
+        titleView.setText("Nguồn tiền chi trả");
+        subtitleView.setText("Chọn ví cá nhân hoặc quỹ để thanh toán khoản này");
+
+        androidx.appcompat.app.AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        for (vn.linhdo.qlct.data.model.Ledger l : options) {
+            View row = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ImageView icon = row.findViewById(R.id.optionIcon);
+            TextView title = row.findViewById(R.id.optionTitle);
+            TextView subtitle = row.findViewById(R.id.optionSubtitle);
+            ImageView check = row.findViewById(R.id.optionCheck);
+
+            boolean isPersonal = !l.isShared();
+            boolean isCurrent = targetLedger != null && targetLedger.id.equals(l.id);
+
+            icon.setImageResource(isPersonal ? R.drawable.ic_wallet : R.drawable.ic_users);
+            title.setText(isPersonal ? "Ví cá nhân" : ("Quỹ " + l.name));
+            subtitle.setText(isPersonal ? "Trừ vào số dư cá nhân của bạn" : ("Trừ vào số dư quỹ · " + (l.isOwner() ? "Chủ quỹ" : "Thành viên")));
+            check.setVisibility(isCurrent ? View.VISIBLE : View.GONE);
+            row.setBackgroundResource(isCurrent ? R.drawable.bg_card_selected : R.drawable.bg_card);
+
+            row.setOnClickListener(v -> {
+                targetLedger = l;
+                updateDestinationUi();
+                dialog.dismiss();
+            });
+            itemsContainer.addView(row);
+        }
+
+        dialog.show();
+    }
+
+    private void updateDestinationUi() {
+        if (destinationName == null) return;
+        if (targetLedger == null || !targetLedger.isShared()) {
+            destinationName.setText("Ví cá nhân");
+            if (destinationIcon != null) {
+                destinationIcon.setImageResource(R.drawable.ic_wallet);
+            }
+        } else {
+            destinationName.setText("Quỹ: " + targetLedger.name);
+            if (destinationIcon != null) {
+                destinationIcon.setImageResource(R.drawable.ic_users);
+            }
+        }
     }
 
     @Override
@@ -312,6 +420,63 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
         productHasPhoto = true;
     }
 
+    private Uri createTempImageUri() {
+        try {
+            File capturesDir = new File(requireContext().getCacheDir(), "captures");
+            if (!capturesDir.exists()) {
+                capturesDir.mkdirs();
+            }
+            File tempFile = File.createTempFile("capture_" + System.currentTimeMillis() + "_", ".jpg", capturesDir);
+            return androidx.core.content.FileProvider.getUriForFile(
+                    requireContext(),
+                    requireContext().getPackageName() + ".files",
+                    tempFile
+            );
+        } catch (Exception e) {
+            android.util.Log.e("AddTransactionSheet", "Cannot create temp image uri", e);
+            SheetUtil.toast(this, "Không thể khởi tạo camera");
+            return null;
+        }
+    }
+
+    private void takeReceiptPhoto() {
+        Uri uri = createTempImageUri();
+        if (uri != null) {
+            pendingReceiptCameraUri = uri;
+            receiptCameraLauncher.launch(uri);
+        }
+    }
+
+    private void takeProductPhoto() {
+        Uri uri = createTempImageUri();
+        if (uri != null) {
+            pendingProductCameraUri = uri;
+            productCameraLauncher.launch(uri);
+        }
+    }
+
+    private void showImageSourceDialog(boolean isReceipt) {
+        String[] options = {"Chụp ảnh bằng Camera", "Chọn ảnh từ thư viện"};
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setTitle(isReceipt ? "Chọn nguồn ảnh hóa đơn" : "Chọn nguồn ảnh sản phẩm")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        if (isReceipt) {
+                            takeReceiptPhoto();
+                        } else {
+                            takeProductPhoto();
+                        }
+                    } else {
+                        if (isReceipt) {
+                            receiptPicker.launch("image/*");
+                        } else {
+                            productPicker.launch("image/*");
+                        }
+                    }
+                })
+                .show();
+    }
+
     private boolean validateAmount(EditText input, TextView error, View shell) {
         long value = Money.parseAmount(input.getText().toString());
         if (value <= 0) {
@@ -346,7 +511,7 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
         Object selected = category.getSelectedItem();
         String categoryName = selected != null ? selected.toString()
                 : ("income".equals(manualType) ? repo().incomeCategories().get(0) : "Sinh hoạt");
-        repo().addTransaction(new Transaction(
+        repo().addTransaction(targetLedger, new Transaction(
                 "tx-" + System.currentTimeMillis(),
                 manualType,
                 value,
@@ -356,7 +521,7 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
                 Dates.nowTime(),
                 note.getText().toString().trim(),
                 "Thủ công"
-        ));
+        ), null, null);
         dismiss();
         SheetUtil.toast(this, getString("income".equals(manualType)
                 ? R.string.toast_added_income : R.string.toast_added_expense));
@@ -453,7 +618,7 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
             return;
         }
         Object selected = ocrCategory.getSelectedItem();
-        repo().addTransaction(new Transaction(
+        repo().addTransaction(targetLedger, new Transaction(
                 "tx-" + System.currentTimeMillis(),
                 "expense",
                 Money.parseAmount(ocrAmount.getText().toString()),
@@ -475,7 +640,7 @@ public class AddTransactionSheet extends BottomSheetDialogFragment {
             return;
         }
         Object selected = productCategory.getSelectedItem();
-        repo().addTransactionWithPhoto(new Transaction(
+        repo().addTransactionWithPhoto(targetLedger, new Transaction(
                 "tx-" + System.currentTimeMillis(),
                 "expense",
                 Money.parseAmount(productPrice.getText().toString()),

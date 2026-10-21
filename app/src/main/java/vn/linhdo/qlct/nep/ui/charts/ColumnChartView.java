@@ -63,43 +63,41 @@ public class ColumnChartView extends View {
             return;
         }
         boolean showValues = style == Style.MONTH;
-        float bottomLabels = getHeight() - dp(showValues ? 24 : 14);
-        float columnHeight = bottomLabels - dp(2);
+        float bottomMargin = dp(showValues ? 38 : 24);
+        float columnHeight = getHeight() - bottomMargin;
         float gap = dp(6);
         float columnWidth = (getWidth() - gap * (labels.length - 1)) / labels.length;
         float max = 1;
         for (long value : values) {
             max = Math.max(max, value);
         }
-        labelPaint.setTextSize(dp(10));
-        valuePaint.setTextSize(dp(9));
+        labelPaint.setTextSize(dp(11.5f));
+        valuePaint.setTextSize(dp(9.5f));
 
         for (int i = 0; i < labels.length; i++) {
             float left = i * (columnWidth + gap);
-            float trackWidth = Math.min(columnWidth, dp(style == Style.MONTH ? 28 : 30));
+            float trackWidth = Math.min(columnWidth, dp(style == Style.MONTH ? 28 : 28));
             float trackLeft = left + (columnWidth - trackWidth) / 2f;
-            float radius = dp(style == Style.MONTH ? 6 : 7);
-            rect.set(trackLeft, dp(2), trackLeft + trackWidth, columnHeight);
+            float radius = dp(6);
+            rect.set(trackLeft, dp(4), trackLeft + trackWidth, columnHeight);
             canvas.drawRoundRect(rect, radius, radius, trackPaint);
 
             long value = values[i];
-            float percent = value > 0 ? Math.max(0.07f, value / max) : 0.04f;
-            float barHeight = Math.max(dp(4), columnHeight * percent);
+            float percent = value > 0 ? Math.max(0.08f, value / max) : 0.04f;
+            float barHeight = Math.max(dp(5), (columnHeight - dp(4)) * percent);
             rect.set(trackLeft, columnHeight - barHeight, trackLeft + trackWidth, columnHeight);
             boolean active = i == highlight || (style == Style.RHYTHM && value > 0 && value == max);
             canvas.drawRoundRect(rect, radius, radius, active ? activeBarPaint : barPaint);
 
-            labelPaint.setColor(i == highlight && style == Style.MONTH
-                    ? ContextCompat.getColor(getContext(), R.color.jade_dark)
-                    : ContextCompat.getColor(getContext(), R.color.muted));
-            canvas.drawText(labels[i], left + columnWidth / 2f, getHeight() - dp(10), labelPaint);
+            boolean isActiveLabel = active || (i == highlight);
+            labelPaint.setColor(ContextCompat.getColor(getContext(), isActiveLabel ? R.color.ink : R.color.muted));
+            float labelY = showValues ? (getHeight() - dp(20)) : (getHeight() - dp(6));
+            canvas.drawText(labels[i], left + columnWidth / 2f, labelY, labelPaint);
 
             if (showValues) {
-                valuePaint.setColor(i == highlight
-                        ? ContextCompat.getColor(getContext(), R.color.jade_dark)
-                        : ContextCompat.getColor(getContext(), R.color.ink_2));
+                valuePaint.setColor(ContextCompat.getColor(getContext(), i == highlight ? R.color.gold : R.color.ink_2));
                 String text = String.format(Locale.getDefault(), "%.1f", value / 1_000_000d);
-                canvas.drawText(text, left + columnWidth / 2f, getHeight() - dp(1), valuePaint);
+                canvas.drawText(text, left + columnWidth / 2f, getHeight() - dp(5), valuePaint);
             }
         }
     }

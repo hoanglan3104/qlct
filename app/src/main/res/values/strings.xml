@@ -6,18 +6,18 @@
     <string name="kicker_home">Nếp · Thứ ba, 20/10</string>
     <string name="kicker_transactions">Nếp · Sổ chi tiêu</string>
     <string name="kicker_ai">Nếp · Trợ lý AI</string>
-    <string name="kicker_shared">Nếp · Quỹ chung</string>
+    <string name="kicker_shared">Nếp · Quản lý quỹ</string>
     <string name="kicker_reports">Nếp · Tổng kết</string>
     <string name="title_home">Chào Minh</string>
     <string name="title_transactions">Giao dịch</string>
     <string name="title_ai">Hiểu chi tiêu</string>
-    <string name="title_shared">Quỹ chung</string>
+    <string name="title_shared">Quản lý quỹ</string>
     <string name="title_reports">Báo cáo</string>
 
     <string name="tab_home">Tổng quan</string>
     <string name="tab_transactions">Giao dịch</string>
     <string name="tab_ai">Nếp AI</string>
-    <string name="tab_shared">Quỹ chung</string>
+    <string name="tab_shared">Quản lý quỹ</string>
     <string name="tab_reports">Báo cáo</string>
 
     <string name="cd_add_transaction">Thêm giao dịch</string>

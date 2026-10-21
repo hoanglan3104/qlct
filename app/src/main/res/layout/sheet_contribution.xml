@@ -39,7 +39,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:fontFamily="@font/lora"
+                android:fontFamily="@font/ibm_plex_sans_bold"
                 android:letterSpacing="-0.025"
                 android:text="@string/contribution_title"
                 android:textColor="@color/ink"
@@ -52,8 +52,8 @@
             android:layout_height="44dp"
             android:background="@drawable/bg_icon_button_small"
             android:contentDescription="@string/action_close"
-            android:padding="12dp"
-            android:scaleType="fitCenter"
+            android:padding="10dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_close"
             app:tint="@color/ink_2" />
     </LinearLayout>
@@ -78,7 +78,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/lora"
+            android:fontFamily="@font/ibm_plex_sans_bold"
             android:text="₫"
             android:textColor="@color/muted"
             android:textSize="20sp" />
@@ -90,7 +90,7 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:background="@null"
-            android:fontFamily="@font/lora"
+            android:fontFamily="@font/ibm_plex_sans_bold"
             android:importantForAutofill="no"
             android:inputType="number"
             android:maxLength="12"
@@ -209,3 +209,4 @@
         android:layout_marginTop="16dp"
         android:text="@string/contribution_confirm" />
 </LinearLayout>
+

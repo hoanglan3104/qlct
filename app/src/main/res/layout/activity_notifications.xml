@@ -24,8 +24,8 @@
             android:layout_height="44dp"
             android:background="@drawable/bg_icon_button_small"
             android:contentDescription="@string/cd_back"
-            android:padding="12dp"
-            android:scaleType="fitCenter"
+            android:padding="10dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_chevron_left"
             app:tint="@color/ink_2" />
 
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:fontFamily="@font/lora"
+                android:fontFamily="@font/ibm_plex_sans_bold"
                 android:letterSpacing="-0.02"
                 android:text="@string/notifications_title"
                 android:textColor="@color/ink"
@@ -399,3 +399,4 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>
+

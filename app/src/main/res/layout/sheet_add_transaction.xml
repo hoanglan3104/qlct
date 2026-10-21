@@ -39,7 +39,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:fontFamily="@font/lora"
+                android:fontFamily="@font/ibm_plex_sans_bold"
                 android:letterSpacing="-0.025"
                 android:text="@string/add_title"
                 android:textColor="@color/ink"
@@ -52,8 +52,8 @@
             android:layout_height="44dp"
             android:background="@drawable/bg_icon_button_small"
             android:contentDescription="@string/action_close"
-            android:padding="12dp"
-            android:scaleType="fitCenter"
+            android:padding="10dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_close"
             app:tint="@color/ink_2" />
     </LinearLayout>
@@ -103,6 +103,63 @@
             android:gravity="center"
             android:text="@string/add_tab_product"
             android:textColor="@color/muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/addDestinationWrap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:id="@+id/addDestinationIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_wallet"
+            app:tint="@color/gold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/ibm_plex_sans_semibold"
+                android:text="Nguồn tiền chi trả"
+                android:textColor="@color/muted"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/addDestinationName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/ibm_plex_sans_bold"
+                android:text="Ví cá nhân"
+                android:textColor="@color/ink"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/addDestinationChangeBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/ibm_plex_sans_semibold"
+            android:text="Đổi nguồn tiền ›"
+            android:textColor="@color/gold"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -180,7 +237,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/lora"
+                        android:fontFamily="@font/ibm_plex_sans_bold"
                         android:text="₫"
                         android:textColor="@color/muted"
                         android:textSize="20sp" />
@@ -192,7 +249,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:background="@null"
-                        android:fontFamily="@font/lora"
+                        android:fontFamily="@font/ibm_plex_sans_bold"
                         android:importantForAutofill="no"
                         android:inputType="number"
                         android:maxLength="12"
@@ -413,16 +470,46 @@
                         android:textColor="@color/muted"
                         android:textSize="11sp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/receiptPick"
-                        style="@style/Widget.Nep.Button.Secondary"
+                    <LinearLayout
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginTop="8dp"
-                        android:minHeight="40dp"
-                        android:text="@string/choose_photo"
-                        android:textSize="12.5sp"
-                        app:cornerRadius="12dp" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/receiptCameraBtn"
+                            style="@style/Widget.Nep.Button.Primary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minHeight="40dp"
+                            android:text="Chụp ảnh"
+                            android:textSize="12.5sp"
+                            app:cornerRadius="12dp"
+                            app:icon="@drawable/ic_camera"
+                            app:iconPadding="6dp"
+                            app:iconSize="16dp"
+                            app:iconTint="@color/white" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/receiptPick"
+                            style="@style/Widget.Nep.Button.Secondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="10dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minHeight="40dp"
+                            android:text="Chọn từ thư viện"
+                            android:textSize="12.5sp"
+                            app:cornerRadius="12dp"
+                            app:icon="@drawable/ic_scan"
+                            app:iconPadding="6dp"
+                            app:iconSize="16dp"
+                            app:iconTint="@color/ink" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/useSampleReceipt"
@@ -780,7 +867,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/lora"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
                             android:text="₫"
                             android:textColor="@color/muted"
                             android:textSize="20sp" />
@@ -792,7 +879,7 @@
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
                             android:background="@null"
-                            android:fontFamily="@font/lora"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
                             android:importantForAutofill="no"
                             android:inputType="number"
                             android:maxLength="12"
@@ -993,16 +1080,46 @@
                         android:textColor="@color/muted"
                         android:textSize="11sp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/productPick"
-                        style="@style/Widget.Nep.Button.Secondary"
+                    <LinearLayout
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginTop="8dp"
-                        android:minHeight="40dp"
-                        android:text="@string/product_pick"
-                        android:textSize="12.5sp"
-                        app:cornerRadius="12dp" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/productCameraBtn"
+                            style="@style/Widget.Nep.Button.Primary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minHeight="40dp"
+                            android:text="Chụp ảnh"
+                            android:textSize="12.5sp"
+                            app:cornerRadius="12dp"
+                            app:icon="@drawable/ic_camera"
+                            app:iconPadding="6dp"
+                            app:iconSize="16dp"
+                            app:iconTint="@color/white" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/productPick"
+                            style="@style/Widget.Nep.Button.Secondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="10dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minHeight="40dp"
+                            android:text="Chọn từ thư viện"
+                            android:textSize="12.5sp"
+                            app:cornerRadius="12dp"
+                            app:icon="@drawable/ic_scan"
+                            app:iconPadding="6dp"
+                            app:iconSize="16dp"
+                            app:iconTint="@color/ink" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
@@ -1090,7 +1207,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/lora"
+                        android:fontFamily="@font/ibm_plex_sans_bold"
                         android:text="₫"
                         android:textColor="@color/muted"
                         android:textSize="20sp" />
@@ -1102,7 +1219,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:background="@null"
-                        android:fontFamily="@font/lora"
+                        android:fontFamily="@font/ibm_plex_sans_bold"
                         android:importantForAutofill="no"
                         android:inputType="number"
                         android:maxLength="12"
@@ -1217,3 +1334,4 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>
+

@@ -5,11 +5,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -61,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView appbarKicker;
     private TextView appbarTitle;
     private View notifBadge;
+    private com.google.android.material.progressindicator.LinearProgressIndicator appProgressBar;
 
     private final int[] tabIds = {R.id.tab0, R.id.tab1, R.id.tab2, R.id.tab3, R.id.tab4};
     private final int[] tabIconIds = {R.id.tabIcon0, R.id.tabIcon1, R.id.tabIcon2, R.id.tabIcon3, R.id.tabIcon4};
@@ -120,6 +123,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         notifBadge = findViewById(R.id.notifBadge);
+        appProgressBar = findViewById(R.id.appProgressBar);
 
         applyInsets();
 
@@ -143,6 +147,7 @@ public class MainActivity extends AppCompatActivity {
         repo.setErrorSink(this::showToast);
         repo.addListener(badgeListener);
         updateBadge();
+        updateLoading();
         repo.refresh();
     }
 
@@ -156,6 +161,7 @@ public class MainActivity extends AppCompatActivity {
     private final Runnable badgeListener = () -> {
         updateBadge();
         updateAppbar();
+        updateLoading();
     };
 
     /** Thanh trên ở Tổng quan: ngày thật + lời chào theo tên người dùng; tab khác ghi sổ / quỹ đang xem. */
@@ -251,9 +257,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showTab(int index, boolean animate) {
+        boolean isReSelect = (currentTab == index && !restoring);
         currentTab = Math.max(0, Math.min(TAGS.length - 1, index));
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        if (animate) {
+        if (animate && !isReSelect) {
             transaction.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out);
         }
         for (int i = 0; i < TAGS.length; i++) {
@@ -273,6 +280,52 @@ public class MainActivity extends AppCompatActivity {
         transaction.commitAllowingStateLoss();
         getSupportFragmentManager().executePendingTransactions();
         updateChrome();
+
+        // Tự động về đầu trang khi chuyển tab hoặc bấm lại tab
+        Fragment active = getSupportFragmentManager().findFragmentByTag(TAGS[currentTab]);
+        if (active != null && active.getView() != null) {
+            View v = active.getView();
+            if (v instanceof androidx.core.widget.NestedScrollView) {
+                if (isReSelect) {
+                    ((androidx.core.widget.NestedScrollView) v).smoothScrollTo(0, 0);
+                } else {
+                    ((androidx.core.widget.NestedScrollView) v).scrollTo(0, 0);
+                }
+            } else if (v instanceof android.widget.ScrollView) {
+                if (isReSelect) {
+                    ((android.widget.ScrollView) v).smoothScrollTo(0, 0);
+                } else {
+                    ((android.widget.ScrollView) v).scrollTo(0, 0);
+                }
+            }
+        }
+    }
+
+    private final Runnable stopLoadingRunnable = this::stopLoading;
+
+    private void updateLoading() {
+        if (appProgressBar == null) return;
+        boolean isLoading = repo != null && repo.isRefreshing();
+        if (isLoading) {
+            if (appProgressBar.getVisibility() != View.VISIBLE) {
+                appProgressBar.setAlpha(0f);
+                appProgressBar.setVisibility(View.VISIBLE);
+                appProgressBar.animate().alpha(1f).setDuration(200).start();
+            }
+            handler.removeCallbacks(stopLoadingRunnable);
+            handler.postDelayed(stopLoadingRunnable, 1200);
+        } else {
+            handler.removeCallbacks(stopLoadingRunnable);
+            stopLoading();
+        }
+    }
+
+    private void stopLoading() {
+        if (appProgressBar != null && appProgressBar.getVisibility() == View.VISIBLE) {
+            appProgressBar.animate().alpha(0f).setDuration(250).withEndAction(() -> {
+                if (appProgressBar != null) appProgressBar.setVisibility(View.GONE);
+            }).start();
+        }
     }
 
     private Fragment createFragment(int index) {
@@ -343,24 +396,72 @@ public class MainActivity extends AppCompatActivity {
 
     /** Chọn sổ cá nhân / quỹ đang xem, hoặc tạo / tham gia quỹ (F3.1 AC4). */
     public void showLedgerPicker() {
+        if (isFinishing()) return;
         java.util.List<vn.linhdo.qlct.data.model.Ledger> list = new java.util.ArrayList<>(repo.ledgers);
-        java.util.List<String> labels = new java.util.ArrayList<>();
-        for (vn.linhdo.qlct.data.model.Ledger l : list) {
-            String suffix = !l.isShared() ? getString(R.string.ledger_personal_suffix)
-                    : l.isOwner() ? getString(R.string.ledger_owner_suffix) : getString(R.string.ledger_member_suffix);
-            boolean current = repo.ledger != null && repo.ledger.id.equals(l.id);
-            labels.add((current ? "✓ " : "    ") + l.name + " · " + suffix);
+
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_custom_list, null);
+        TextView titleView = dialogView.findViewById(R.id.dialogTitle);
+        TextView subtitleView = dialogView.findViewById(R.id.dialogSubtitle);
+        LinearLayout itemsContainer = dialogView.findViewById(R.id.dialogItems);
+
+        titleView.setText(R.string.ledger_picker_title);
+        subtitleView.setText("Chuyển đổi giữa sổ cá nhân và các quỹ chung");
+
+        androidx.appcompat.app.AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.Theme_Nep_Dialog)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
-        labels.add("＋ " + getString(R.string.fund_create));
-        labels.add("🔑 " + getString(R.string.fund_join));
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.Theme_Nep_Dialog)
-                .setTitle(R.string.ledger_picker_title)
-                .setItems(labels.toArray(new String[0]), (d, which) -> {
-                    if (which < list.size()) repo.selectLedger(list.get(which));
-                    else if (which == list.size()) showCreateFund();
-                    else showJoinFund();
-                })
-                .show();
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (vn.linhdo.qlct.data.model.Ledger l : list) {
+            View row = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ImageView icon = row.findViewById(R.id.optionIcon);
+            TextView title = row.findViewById(R.id.optionTitle);
+            TextView subtitle = row.findViewById(R.id.optionSubtitle);
+            ImageView check = row.findViewById(R.id.optionCheck);
+
+            boolean isCurrent = repo.ledger != null && repo.ledger.id.equals(l.id);
+            boolean isPersonal = !l.isShared();
+            icon.setImageResource(isPersonal ? R.drawable.ic_wallet : R.drawable.ic_users);
+            title.setText(l.name);
+            String sub = isPersonal ? "Ví chi tiêu cá nhân" : (l.isOwner() ? "Quỹ chung · Chủ quỹ" : "Quỹ chung · Thành viên");
+            subtitle.setText(sub);
+            check.setVisibility(isCurrent ? View.VISIBLE : View.GONE);
+            row.setBackgroundResource(isCurrent ? R.drawable.bg_card_selected : R.drawable.bg_card);
+
+            row.setOnClickListener(v -> {
+                repo.selectLedger(l);
+                dialog.dismiss();
+            });
+            itemsContainer.addView(row);
+        }
+
+        // Action: Tạo quỹ
+        View createRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+        ((ImageView) createRow.findViewById(R.id.optionIcon)).setImageResource(R.drawable.ic_plus);
+        ((TextView) createRow.findViewById(R.id.optionTitle)).setText(R.string.fund_create);
+        ((TextView) createRow.findViewById(R.id.optionSubtitle)).setText("Khởi tạo quỹ mới và mời thành viên");
+        createRow.setOnClickListener(v -> {
+            dialog.dismiss();
+            showCreateFund();
+        });
+        itemsContainer.addView(createRow);
+
+        // Action: Nhập mã mời
+        View joinRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+        ((ImageView) joinRow.findViewById(R.id.optionIcon)).setImageResource(R.drawable.ic_key);
+        ((TextView) joinRow.findViewById(R.id.optionTitle)).setText(R.string.fund_join);
+        ((TextView) joinRow.findViewById(R.id.optionSubtitle)).setText("Tham gia quỹ bằng mã mời 8 ký tự");
+        joinRow.setOnClickListener(v -> {
+            dialog.dismiss();
+            showJoinFund();
+        });
+        itemsContainer.addView(joinRow);
+
+        dialog.show();
     }
 
     public void showCreateFund() {

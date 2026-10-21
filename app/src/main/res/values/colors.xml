@@ -1,81 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#F2F5F3</color>
+    <!-- Nền và bề mặt: tông kem ấm ngà (warm ivory cream) siêu sang trọng -->
+    <color name="bg">#F8F6F0</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_2">#E9EFEC</color>
-    <color name="surface_3">#F7F9F8</color>
-    <color name="ink">#13211D</color>
-    <color name="ink_2">#43524D</color>
-    <color name="muted">#65736E</color>
-    <color name="line">#DDE5E1</color>
-    <color name="line_strong">#C9D4CF</color>
+    <color name="surface_2">#F2EDE3</color>
+    <color name="surface_3">#FAF7F2</color>
 
-    <color name="forest">#0B3029</color>
-    <color name="forest_2">#104138</color>
-    <color name="jade">#0E735E</color>
-    <color name="jade_dark">#0A5848</color>
-    <color name="jade_soft">#E3F1EC</color>
-    <color name="jade_mint">#B9EBDC</color>
-    <!-- Nền đặc có chữ trắng (nút chính, avatar, công tắc bật): giữ đậm ở cả bản tối. -->
-    <color name="jade_fill">#0E735E</color>
+    <!-- Chữ: mực đen ấm espresso đậm đà, dịu mắt, cao cấp -->
+    <color name="ink">#1F1A14</color>
+    <color name="ink_2">#4E4336</color>
+    <color name="muted">#7D7263</color>
+    <color name="line">#E9E2D5</color>
+    <color name="line_strong">#D8CEBD</color>
 
-    <color name="amber">#9B5D12</color>
-    <color name="amber_soft">#F7EDDE</color>
-    <color name="red">#A93E3E</color>
-    <color name="red_soft">#F7E7E7</color>
-    <color name="blue">#466B8B</color>
-    <color name="blue_soft">#E8EFF6</color>
+    <!-- Thẻ Hero: đồng đen ánh vàng ấm (Obsidian Dark Bronze) đẳng cấp -->
+    <color name="forest">#1E1812</color>
+    <color name="forest_2">#2A2219</color>
+
+    <!-- Tông Vàng Ấm (Warm Gold / Amber) chủ đạo: chuyên nghiệp, thịnh vượng -->
+    <color name="gold">#C58A24</color>
+    <color name="gold_soft">#FDF5E6</color>
+    <color name="jade">#C58A24</color>
+    <color name="jade_dark">#A67018</color>
+    <color name="jade_soft">#FDF5E6</color>
+    <color name="jade_mint">#FDE8C0</color>
+    <color name="jade_fill">#C58A24</color>
+
+    <!-- Điểm nhấn phụ trợ -->
+    <color name="amber">#C58A24</color>
+    <color name="amber_soft">#FDF5E6</color>
+    <color name="red">#C04B4B</color>
+    <color name="red_soft">#FDEEEE</color>
+    <color name="blue">#3F6E94</color>
+    <color name="blue_soft">#EBF2F8</color>
 
     <color name="white">#FFFFFF</color>
     <color name="white_54">#8AFFFFFF</color>
     <color name="white_32">#52FFFFFF</color>
     <color name="white_14">#24FFFFFF</color>
-    <color name="hero_label">#BCDDD3</color>
-    <color name="hero_stat_label">#AAD3C6</color>
-    <color name="hero_body">#C8E4DB</color>
-    <color name="jade_pill_text">#CFECE3</color>
-    <color name="sync_dot">#79D9BD</color>
-    <color name="shared_teaser_bg">#E9F3EF</color>
-    <color name="shared_teaser_line">#C7DFD5</color>
-    <color name="insight_border">#CFE3DA</color>
-    <color name="insight_body">#345A4E</color>
-    <color name="donut_track">#E7EEEA</color>
-    <color name="chart_grid">#E6EDE9</color>
-    <color name="chart_expense">#B9634E</color>
-    <color name="rhythm_bar">#8FC8B6</color>
-    <color name="month_bar">#A9C3B9</color>
-    <color name="route_teaser_border">#C9D9E6</color>
-    <color name="route_teaser_kicker">#4A6B86</color>
-    <color name="route_teaser_meta">#4F6C83</color>
-    <color name="receipt_paper">#FFFDF9</color>
-    <color name="receipt_ink">#2A342F</color>
-    <color name="scrim">#7A071813</color>
-    <color name="tab_selected_bg">#E3F1EC</color>
-    <color name="switch_track_off">#C7D2CD</color>
-    <color name="placeholder">#9AA7A2</color>
-    <color name="icon_badge_border">#F2F5F3</color>
-    <color name="unread_bg">#FBFDFC</color>
-    <color name="unread_border">#C8E0D6</color>
-    <color name="selected_route_bg">#F8FCFA</color>
 
-    <color name="cat_food">#0E735E</color>
-    <color name="cat_food_soft">#E3F1EC</color>
+    <!-- Chữ và nhãn trên nền Hero card vàng ấm -->
+    <color name="hero_label">#E4CEB0</color>
+    <color name="hero_stat_label">#D6BD9B</color>
+    <color name="hero_body">#EFE2D0</color>
+    <color name="jade_pill_text">#FFF0D6</color>
+    <color name="sync_dot">#F4CA6A</color>
+    <color name="shared_teaser_bg">#FAF3E7</color>
+    <color name="shared_teaser_line">#E8D6BD</color>
+    <color name="insight_border">#E6D5BD</color>
+    <color name="insight_body">#5C4418</color>
+    <color name="donut_track">#EFE9DD</color>
+    <color name="chart_grid">#ECE5D8</color>
+    <color name="chart_expense">#C06346</color>
+    <color name="rhythm_bar">#D8A54E</color>
+    <color name="month_bar">#C8B598</color>
+    <color name="route_teaser_border">#E2D7C5</color>
+    <color name="route_teaser_kicker">#7E6238</color>
+    <color name="route_teaser_meta">#7D6D56</color>
+    <color name="receipt_paper">#FFFDF9</color>
+    <color name="receipt_ink">#2A241D</color>
+    <color name="scrim">#7A1A140E</color>
+    <color name="tab_selected_bg">#FDF5E6</color>
+    <color name="switch_track_off">#D7CEC0</color>
+    <color name="placeholder">#A49989</color>
+    <color name="icon_badge_border">#F8F6F0</color>
+    <color name="unread_bg">#FCFAF6</color>
+    <color name="unread_border">#EADCC8</color>
+    <color name="selected_route_bg">#FDF9F2</color>
+
+    <color name="cat_food">#C58A24</color>
+    <color name="cat_food_soft">#FDF5E6</color>
     <color name="cat_shop">#466B8B</color>
     <color name="cat_shop_soft">#E8EFF6</color>
-    <color name="cat_transport">#946A20</color>
-    <color name="cat_transport_soft">#F6EDDC</color>
-    <color name="cat_house">#4F6770</color>
-    <color name="cat_house_soft">#E8EEF1</color>
-    <color name="cat_utilities">#496C5A</color>
-    <color name="cat_utilities_soft">#E8F0EB</color>
-    <color name="cat_health">#A94D4D</color>
-    <color name="cat_health_soft">#F7E7E7</color>
-    <color name="cat_fun">#7A6A2A</color>
-    <color name="cat_fun_soft">#F4F0DB</color>
-    <color name="cat_education">#456C82</color>
-    <color name="cat_education_soft">#E6EFF3</color>
-    <color name="cat_other">#65736E</color>
-    <color name="cat_other_soft">#EEF2F0</color>
+    <color name="cat_transport">#B87224</color>
+    <color name="cat_transport_soft">#FBF0E1</color>
+    <color name="cat_house">#5A6872</color>
+    <color name="cat_house_soft">#ECF0F3</color>
+    <color name="cat_utilities">#766C4C</color>
+    <color name="cat_utilities_soft">#F3F0E6</color>
+    <color name="cat_health">#B65252</color>
+    <color name="cat_health_soft">#FDEEEE</color>
+    <color name="cat_fun">#9C7722</color>
+    <color name="cat_fun_soft">#FAF2DF</color>
+    <color name="cat_education">#4A6E82</color>
+    <color name="cat_education_soft">#E9F1F5</color>
+    <color name="cat_other">#7A6F62</color>
+    <color name="cat_other_soft">#F2EEE8</color>
 
-    <color name="launcher_bg">#0B3029</color>
+    <color name="launcher_bg">#1E1812</color>
 </resources>

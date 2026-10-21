@@ -77,6 +77,7 @@ public class LedgerRepository {
 
         List<Ledger> visible = new ArrayList<>();
         for (Ledger l : list) {
+            l.name = vn.linhdo.qlct.nep.util.TextFixer.fixText(l.name);
             l.myRole = roles.get(l.id);
             if (l.myRole != null) visible.add(l);
         }

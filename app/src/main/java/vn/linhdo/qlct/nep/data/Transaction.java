@@ -15,14 +15,23 @@ public final class Transaction {
     public final String time;
     public final String note;
     public final String source;
+    public final String ledgerId;
+    public final String ledgerName;
+    public final boolean isShared;
 
     public Transaction(String id, String type, long amount, String merchant, String category,
                        String date, String time, String note, String source) {
-        this(id, type, amount, merchant, category, null, date, time, note, source);
+        this(id, type, amount, merchant, category, null, date, time, note, source, null, "Sổ cá nhân", false);
     }
 
     public Transaction(String id, String type, long amount, String merchant, String category, String icon,
                        String date, String time, String note, String source) {
+        this(id, type, amount, merchant, category, icon, date, time, note, source, null, "Sổ cá nhân", false);
+    }
+
+    public Transaction(String id, String type, long amount, String merchant, String category, String icon,
+                       String date, String time, String note, String source,
+                       String ledgerId, String ledgerName, boolean isShared) {
         this.id = id;
         this.icon = icon;
         this.type = type;
@@ -33,6 +42,9 @@ public final class Transaction {
         this.time = time;
         this.note = note;
         this.source = source;
+        this.ledgerId = ledgerId;
+        this.ledgerName = ledgerName;
+        this.isShared = isShared;
     }
 
     public boolean isIncome() {
@@ -40,7 +52,7 @@ public final class Transaction {
     }
 
     public boolean isExpense() {
-        return "expense".equals(type);
+        return "expense".equals(type) || "contribution".equals(type);
     }
 
     /** Đóng góp vào quỹ chung (không tính là thu hay chi của tháng). */

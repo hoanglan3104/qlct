@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -110,20 +111,23 @@ public class TransactionsFragment extends Fragment {
         repo.removeListener(refreshListener);
     }
 
+    public static final String FILTER_ALL = "all";
+    public static final String FILTER_PERSONAL = "ledger:personal";
+    public static final String FILTER_SHARED = "ledger:shared";
+
     private void refresh() {
         if (getView() == null) {
             return;
         }
-        spentView.setText(Money.format(repo.monthSpent()));
-        incomeView.setText(Money.format(repo.monthIncome()));
-        countView.setText(String.valueOf(repo.monthTransactions().size()));
         renderList();
     }
 
     private void buildFilterRail() {
         filterRail.removeAllViews();
         List<String> options = new ArrayList<>();
-        options.add("all");
+        options.add(FILTER_ALL);
+        options.add(FILTER_PERSONAL);
+        options.add(FILTER_SHARED);
         options.addAll(repo.expenseCategories());
         options.add("Thu nhập");
 
@@ -134,7 +138,25 @@ public class TransactionsFragment extends Fragment {
                     ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(requireContext(), 40));
             params.setMarginEnd(Ui.dp(requireContext(), 8));
             chip.setLayoutParams(params);
-            chip.setText("all".equals(option) ? getString(R.string.filter_all) : option);
+
+            String label;
+            if (FILTER_ALL.equals(option)) {
+                label = getString(R.string.filter_all);
+            } else if (FILTER_PERSONAL.equals(option)) {
+                label = "Sổ cá nhân";
+                chip.setIconResource(R.drawable.ic_wallet);
+                chip.setIconSize(Ui.dp(requireContext(), 14));
+                chip.setIconPadding(Ui.dp(requireContext(), 6));
+            } else if (FILTER_SHARED.equals(option)) {
+                label = "Quỹ chung";
+                chip.setIconResource(R.drawable.ic_users);
+                chip.setIconSize(Ui.dp(requireContext(), 14));
+                chip.setIconPadding(Ui.dp(requireContext(), 6));
+            } else {
+                label = option;
+            }
+
+            chip.setText(label);
             chip.setTextSize(12.5f);
             chip.setAllCaps(false);
             chip.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.ibm_plex_sans_semibold));
@@ -156,6 +178,11 @@ public class TransactionsFragment extends Fragment {
             applyChipState(chip, option.equals(activeFilter));
             filterRail.addView(chip);
         }
+
+        if (FILTER_ALL.equals(activeFilter) && filterRail.getParent() instanceof HorizontalScrollView) {
+            HorizontalScrollView scroll = (HorizontalScrollView) filterRail.getParent();
+            scroll.post(() -> scroll.fullScroll(View.FOCUS_LEFT));
+        }
     }
 
     private void applyChipState(MaterialButton chip, boolean selected) {
@@ -165,6 +192,7 @@ public class TransactionsFragment extends Fragment {
         int ink2 = ContextCompat.getColor(requireContext(), R.color.ink_2);
         chip.setBackgroundTintList(ColorStateList.valueOf(selected ? jadeInk : surface));
         chip.setTextColor(selected ? ContextCompat.getColor(requireContext(), R.color.white) : ink2);
+        chip.setIconTint(ColorStateList.valueOf(selected ? ContextCompat.getColor(requireContext(), R.color.white) : ink2));
         chip.setStrokeColor(ColorStateList.valueOf(selected ? jadeInk : lineStrong));
     }
 
@@ -173,8 +201,20 @@ public class TransactionsFragment extends Fragment {
             return;
         }
         List<Transaction> filtered = new ArrayList<>();
+        long currentFilterSpent = 0;
+        long currentFilterIncome = 0;
+        String curMonth = Dates.currentMonth();
+
         for (Transaction transaction : repo.sorted()) {
-            if (!"all".equals(activeFilter) && !transaction.category.equals(activeFilter)) {
+            if (FILTER_PERSONAL.equals(activeFilter)) {
+                if (transaction.isShared) {
+                    continue;
+                }
+            } else if (FILTER_SHARED.equals(activeFilter)) {
+                if (!transaction.isShared) {
+                    continue;
+                }
+            } else if (!FILTER_ALL.equals(activeFilter) && !transaction.category.equals(activeFilter)) {
                 continue;
             }
             if (!searchTerm.isEmpty()) {
@@ -185,7 +225,18 @@ public class TransactionsFragment extends Fragment {
                 }
             }
             filtered.add(transaction);
+            if (transaction.date != null && transaction.date.startsWith(curMonth)) {
+                if (transaction.isExpense()) {
+                    currentFilterSpent += transaction.amount;
+                } else if (transaction.isIncome()) {
+                    currentFilterIncome += transaction.amount;
+                }
+            }
         }
+
+        spentView.setText(Money.format(currentFilterSpent));
+        incomeView.setText(Money.format(currentFilterIncome));
+        countView.setText(String.valueOf(filtered.size()));
 
         listView.removeAllViews();
         emptyView.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);

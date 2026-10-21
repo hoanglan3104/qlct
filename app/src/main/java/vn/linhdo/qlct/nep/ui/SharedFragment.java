@@ -40,7 +40,13 @@ public class SharedFragment extends Fragment {
     private final Runnable refreshListener = this::refresh;
 
     private ViewGroup content;
+    private View btnSwitchFund;
     private TextView fundName;
+    private TextView fundCountHint;
+    private TextView myRoleBadge;
+    private View btnFundSettings;
+    private TextView totalFundsCount;
+    private LinearLayout fundsCarousel;
     private TextView balance;
     private TextView goal;
     private ProgressBar progress;
@@ -68,6 +74,10 @@ public class SharedFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         repo = Repo.get(requireContext());
         content = (ViewGroup) ((ViewGroup) view).getChildAt(0);
+        totalFundsCount = view.findViewById(R.id.sharedTotalFundsCount);
+        fundsCarousel = view.findViewById(R.id.sharedFundsCarousel);
+        myRoleBadge = view.findViewById(R.id.sharedMyRoleBadge);
+        btnFundSettings = view.findViewById(R.id.btnFundSettings);
         fundName = view.findViewById(R.id.sharedFundName);
         balance = view.findViewById(R.id.sharedBalance);
         goal = view.findViewById(R.id.sharedGoal);
@@ -85,6 +95,32 @@ public class SharedFragment extends Fragment {
         approvalSub = view.findViewById(R.id.sharedApprovalSub);
         notifySub = view.findViewById(R.id.sharedNotifySub);
         inviteSub = view.findViewById(R.id.sharedInviteSub);
+
+        btnSwitchFund = view.findViewById(R.id.btnSwitchFund);
+        fundCountHint = view.findViewById(R.id.sharedFundCountHint);
+        if (btnSwitchFund != null) {
+            btnSwitchFund.setOnClickListener(v -> showFundPicker());
+        }
+
+        View btnCreate = view.findViewById(R.id.btnQuickCreateFund);
+        if (btnCreate != null) {
+            btnCreate.setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).showCreateFund();
+                }
+            });
+        }
+        View btnJoin = view.findViewById(R.id.btnQuickJoinFund);
+        if (btnJoin != null) {
+            btnJoin.setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).showJoinFund();
+                }
+            });
+        }
+        if (btnFundSettings != null) {
+            btnFundSettings.setOnClickListener(v -> showFundSettings());
+        }
 
         view.findViewById(R.id.openContribution).setOnClickListener(v ->
                 new ContributionSheet().show(getParentFragmentManager(), "contribution"));
@@ -144,6 +180,26 @@ public class SharedFragment extends Fragment {
         List<MemberSummary> members = repo.members();
         List<String> names = repo.memberNames();
         fundName.setText(repo.fund.name);
+        List<vn.linhdo.qlct.data.model.Ledger> allFunds = repo.sharedFunds();
+        if (totalFundsCount != null) {
+            totalFundsCount.setText(allFunds.size() + " quỹ đang hoạt động");
+        }
+        bindFundsCarousel(allFunds);
+
+        if (myRoleBadge != null) {
+            boolean isOwner = repo.isFundOwner();
+            myRoleBadge.setText(isOwner ? "Chủ quỹ" : "Thành viên");
+            myRoleBadge.setTextColor(ContextCompat.getColor(requireContext(), isOwner ? R.color.gold : R.color.muted));
+            myRoleBadge.setBackgroundResource(isOwner ? R.drawable.bg_badge_gold_soft : R.drawable.bg_badge_personal_soft);
+        }
+
+        if (fundCountHint != null) {
+            if (allFunds.size() > 1) {
+                fundCountHint.setText("Chạm để đổi quỹ (" + allFunds.size() + " quỹ đã tham gia)");
+            } else {
+                fundCountHint.setText("Chạm để đổi hoặc tạo thêm quỹ");
+            }
+        }
         int sharedPercent = repo.sharedTarget > 0
                 ? (int) Math.round(repo.sharedBalance * 100d / repo.sharedTarget)
                 : 0;
@@ -321,11 +377,11 @@ public class SharedFragment extends Fragment {
         body.setTextAppearance(R.style.TextAppearance_Nep_Helper);
         body.setPadding(0, Ui.dp(requireContext(), 4), 0, Ui.dp(requireContext(), 14));
         com.google.android.material.button.MaterialButton create =
-                new com.google.android.material.button.MaterialButton(requireContext(), null, 0);
+                new com.google.android.material.button.MaterialButton(requireContext());
         create.setText(R.string.fund_create);
         styleButton(create, true);
         com.google.android.material.button.MaterialButton join =
-                new com.google.android.material.button.MaterialButton(requireContext(), null, 0);
+                new com.google.android.material.button.MaterialButton(requireContext());
         join.setText(R.string.fund_join);
         styleButton(join, false);
         create.setOnClickListener(v -> {
@@ -344,8 +400,14 @@ public class SharedFragment extends Fragment {
     }
 
     private void styleButton(com.google.android.material.button.MaterialButton b, boolean primary) {
+        b.setGravity(android.view.Gravity.CENTER);
         b.setAllCaps(false);
         b.setCornerRadius(Ui.dp(requireContext(), 14));
+        b.setInsetTop(0);
+        b.setInsetBottom(0);
+        b.setPadding(0, 0, 0, 0);
+        b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+        b.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.ibm_plex_sans_semibold));
         b.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), primary ? R.color.jade_fill : R.color.surface)));
         b.setTextColor(ContextCompat.getColor(requireContext(), primary ? R.color.white : R.color.ink));
         if (!primary) {
@@ -372,6 +434,241 @@ public class SharedFragment extends Fragment {
 
     private void toast(String message) {
         if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).showToast(message);
+    }
+
+    public void showFundPicker() {
+        if (getContext() == null) return;
+        List<vn.linhdo.qlct.data.model.Ledger> funds = repo.sharedFunds();
+
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_custom_list, null);
+        TextView titleView = dialogView.findViewById(R.id.dialogTitle);
+        TextView subtitleView = dialogView.findViewById(R.id.dialogSubtitle);
+        LinearLayout itemsContainer = dialogView.findViewById(R.id.dialogItems);
+
+        titleView.setText("Quỹ chung của bạn");
+        subtitleView.setText("Chọn quỹ đang theo dõi hoặc tạo / tham gia quỹ mới");
+
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        for (vn.linhdo.qlct.data.model.Ledger f : funds) {
+            View row = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ImageView icon = row.findViewById(R.id.optionIcon);
+            TextView title = row.findViewById(R.id.optionTitle);
+            TextView subtitle = row.findViewById(R.id.optionSubtitle);
+            ImageView check = row.findViewById(R.id.optionCheck);
+
+            boolean isCurrent = repo.fund != null && repo.fund.id.equals(f.id);
+            icon.setImageResource(R.drawable.ic_users);
+            title.setText(f.name);
+            subtitle.setText(f.isOwner() ? "Chủ quỹ · Có toàn quyền quản trị" : "Thành viên · Xem và đóng góp");
+            check.setVisibility(isCurrent ? View.VISIBLE : View.GONE);
+            row.setBackgroundResource(isCurrent ? R.drawable.bg_card_selected : R.drawable.bg_card);
+
+            row.setOnClickListener(v -> {
+                repo.selectFund(f);
+                dialog.dismiss();
+            });
+            itemsContainer.addView(row);
+        }
+
+        // Action: Tạo quỹ chung
+        View createRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+        ((ImageView) createRow.findViewById(R.id.optionIcon)).setImageResource(R.drawable.ic_plus);
+        ((TextView) createRow.findViewById(R.id.optionTitle)).setText(R.string.fund_create);
+        ((TextView) createRow.findViewById(R.id.optionSubtitle)).setText("Khởi tạo quỹ mới và mời thành viên");
+        createRow.setOnClickListener(v -> {
+            dialog.dismiss();
+            if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).showCreateFund();
+        });
+        itemsContainer.addView(createRow);
+
+        // Action: Nhập mã mời
+        View joinRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+        ((ImageView) joinRow.findViewById(R.id.optionIcon)).setImageResource(R.drawable.ic_key);
+        ((TextView) joinRow.findViewById(R.id.optionTitle)).setText(R.string.fund_join);
+        ((TextView) joinRow.findViewById(R.id.optionSubtitle)).setText("Tham gia quỹ bằng mã mời 8 ký tự");
+        joinRow.setOnClickListener(v -> {
+            dialog.dismiss();
+            if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).showJoinFund();
+        });
+        itemsContainer.addView(joinRow);
+
+        dialog.show();
+    }
+
+    private void bindFundsCarousel(List<vn.linhdo.qlct.data.model.Ledger> funds) {
+        if (fundsCarousel == null) return;
+        fundsCarousel.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        for (vn.linhdo.qlct.data.model.Ledger f : funds) {
+            View card = inflater.inflate(R.layout.item_fund_card, fundsCarousel, false);
+            TextView roleView = card.findViewById(R.id.fundCardRole);
+            TextView activeBadge = card.findViewById(R.id.fundCardActiveBadge);
+            TextView nameView = card.findViewById(R.id.fundCardName);
+            TextView balanceView = card.findViewById(R.id.fundCardBalance);
+            TextView membersView = card.findViewById(R.id.fundCardMembers);
+
+            boolean isActive = repo.fund != null && repo.fund.id.equals(f.id);
+            card.setBackgroundResource(isActive ? R.drawable.bg_card_selected : R.drawable.bg_card);
+            activeBadge.setVisibility(isActive ? View.VISIBLE : View.GONE);
+
+            boolean isOwner = f.isOwner();
+            roleView.setText(isOwner ? "Chủ quỹ" : "Thành viên");
+            roleView.setBackgroundResource(isOwner ? R.drawable.bg_badge_gold_soft : R.drawable.bg_badge_personal_soft);
+            roleView.setTextColor(ContextCompat.getColor(requireContext(), isOwner ? R.color.gold : R.color.muted));
+
+            nameView.setText(f.name);
+            balanceView.setText(isActive ? Money.format(repo.sharedBalance) : "Chạm để xem");
+            membersView.setText(isActive && repo.members().size() > 0 ? (repo.members().size() + " thành viên") : "Quỹ chung");
+
+            card.setOnClickListener(v -> {
+                if (!isActive) {
+                    repo.selectFund(f);
+                }
+            });
+            fundsCarousel.addView(card);
+        }
+    }
+
+    private void showFundSettings() {
+        if (repo.fund == null || getContext() == null) return;
+        boolean isOwner = repo.isFundOwner();
+
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_custom_list, null);
+        TextView titleView = dialogView.findViewById(R.id.dialogTitle);
+        TextView subtitleView = dialogView.findViewById(R.id.dialogSubtitle);
+        LinearLayout itemsContainer = dialogView.findViewById(R.id.dialogItems);
+
+        titleView.setText("Quản lý: " + repo.fund.name);
+        subtitleView.setText(isOwner ? "Thiết lập mục tiêu và thông tin quỹ" : "Tùy chọn dành cho thành viên");
+
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+
+        if (isOwner) {
+            // Đặt / Đổi mục tiêu
+            View goalRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ((ImageView) goalRow.findViewById(R.id.optionIcon)).setImageResource(R.drawable.ic_target);
+            ((TextView) goalRow.findViewById(R.id.optionTitle)).setText("Mục tiêu tháng của quỹ");
+            ((TextView) goalRow.findViewById(R.id.optionSubtitle)).setText("Đặt hoặc đổi ngân sách chi tiêu hàng tháng");
+            goalRow.setOnClickListener(v -> {
+                dialog.dismiss();
+                editGoal();
+            });
+            itemsContainer.addView(goalRow);
+
+            // Đổi tên quỹ
+            View renameRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ((ImageView) renameRow.findViewById(R.id.optionIcon)).setImageResource(R.drawable.ic_edit);
+            ((TextView) renameRow.findViewById(R.id.optionTitle)).setText("Đổi tên quỹ");
+            ((TextView) renameRow.findViewById(R.id.optionSubtitle)).setText("Cập nhật tên gọi hiển thị của quỹ chung");
+            renameRow.setOnClickListener(v -> {
+                dialog.dismiss();
+                renameFund();
+            });
+            itemsContainer.addView(renameRow);
+
+            // Giải tán quỹ
+            View deleteRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ImageView deleteIcon = deleteRow.findViewById(R.id.optionIcon);
+            deleteIcon.setImageResource(R.drawable.ic_trash);
+            deleteIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.red)));
+            deleteRow.findViewById(R.id.optionIconTile).setBackgroundResource(R.drawable.bg_field_error);
+            TextView deleteTitle = deleteRow.findViewById(R.id.optionTitle);
+            deleteTitle.setText("Giải tán quỹ này");
+            deleteTitle.setTextColor(ContextCompat.getColor(requireContext(), R.color.red));
+            ((TextView) deleteRow.findViewById(R.id.optionSubtitle)).setText("Xoá toàn bộ dữ liệu quỹ khỏi hệ thống");
+            deleteRow.setOnClickListener(v -> {
+                dialog.dismiss();
+                confirmDeleteFund();
+            });
+            itemsContainer.addView(deleteRow);
+        } else {
+            // Rời quỹ
+            View leaveRow = inflater.inflate(R.layout.item_dialog_option, itemsContainer, false);
+            ImageView leaveIcon = leaveRow.findViewById(R.id.optionIcon);
+            leaveIcon.setImageResource(R.drawable.ic_arrow_right);
+            leaveIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.red)));
+            leaveRow.findViewById(R.id.optionIconTile).setBackgroundResource(R.drawable.bg_field_error);
+            TextView leaveTitle = leaveRow.findViewById(R.id.optionTitle);
+            leaveTitle.setText("Rời khỏi quỹ này");
+            leaveTitle.setTextColor(ContextCompat.getColor(requireContext(), R.color.red));
+            ((TextView) leaveRow.findViewById(R.id.optionSubtitle)).setText("Ngừng tham gia và huỷ truy cập quỹ");
+            leaveRow.setOnClickListener(v -> {
+                dialog.dismiss();
+                confirmLeaveFund();
+            });
+            itemsContainer.addView(leaveRow);
+        }
+
+        dialog.show();
+    }
+
+    private void editGoal() {
+        if (repo.fund == null) return;
+        EditText input = input("Ví dụ: 20000000", InputType.TYPE_CLASS_NUMBER);
+        if (repo.sharedTarget > 0) input.setText(String.valueOf(repo.sharedTarget));
+        new MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setTitle("Mục tiêu tháng của quỹ (₫)")
+                .setView(wrap(input))
+                .setNegativeButton(R.string.action_cancel, null)
+                .setNeutralButton("Bỏ mục tiêu", (d, w) -> repo.setFundGoal(null))
+                .setPositiveButton(R.string.action_save, (d, w) -> {
+                    String s = input.getText().toString().trim();
+                    if (!s.isEmpty()) {
+                        repo.setFundGoal(Money.parseAmount(s));
+                    }
+                })
+                .show();
+    }
+
+    private void renameFund() {
+        if (repo.fund == null) return;
+        EditText input = input("Tên quỹ mới", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        input.setText(repo.fund.name);
+        new MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setTitle("Đổi tên quỹ")
+                .setView(wrap(input))
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_save, (d, w) -> {
+                    String n = input.getText().toString().trim();
+                    if (!n.isEmpty()) repo.renameFund(n);
+                })
+                .show();
+    }
+
+    private void confirmLeaveFund() {
+        if (repo.fund == null) return;
+        new MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setTitle("Rời quỹ")
+                .setMessage("Bạn có chắc chắn muốn rời khỏi quỹ \"" + repo.fund.name + "\"?")
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton("Rời quỹ", (d, w) -> repo.leaveFund(repo.fund.id))
+                .show();
+    }
+
+    private void confirmDeleteFund() {
+        if (repo.fund == null) return;
+        new MaterialAlertDialogBuilder(requireContext(), R.style.Theme_Nep_Dialog)
+                .setTitle("Giải tán quỹ")
+                .setMessage("Bạn có chắc muốn xoá/giải tán quỹ \"" + repo.fund.name + "\"? Toàn bộ dữ liệu quỹ sẽ bị xoá.")
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton("Giải tán", (d, w) -> repo.deleteFund(repo.fund.id))
+                .show();
     }
 
     private static String firstNonEmpty(String... values) {

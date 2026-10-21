@@ -174,6 +174,10 @@ public final class Repo {
 
     // ------------------------------------------------------------------------------------------ tải dữ liệu
 
+    public boolean isRefreshing() {
+        return loading || refreshing;
+    }
+
     /** Tải lại toàn bộ bản chụp. Gọi nhiều lần liên tiếp thì gộp thành tối đa một lần tải nữa. */
     public void refresh() {
         if (refreshing) {
@@ -200,8 +204,8 @@ public final class Repo {
                 return;
             }
             main.post(() -> {
-                apply(s);
                 refreshing = false;
+                apply(s);
                 if (refreshAgain) {
                     refreshAgain = false;
                     refresh();
@@ -238,12 +242,27 @@ public final class Repo {
         Snapshot s = new Snapshot();
         LedgerRepository ledgerRepo = deps.ledgers();
         s.ledgers = ledgerRepo.refresh();
-        s.ledger = ledgerRepo.currentValue();
-        if (s.ledger == null) {
-            for (Ledger l : s.ledgers) if (!l.isShared()) s.ledger = l;
+        // Sổ cá nhân luôn là sổ cá nhân riêng biệt
+        for (Ledger l : s.ledgers) {
+            if (!l.isShared()) {
+                s.ledger = l;
+                break;
+            }
         }
-        // Quỹ ở tab Quỹ chung: sổ đang xem nếu là quỹ, không thì quỹ đầu tiên.
-        if (s.ledger != null && s.ledger.isShared()) s.fund = s.ledger;
+        if (s.ledger == null && !s.ledgers.isEmpty()) {
+            s.ledger = s.ledgers.get(0);
+        }
+
+        // Quỹ chung đang xem ở trang Quản lý quỹ
+        String prevFundId = fund != null ? fund.id : null;
+        if (prevFundId != null) {
+            for (Ledger l : s.ledgers) {
+                if (l.isShared() && l.id.equals(prevFundId)) {
+                    s.fund = l;
+                    break;
+                }
+            }
+        }
         if (s.fund == null) {
             for (Ledger l : s.ledgers) {
                 if (l.isShared()) {
@@ -274,10 +293,33 @@ public final class Repo {
             Map<String, vn.linhdo.qlct.data.model.Transaction> merged = new LinkedHashMap<>();
             for (vn.linhdo.qlct.data.model.Transaction t : recent) merged.put(t.id, t);
             for (vn.linhdo.qlct.data.model.Transaction t : monthRows) merged.put(t.id, t);
-            for (vn.linhdo.qlct.data.model.Transaction t : merged.values()) s.transactions.add(toUi(t, byId));
+            for (vn.linhdo.qlct.data.model.Transaction t : merged.values()) s.transactions.add(toUi(t, byId, s.ledger));
+
+            // Tải thêm giao dịch các quỹ để hiển thị ở Sổ giao dịch (có nhãn Quỹ riêng)
+            if (s.ledgers != null) {
+                for (Ledger l : s.ledgers) {
+                    if (l.isShared()) {
+                        try {
+                            TransactionRepository.Filter ff = new TransactionRepository.Filter();
+                            ff.limit = 40;
+                            List<vn.linhdo.qlct.data.model.Transaction> fundRows = deps.transactions().list(l.id, ff);
+                            for (vn.linhdo.qlct.data.model.Transaction t : fundRows) {
+                                s.transactions.add(toUi(t, byId, l));
+                            }
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+            }
 
             Balance b = deps.ledgers().balance(id);
-            s.balance = b.balance;
+            long fundContributions = 0;
+            for (Transaction t : s.transactions) {
+                if (t.isContribution()) {
+                    fundContributions += t.amount;
+                }
+            }
+            s.balance = b.balance - fundContributions;
             for (BudgetStatus st : deps.stats().budgetStatus(id, today.withDayOfMonth(1))) {
                 if (st.categoryId == null) s.budget = st.amount;
             }
@@ -381,21 +423,30 @@ public final class Repo {
 
     /** Giao dịch server → mẫu của giao diện (tên danh mục, ngày ISO, giờ HH:mm, nguồn hiển thị). */
     private static Transaction toUi(vn.linhdo.qlct.data.model.Transaction t, Map<String, Category> categories) {
+        return toUi(t, categories, null);
+    }
+
+    private static Transaction toUi(vn.linhdo.qlct.data.model.Transaction t, Map<String, Category> categories, @Nullable Ledger ledger) {
         Category c = t.category != null ? t.category : categories.get(t.categoryId);
+        String catName = c == null ? "Khác" : vn.linhdo.qlct.nep.util.TextFixer.fixCategory(c.name, c.icon);
         String type = vn.linhdo.qlct.data.model.Transaction.INCOME.equals(t.type) ? "income" : t.type;
-        String title = firstNonEmpty(t.merchantName, t.note, c == null ? null : c.name, "Giao dịch");
-        String note = t.merchantName != null && !t.merchantName.trim().isEmpty() ? nullToEmpty(t.note) : "";
+        String title = vn.linhdo.qlct.nep.util.TextFixer.fixText(firstNonEmpty(t.merchantName, t.note, catName, "Giao dịch"));
+        String note = t.merchantName != null && !t.merchantName.trim().isEmpty() ? vn.linhdo.qlct.nep.util.TextFixer.fixText(nullToEmpty(t.note)) : "";
+        String lId = ledger != null ? ledger.id : t.ledgerId;
+        String lName = ledger != null ? ledger.name : (t.ledgerId != null ? "Quỹ chung" : "Sổ cá nhân");
+        boolean shared = ledger != null ? ledger.isShared() : (t.ledgerId != null && !t.ledgerId.equals(lId));
         return new Transaction(t.id, type, t.amount, title,
-                c == null ? "Khác" : c.name, c == null ? null : c.icon,
-                t.occurredOn, timeOf(t.occurredAt), note, sourceLabel(t.source));
+                catName, c == null ? null : c.icon,
+                t.occurredOn, timeOf(t.occurredAt), note, sourceLabel(t.source),
+                lId, lName, shared);
     }
 
     private static SharedActivity toActivity(vn.linhdo.qlct.data.model.Transaction t) {
-        String who = t.creator != null && t.creator.displayName != null ? t.creator.displayName : "Thành viên";
+        String who = t.creator != null && t.creator.displayName != null ? vn.linhdo.qlct.nep.util.TextFixer.fixText(t.creator.displayName) : "Thành viên";
         boolean contribution = vn.linhdo.qlct.data.model.Transaction.CONTRIBUTION.equals(t.type);
         String title = contribution
                 ? who + " đóng góp"
-                : firstNonEmpty(t.merchantName, t.note, t.category == null ? null : t.category.name, "Khoản chi");
+                : vn.linhdo.qlct.nep.util.TextFixer.fixText(firstNonEmpty(t.merchantName, t.note, t.category == null ? null : t.category.name, "Khoản chi"));
         String time = timeOf(t.occurredAt);
         String meta = (contribution ? "Chuyển vào quỹ chung · " : who + " · ")
                 + Dates.dayMonth(t.occurredOn) + (time.isEmpty() ? "" : ", " + time);
@@ -488,13 +539,27 @@ public final class Repo {
 
     public List<Transaction> recent(int limit) {
         List<Transaction> copy = sorted();
-        return new ArrayList<>(copy.subList(0, Math.min(limit, copy.size())));
+        List<Transaction> res = new ArrayList<>();
+        for (Transaction t : copy) {
+            if (!t.isShared || t.isContribution()) {
+                res.add(t);
+                if (res.size() >= limit) break;
+            }
+        }
+        return res;
     }
 
     public List<Transaction> monthTransactions() {
+        return monthTransactions(false);
+    }
+
+    public List<Transaction> monthTransactions(boolean includeShared) {
         List<Transaction> result = new ArrayList<>();
         String month = Dates.currentMonth();
         for (Transaction transaction : transactions) {
+            if (!includeShared && transaction.isShared && !transaction.isContribution()) {
+                continue;
+            }
             if (transaction.date != null && transaction.date.startsWith(month)) {
                 result.add(transaction);
             }
@@ -504,7 +569,7 @@ public final class Repo {
 
     public long monthSpent() {
         long total = 0;
-        for (Transaction transaction : monthTransactions()) {
+        for (Transaction transaction : monthTransactions(false)) {
             if (transaction.isExpense()) {
                 total += transaction.amount;
             }
@@ -514,7 +579,7 @@ public final class Repo {
 
     public long monthIncome() {
         long total = 0;
-        for (Transaction transaction : monthTransactions()) {
+        for (Transaction transaction : monthTransactions(false)) {
             if (transaction.isIncome()) {
                 total += transaction.amount;
             }
@@ -548,7 +613,7 @@ public final class Repo {
         long total = 0;
         WeekData week = week();
         for (Transaction transaction : transactions) {
-            if (transaction.isExpense() && week.isos.contains(transaction.date) && CategoryInfo.isFood(transaction)) {
+            if (!transaction.isShared && transaction.isExpense() && week.isos.contains(transaction.date) && CategoryInfo.isFood(transaction)) {
                 total += transaction.amount;
             }
         }
@@ -558,15 +623,19 @@ public final class Repo {
     public List<Slice> breakdown() {
         Map<String, Long> totals = new LinkedHashMap<>();
         Map<String, Transaction> sample = new HashMap<>();
-        for (Transaction transaction : monthTransactions()) {
+        for (Transaction transaction : monthTransactions(false)) {
             if (!transaction.isExpense()) continue;
-            totals.put(transaction.category, totals.getOrDefault(transaction.category, 0L) + transaction.amount);
-            sample.putIfAbsent(transaction.category, transaction);
+            String cat = transaction.isContribution() ? "Đóng góp quỹ" : transaction.category;
+            totals.put(cat, totals.getOrDefault(cat, 0L) + transaction.amount);
+            sample.putIfAbsent(cat, transaction);
         }
         List<Slice> slices = new ArrayList<>();
         for (Map.Entry<String, Long> entry : totals.entrySet()) {
             if (entry.getValue() > 0) {
-                slices.add(new Slice(entry.getKey(), entry.getValue(), CategoryInfo.of(sample.get(entry.getKey()))));
+                CategoryInfo info = "Đóng góp quỹ".equals(entry.getKey())
+                        ? CategoryInfo.of("Thu khác")
+                        : CategoryInfo.of(sample.get(entry.getKey()));
+                slices.add(new Slice(entry.getKey(), entry.getValue(), info));
             }
         }
         slices.sort((a, b) -> Long.compare(b.value, a.value));
@@ -640,8 +709,9 @@ public final class Repo {
     public Map<String, Long> expenseByCategory(String from, String to) {
         Map<String, Long> totals = new LinkedHashMap<>();
         for (Transaction t : transactions) {
-            if (!t.isExpense() || t.date == null || t.date.compareTo(from) < 0 || t.date.compareTo(to) > 0) continue;
-            totals.put(t.category, totals.getOrDefault(t.category, 0L) + t.amount);
+            if ((t.isShared && !t.isContribution()) || !t.isExpense() || t.date == null || t.date.compareTo(from) < 0 || t.date.compareTo(to) > 0) continue;
+            String cat = t.isContribution() ? "Đóng góp quỹ" : t.category;
+            totals.put(cat, totals.getOrDefault(cat, 0L) + t.amount);
         }
         return totals;
     }
@@ -736,16 +806,23 @@ public final class Repo {
      * gửi thành yêu cầu duyệt thay vì ghi thẳng (server cũng chặn).
      */
     public void addTransaction(Transaction t) {
-        addTransaction(t, null, null);
+        addTransaction(null, t, null, null);
     }
 
     public void addTransaction(Transaction t, @Nullable List<vn.linhdo.qlct.data.model.TransactionItem> items,
                                @Nullable String attachmentId) {
-        Ledger target = ledger;
-        if (target == null) {
+        addTransaction(null, t, items, attachmentId);
+    }
+
+    public void addTransaction(@Nullable Ledger targetLedger, Transaction t, @Nullable List<vn.linhdo.qlct.data.model.TransactionItem> items,
+                               @Nullable String attachmentId) {
+        Ledger resolved = targetLedger != null ? targetLedger : personalLedger();
+        if (resolved == null) resolved = ledger;
+        if (resolved == null) {
             reportError("Chưa tải xong sổ — thử lại sau giây lát.");
             return;
         }
+        final Ledger target = resolved;
         Category c = categoryFor(t);
         if (c == null) {
             reportError("Không tìm thấy danh mục \"" + t.category + "\".");
@@ -849,7 +926,7 @@ public final class Repo {
                 TransactionRepository.Filter f = new TransactionRepository.Filter();
                 f.deletedOnly = true;
                 f.limit = 100;
-                for (vn.linhdo.qlct.data.model.Transaction t : deps.transactions().list(target.id, f)) out.add(toUi(t, byId));
+                for (vn.linhdo.qlct.data.model.Transaction t : deps.transactions().list(target.id, f)) out.add(toUi(t, byId, target));
             } catch (ApiException e) {
                 main.post(() -> reportError(e.getMessage()));
             }
@@ -1094,21 +1171,27 @@ public final class Repo {
 
     /** Thêm khoản chi kèm ảnh sản phẩm (kind product_photo); ảnh tải lên trước rồi mới tạo giao dịch. */
     public void addTransactionWithPhoto(Transaction t, android.content.ContentResolver resolver, @Nullable android.net.Uri photo) {
-        Ledger target = ledger;
+        addTransactionWithPhoto(null, t, resolver, photo);
+    }
+
+    public void addTransactionWithPhoto(@Nullable Ledger targetLedger, Transaction t, android.content.ContentResolver resolver, @Nullable android.net.Uri photo) {
+        Ledger target = targetLedger != null ? targetLedger : personalLedger();
+        if (target == null) target = ledger;
         if (photo == null || target == null) {
-            addTransaction(t);
+            addTransaction(target, t, null, null);
             return;
         }
+        final Ledger finalTarget = target;
         deps.executors().io(() -> {
             String attachmentId = null;
             try {
                 byte[] jpeg = vn.linhdo.qlct.core.ImageCompressor.compress(resolver, photo);
-                attachmentId = deps.attachments().upload(target.id, "product_photo", jpeg).id;
+                attachmentId = deps.attachments().upload(finalTarget.id, "product_photo", jpeg).id;
             } catch (ApiException | java.io.IOException e) {
                 main.post(() -> reportError("Không tải được ảnh sản phẩm, giao dịch vẫn được lưu."));
             }
             String id = attachmentId;
-            main.post(() -> addTransaction(t, null, id));
+            main.post(() -> addTransaction(finalTarget, t, null, id));
         });
     }
 
@@ -1130,10 +1213,63 @@ public final class Repo {
     public void selectLedger(Ledger l) {
         deps.ledgers().select(l);
         ledger = l;
+        if (l != null && l.isShared()) {
+            fund = l;
+        }
         transactions = new ArrayList<>();
         listLimit = LIST_PAGE;
         notifyChanged();
         refresh();
+    }
+
+    /** Danh sách tất cả quỹ chung người dùng đang tham gia. */
+    public List<Ledger> sharedFunds() {
+        List<Ledger> list = new ArrayList<>();
+        for (Ledger l : ledgers) {
+            if (l.isShared()) list.add(l);
+        }
+        return list;
+    }
+
+    /** Đổi quỹ đang xem ở tab Quỹ chung. */
+    public void selectFund(Ledger f) {
+        if (f == null || !f.isShared()) return;
+        fund = f;
+        notifyChanged();
+        refresh();
+    }
+
+    /** Sổ cá nhân của người dùng (!isShared). */
+    @Nullable
+    public Ledger personalLedger() {
+        for (Ledger l : ledgers) {
+            if (!l.isShared()) return l;
+        }
+        return ledger != null && !ledger.isShared() ? ledger : null;
+    }
+
+    /** Rời quỹ chung. */
+    public void leaveFund(String fundId) {
+        run(() -> deps.ledgers().leave(fundId));
+    }
+
+    /** Xoá/giải tán quỹ chung (dành cho chủ quỹ). */
+    public void deleteFund(String fundId) {
+        run(() -> deps.ledgers().deleteShared(fundId));
+    }
+
+    /** Đặt / bỏ mục tiêu tháng của quỹ (null = bỏ mục tiêu). */
+    public void setFundGoal(@Nullable Long goal) {
+        Ledger target = fund;
+        if (target == null) return;
+        run(() -> deps.ledgers().setMonthlyGoal(target.id, goal));
+    }
+
+    /** Đổi tên quỹ. */
+    public void renameFund(String name) {
+        Ledger target = fund;
+        if (target == null) return;
+        run(() -> deps.ledgers().rename(target.id, name, target.description));
     }
 
     /** Ghi trên luồng nền; xong thì tải lại, lỗi thì báo và tải lại để bỏ thay đổi tạm. */
@@ -1182,7 +1318,7 @@ public final class Repo {
         long[] expense = new long[labels.length];
         String today = Dates.today();
         for (Transaction transaction : transactions) {
-            if (!today.equals(transaction.date) || transaction.isContribution()) {
+            if ((transaction.isShared && !transaction.isContribution()) || !today.equals(transaction.date)) {
                 continue;
             }
             int hour;
@@ -1237,7 +1373,6 @@ public final class Repo {
         long[] income = new long[labels.length];
         long[] expense = new long[labels.length];
         for (Transaction transaction : monthTransactions()) {
-            if (transaction.isContribution()) continue;
             int day;
             try {
                 day = Integer.parseInt(transaction.date.substring(8, 10));
@@ -1334,7 +1469,7 @@ public final class Repo {
             }
             for (int i = 0; i < data.isos.size(); i++) {
                 for (Transaction transaction : repo.transactions) {
-                    if (!data.isos.get(i).equals(transaction.date) || transaction.isContribution()) {
+                    if ((transaction.isShared && !transaction.isContribution()) || !data.isos.get(i).equals(transaction.date)) {
                         continue;
                     }
                     if (transaction.isIncome()) {

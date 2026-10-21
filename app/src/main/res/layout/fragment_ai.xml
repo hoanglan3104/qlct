@@ -40,7 +40,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:fontFamily="@font/lora"
+                android:fontFamily="@font/ibm_plex_sans_bold"
                 android:letterSpacing="-0.03"
                 android:lineSpacingMultiplier="1.2"
                 android:text="@string/ai_headline"
@@ -375,7 +375,7 @@
                 <TextView
                     android:layout_width="24dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/lora"
+                    android:fontFamily="@font/ibm_plex_sans_bold"
                     android:text="01"
                     android:textColor="@color/jade"
                     android:textSize="12sp" />
@@ -401,7 +401,7 @@
                 <TextView
                     android:layout_width="24dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/lora"
+                    android:fontFamily="@font/ibm_plex_sans_bold"
                     android:text="02"
                     android:textColor="@color/jade"
                     android:textSize="12sp" />
@@ -427,7 +427,7 @@
                 <TextView
                     android:layout_width="24dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/lora"
+                    android:fontFamily="@font/ibm_plex_sans_bold"
                     android:text="03"
                     android:textColor="@color/jade"
                     android:textSize="12sp" />
@@ -566,3 +566,4 @@
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
+

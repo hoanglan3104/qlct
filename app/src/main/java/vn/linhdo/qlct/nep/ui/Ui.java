@@ -47,6 +47,17 @@ public final class Ui {
 
         name.setText(transaction.merchant);
         meta.setText(transaction.category + " · " + transaction.time);
+        TextView badge = row.findViewById(R.id.txBadge);
+        if (badge != null) {
+            if (transaction.isShared) {
+                badge.setVisibility(View.VISIBLE);
+                badge.setText(transaction.ledgerName != null ? "Quỹ · " + transaction.ledgerName : "Quỹ");
+                badge.setBackgroundResource(R.drawable.bg_badge_gold_soft);
+                badge.setTextColor(ContextCompat.getColor(context, R.color.gold));
+            } else {
+                badge.setVisibility(View.GONE);
+            }
+        }
         amount.setText((transaction.isIncome() ? "+" : "−") + Money.format(transaction.amount));
         amount.setTextColor(ContextCompat.getColor(context,
                 transaction.isIncome() ? R.color.jade : R.color.ink));

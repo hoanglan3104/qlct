@@ -87,6 +87,16 @@
             </LinearLayout>
         </LinearLayout>
 
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/appProgressBar"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/gold"
+            app:trackColor="@android:color/transparent"
+            app:trackThickness="3dp" />
+
         <FrameLayout
             android:id="@+id/screenHost"
             android:layout_width="match_parent"

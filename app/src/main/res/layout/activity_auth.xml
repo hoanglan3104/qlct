@@ -32,7 +32,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:fontFamily="@font/lora"
+                android:fontFamily="@font/ibm_plex_sans_bold"
                 android:letterSpacing="-0.025"
                 android:text="@string/auth_title_sign_in"
                 android:textColor="@color/white"
@@ -190,3 +190,4 @@
             android:textAppearance="@style/TextAppearance.Nep.Footnote" />
     </LinearLayout>
 </ScrollView>
+
