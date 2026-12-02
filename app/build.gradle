@@ -15,11 +15,11 @@ if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
 def prop = { String key, String fallback -> (localProps.getProperty(key) ?: System.getenv(key) ?: fallback) }
 
 android {
-    namespace 'vn.linhdo.qlct'
+    namespace 'vn.hoanglan.qlct'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'vn.linhdo.qlct'
+        applicationId 'vn.hoanglan.qlct'
         minSdk 26
         targetSdk 36
         versionCode 1
@@ -29,6 +29,8 @@ android {
         // Debug trên máy thật với Supabase local: `adb reverse tcp:54321 tcp:54321` rồi dùng http://127.0.0.1:54321
         buildConfigField 'String', 'SUPABASE_URL', "\"${prop('SUPABASE_URL', 'http://127.0.0.1:54321')}\""
         buildConfigField 'String', 'SUPABASE_ANON_KEY', "\"${prop('SUPABASE_ANON_KEY', '')}\""
+        buildConfigField 'String', 'SUPABASE_SERVICE_ROLE_KEY', "\"${prop('SUPABASE_SERVICE_ROLE_KEY', '')}\""
+        buildConfigField 'String', 'GEMINI_API_KEY', "\"${prop('GEMINI_API_KEY', '')}\""
         buildConfigField 'boolean', 'FCM_ENABLED', "${hasGoogleServices}"
     }
 

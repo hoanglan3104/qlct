@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/monthCalRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="12dp">
+
+    <!-- Hàng 1: Tên tháng bên trái, Số dư cuối tháng bên phải -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/monthCalLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/ibm_plex_sans_bold"
+            android:singleLine="true"
+            android:text="Tháng 10/2026"
+            android:textColor="@color/ink"
+            android:textSize="14.5sp" />
+
+        <TextView
+            android:id="@+id/monthCalBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/ibm_plex_sans_bold"
+            android:text="+7.736.753 ₫"
+            android:textColor="@color/jade"
+            android:textSize="14.5sp" />
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="6dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_arrow_right"
+            android:tint="@color/muted" />
+    </LinearLayout>
+
+    <!-- Hàng 2: Số lượng giao dịch bên trái, Biến động thu/chi bên phải -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/monthCalTxCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/ibm_plex_sans_regular"
+            android:text="16 giao dịch"
+            android:textColor="@color/muted"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/monthCalDetail"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/ibm_plex_sans_regular"
+            android:gravity="end"
+            android:singleLine="true"
+            android:text="Thay đổi: +8,6 tr (Thu 33,5 tr · Chi 24,9 tr)"
+            android:textColor="@color/muted"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/line" />
+</LinearLayout>

@@ -11,6 +11,8 @@
     "functions:serve": "supabase functions serve --env-file supabase/functions/.env",
     "test:rls": "node scripts/test-rls.mjs",
     "test:functions": "deno test --allow-env --allow-read supabase/functions/",
+    "config:sync": "node scripts/sync-config.mjs",
+    "admin:serve": "node admin/server.mjs",
     "spike:ocr": "node spike/ocr/run.mjs",
     "test:integration": "node scripts/test-functions.mjs",
     "test:all": "npm run test:functions && npm run test:rls && npm run test:integration",

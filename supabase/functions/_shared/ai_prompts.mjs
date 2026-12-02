@@ -22,18 +22,20 @@ export function receiptSchema(categoryNames) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['readable', 'kind', 'amount', 'occurred_on', 'occurred_time', 'merchant_name', 'counterparty',
+    required: ['readable', 'kind', 'transaction_type', 'amount', 'occurred_on', 'occurred_time', 'merchant_name', 'address', 'counterparty',
       'account_number', 'note', 'category', 'items', 'uncertain_fields'],
     properties: {
       readable: { type: 'boolean', description: 'false nếu ảnh không phải hóa đơn / bill hoặc quá mờ để đọc số tiền' },
       kind: { type: 'string', enum: ['receipt', 'transfer_slip'] },
+      transaction_type: { type: 'string', enum: ['expense', 'income'], description: 'expense nếu là khoản chi, hóa đơn mua hàng, chuyển tiền đi (-); income nếu là khoản thu, nhận tiền (+), bảng lương, phiếu lương, tiền thưởng, hoa hồng' },
       amount: { ...nullable('integer'), description: 'Tổng tiền thực trả, VND, số nguyên' },
       occurred_on: { ...nullable('string'), description: 'Ngày giao dịch dạng YYYY-MM-DD' },
       occurred_time: { ...nullable('string'), description: 'Giờ giao dịch dạng HH:MM (24h)' },
       merchant_name: { ...nullable('string'), description: 'Tên cửa hàng / nơi bán (hóa đơn)' },
+      address: { ...nullable('string'), description: 'Địa chỉ / chi nhánh / địa điểm cửa hàng (hóa đơn)' },
       counterparty: { ...nullable('string'), description: 'Tên người / đơn vị nhận tiền (bill chuyển khoản)' },
       account_number: { ...nullable('string'), description: 'Số tài khoản người nhận nếu có' },
-      note: { ...nullable('string'), description: 'Nội dung chuyển khoản, hoặc ghi chú ngắn' },
+      note: { ...nullable('string'), description: 'Nội dung chuyển khoản, hoặc câu mô tả tóm tắt mặt hàng đã mua' },
       category: { type: ['string', 'null'], enum: [...categoryNames, null] },
       items: {
         type: 'array',
@@ -42,15 +44,15 @@ export function receiptSchema(categoryNames) {
           additionalProperties: false,
           required: ['name', 'quantity', 'unit_price'],
           properties: {
-            name: { type: 'string' },
-            quantity: { type: 'number' },
+            name: { type: 'string', description: 'Tên sản phẩm thành phần (bỏ mã vạch, SKU thừa)' },
+            quantity: { type: 'number', description: 'Số lượng món hàng, tối thiểu 1 (hỗ trợ số thập phân như 0.5 kg)' },
             unit_price: { type: 'integer', description: 'Đơn giá VND sau giảm giá của dòng đó' },
           },
         },
       },
       uncertain_fields: {
         type: 'array',
-        items: { type: 'string', enum: ['amount', 'occurred_on', 'occurred_time', 'merchant_name', 'counterparty', 'note', 'items', 'category'] },
+        items: { type: 'string', enum: ['amount', 'occurred_on', 'occurred_time', 'merchant_name', 'address', 'counterparty', 'note', 'items', 'category'] },
       },
     },
   };
@@ -58,14 +60,17 @@ export function receiptSchema(categoryNames) {
 
 export function receiptPrompt(kindHint, today) {
   return [
-    'Bạn đọc ảnh hóa đơn bán lẻ hoặc ảnh chụp màn hình xác nhận chuyển khoản ngân hàng / ví điện tử ở Việt Nam.',
+    'Bạn là chuyên gia OCR & trích xuất hóa đơn bán lẻ, bill siêu thị, nhà hàng, quán ăn, chuyển khoản ngân hàng Việt Nam.',
     `Hôm nay là ${today}. Trả về đúng JSON theo schema.`,
     kindHint ? `Người dùng cho biết đây là: ${kindHint === 'receipt' ? 'hóa đơn' : 'bill chuyển khoản'}.` : 'Tự nhận biết loại ảnh.',
-    'Quy tắc:',
-    '- amount là số tiền thực trả cuối cùng (sau giảm giá, đã gồm VAT), đơn vị VND, số nguyên: "152.000đ" → 152000.',
+    'Quy tắc trích xuất thông minh:',
+    '- transaction_type: Tự động nhận diện là KHOẢN CHI (expense) hay KHOẢN THU (income). Nếu ảnh là bảng lương (salary), phiếu lương, thông báo nhận lương, tiền thưởng (bonus), hoa hồng, nhận tiền, biến động số dư có dấu (+), tiền vào tài khoản -> "income". Nếu là hóa đơn bán lẻ mua sắm, siêu thị, ăn uống, chuyển tiền đi, biến động số dư có dấu (-) -> "expense".\n- amount: Tổng tiền thực trả/thực nhận cuối cùng (sau chiết khấu/khuyến mãi, đã gồm VAT), đơn vị VND, số nguyên: "152.000đ" → 152000.',
+    '- merchant_name: Tên cửa hàng, thương hiệu, siêu thị (WinMart, Circle K, Highlands, Co.opmart...) hoặc người nhận.',
+    '- address: Địa chỉ cụ thể, số nhà, đường, chi nhánh hoặc khu vực của cửa hàng in trên hóa đơn nếu có, không có thì null.',
+    '- items: Bóc tách TOÀN BỘ từng sản phẩm thành phần trên hóa đơn. Tên món làm sạch (bỏ mã SKU, ký tự [KM]), quantity là số lượng (số nguyên hoặc số thực nếu cân kg), unit_price là đơn giá thực trả. Bill chuyển khoản thì items rỗng.',
     '- Ngày dạng dd/mm/yyyy của Việt Nam → YYYY-MM-DD. Thiếu năm thì dùng năm hiện tại.',
-    '- items chỉ cho hóa đơn: mỗi món một dòng, unit_price là đơn giá. Bill chuyển khoản thì items rỗng.',
-    '- category: chọn một danh mục chi tiêu phù hợp nhất trong danh sách cho phép, không chắc thì null.',
+    '- category: Phân loại chi tiêu chuẩn xác dựa theo bản chất các sản phẩm mua trong danh sách cho phép, không chắc thì null.',
+    '- note: Tự động tổng hợp 1 câu mô tả ngắn gọn về các mặt hàng chính đã mua hoặc nội dung chuyển tiền.',
     '- Trường nào đọc không chắc chắn thì đưa tên trường vào uncertain_fields. Không bịa: không thấy thì để null.',
     '- readable = false nếu ảnh không có hóa đơn / bill hoặc không đọc được số tiền.',
   ].join('\n');

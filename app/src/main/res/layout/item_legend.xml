@@ -4,8 +4,8 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp">
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp">
 
     <View
         android:id="@+id/legendSwatch"
@@ -19,10 +19,25 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_weight="1"
-        android:maxLines="2"
-        android:text="Nhà ở"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:text="Danh mục"
         android:textColor="@color/ink_2"
         android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/legendPercent"
+        android:layout_width="32dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:fontFamily="@font/ibm_plex_sans_medium"
+        android:gravity="end"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="35%"
+        android:textColor="@color/muted"
+        android:textSize="11sp" />
 
     <TextView
         android:id="@+id/legendValue"
@@ -30,7 +45,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:fontFamily="@font/ibm_plex_sans_semibold"
-        android:text="4,5 tr"
+        android:gravity="end"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="0 ₫"
         android:textColor="@color/ink"
         android:textSize="11.5sp" />
 </LinearLayout>

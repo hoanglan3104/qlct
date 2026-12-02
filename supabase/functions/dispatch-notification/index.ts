@@ -5,7 +5,7 @@ import { emailProvider, sendEmail } from '../_shared/email.ts';
 import { fcmConfigured, sendPush } from '../_shared/fcm.ts';
 import { adminClient, error, isInternalCall, json } from '../_shared/http.ts';
 
-const EMAIL_KINDS = new Set(['budget_100', 'monthly_digest', 'weekly_digest']);
+const EMAIL_KINDS = new Set(['budget_100', 'monthly_digest', 'weekly_digest', 'balance_change', 'fund_tx']);
 
 Deno.serve(async (req) => {
   if (!isInternalCall(req)) return error(401, 'unauthorized', 'Chỉ database được gọi function này');
@@ -38,7 +38,8 @@ Deno.serve(async (req) => {
   }
 
   const emailTo = profile?.notify_email || profile?.email;
-  if (EMAIL_KINDS.has(n.kind) && prefs.email !== false && emailTo && emailProvider() && !n.emailed_at) {
+  const wantEmailForKind = n.kind === 'balance_change' ? (prefs.balance_change !== false && prefs.email !== false) : (prefs.email !== false);
+  if (EMAIL_KINDS.has(n.kind) && wantEmailForKind && emailTo && emailProvider() && !n.emailed_at) {
     result.email = await sendEmail(emailTo, n.title, n.body);
     if (result.email) await admin.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', n.id);
   }

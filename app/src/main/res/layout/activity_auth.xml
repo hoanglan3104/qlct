@@ -136,12 +136,60 @@
                     android:layout_height="match_parent"
                     android:autofillHints="password"
                     android:hint="@string/auth_password_hint"
-                    android:imeOptions="actionDone"
+                    android:imeOptions="actionNext"
                     android:inputType="textPassword"
                     android:maxLines="1" />
             </LinearLayout>
 
-            <TextView
+            <LinearLayout
+                android:id="@+id/confirmPasswordGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Xác nhận lại mật khẩu"
+                    android:textAppearance="@style/TextAppearance.Nep.Label" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_field"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <EditText
+                        android:id="@+id/authConfirmPassword"
+                        style="@style/Widget.Nep.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:autofillHints="password"
+                        android:hint="Nhập lại mật khẩu giống bên trên..."
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:maxLines="1" />
+                </LinearLayout>
+            </LinearLayout>
+
+                        <TextView
+                android:id="@+id/authForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/ibm_plex_sans_medium"
+                android:padding="6dp"
+                android:text="Quên mật khẩu?"
+                android:textColor="@color/gold"
+                android:textSize="13sp" />
+
+<TextView
                 android:id="@+id/authError"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -49,9 +49,14 @@
                         android:layout_marginTop="2dp"
                         android:ellipsize="end"
                         android:maxLines="1"
+                        android:singleLine="true"
                         android:text="@string/title_home"
                         android:textAppearance="@style/TextAppearance.Nep.Display"
-                        android:textSize="26sp" />
+                        android:textSize="26sp"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="18sp"
+                        app:autoSizeMaxTextSize="26sp"
+                        app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
 
                 <ImageButton

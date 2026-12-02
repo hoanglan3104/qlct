@@ -17,6 +17,126 @@
         android:paddingEnd="20dp"
         android:paddingBottom="28dp">
 
+                <!-- Month Selector Pill: [ ‹ ] Tháng 10/2026 ▾ [ › ] -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/ibm_plex_sans_bold"
+                android:text="Sổ chi tiêu"
+                android:textColor="@color/ink"
+                android:textSize="18sp" />
+
+            <LinearLayout
+                android:id="@+id/txMonthNav"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp">
+
+                <ImageView
+                    android:id="@+id/txPrevMonthBtn"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="5dp"
+                    android:contentDescription="Tháng trước"
+                    android:src="@drawable/ic_chevron_left"
+                    app:tint="@color/ink_2" />
+
+                <LinearLayout
+                    android:id="@+id/txMonthSelectBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <TextView
+                        android:id="@+id/txSelectedMonthText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_bold"
+                        android:text="Tháng 10/2026"
+                        android:textColor="@color/ink"
+                        android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="3dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="@color/muted" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/txNextMonthBtn"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="5dp"
+                    android:contentDescription="Tháng sau"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/ink_2" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Banner khi đang xem tháng trước -->
+        <LinearLayout
+            android:id="@+id/txPastMonthBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txPastMonthText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/ibm_plex_sans_medium"
+                android:text="⏳ Bạn đang xem giao dịch Tháng 9/2026"
+                android:textColor="@color/gold"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txReturnThisMonthBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ibm_plex_sans_bold"
+                android:padding="4dp"
+                android:text="Về tháng này ›"
+                android:textColor="@color/jade"
+                android:textSize="12sp" />
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -33,20 +153,28 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/txSpentLabel"
                     android:text="@string/stat_spent"
                     android:textColor="@color/muted"
                     android:textSize="10.5sp" />
 
                 <TextView
                     android:id="@+id/txSpent"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:fontFamily="@font/ibm_plex_sans_semibold"
                     android:letterSpacing="-0.02"
-                    android:text="12.861.000 ₫"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="0 ₫"
                     android:textColor="@color/ink"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="13sp"
+                    app:autoSizeStepGranularity="1sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -59,20 +187,28 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/txIncomeLabel"
                     android:text="@string/stat_income"
                     android:textColor="@color/muted"
                     android:textSize="10.5sp" />
 
                 <TextView
                     android:id="@+id/txIncome"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:fontFamily="@font/ibm_plex_sans_semibold"
                     android:letterSpacing="-0.02"
-                    android:text="28.500.000 ₫"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="0 ₫"
                     android:textColor="@color/ink"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="13sp"
+                    app:autoSizeStepGranularity="1sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -85,6 +221,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:id="@+id/txCountLabel"
                     android:text="@string/stat_count"
                     android:textColor="@color/muted"
                     android:textSize="10.5sp" />
@@ -96,6 +233,8 @@
                     android:layout_marginTop="3dp"
                     android:fontFamily="@font/ibm_plex_sans_semibold"
                     android:letterSpacing="-0.02"
+                    android:maxLines="1"
+                    android:singleLine="true"
                     android:text="16"
                     android:textColor="@color/ink"
                     android:textSize="13sp" />

@@ -298,8 +298,8 @@
     <string name="notif_threshold_title">Cảnh báo khi đạt %1$d%%</string>
     <string name="notif_threshold_label">Phần trăm ngân sách</string>
     <string name="notif_email_field">Email nhận thông báo</string>
-    <string name="notif_test">Lưu email nhận thông báo</string>
-    <string name="notif_test_done">Email thông báo sẽ gửi tới %1$s.</string>
+    <string name="notif_test">Lưu và gửi email thử nghiệm</string>
+    <string name="notif_test_done">Đã gửi email thử nghiệm tới %1$s.</string>
     <string name="notif_email_invalid">Email chưa đúng định dạng.</string>
     <string name="notif_footnote">Push và email gửi theo cài đặt ở trên; mọi thông báo vẫn có trong danh sách này.</string>
     <string name="toast_notifications_read">Đã đánh dấu tất cả thông báo là đã đọc.</string>

@@ -25,49 +25,25 @@
             android:orientation="vertical"
             android:padding="20dp">
 
+            <!-- Month Navigator & Sync indicator bar -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="14dp">
 
+                <!-- Sync & Ledger indicator -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/homeBalanceLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/ibm_plex_sans_medium"
-                        android:text="@string/balance_total"
-                        android:textColor="@color/hero_label"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/balanceValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/ibm_plex_sans_bold"
-                        android:letterSpacing="-0.04"
-                        android:maxLines="1"
-                        android:text="72.480.000 ₫"
-                        android:textColor="@color/white"
-                        android:textSize="34sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
                         android:background="@drawable/bg_sync_dot" />
 
                     <TextView
@@ -77,9 +53,196 @@
                         android:layout_marginStart="6dp"
                         android:fontFamily="@font/ibm_plex_sans_medium"
                         android:text="@string/sync_done"
-                        android:textColor="@color/jade_pill_text"
-                        android:textSize="10sp" />
+                        android:textColor="@color/hero_label"
+                        android:textSize="11sp" />
                 </LinearLayout>
+
+                <!-- Month Selector Pill: [ ‹ ] Tháng 10/2026 ▾ [ › ] -->
+                <LinearLayout
+                    android:id="@+id/homeMonthNav"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_hero_month_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <ImageView
+                        android:id="@+id/homePrevMonthBtn"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="5dp"
+                        android:contentDescription="Tháng trước"
+                        android:src="@drawable/ic_chevron_left"
+                        app:tint="@color/white" />
+
+                    <LinearLayout
+                        android:id="@+id/homeMonthSelectBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp">
+
+                        <TextView
+                            android:id="@+id/homeSelectedMonthText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
+                            android:text="Tháng 10/2026"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginStart="3dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_chevron_down"
+                            app:tint="@color/hero_label" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/homeNextMonthBtn"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="5dp"
+                        android:contentDescription="Tháng sau"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/white" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Balance section -->
+            <LinearLayout
+                android:id="@+id/homeBalanceClickable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/homeBalanceLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/ibm_plex_sans_medium"
+                    android:text="@string/balance_total"
+                    android:textColor="@color/hero_label"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/balanceValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/ibm_plex_sans_bold"
+                    android:letterSpacing="-0.04"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="0 ₫"
+                    android:textColor="@color/white"
+                    android:textSize="34sp"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="20sp"
+                    app:autoSizeMaxTextSize="34sp"
+                    app:autoSizeStepGranularity="1sp" />
+
+                <!-- Cumulative / toggle info pill -->
+                <LinearLayout
+                    android:id="@+id/homeCumulativeWrap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_hero_month_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="3dp">
+
+                    <TextView
+                        android:id="@+id/homeCumulativeLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/ibm_plex_sans_medium"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="💼 Ví tích lũy: —"
+                        android:textColor="#E2E8F0"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Banner khi đang xem tháng trước -->
+            <LinearLayout
+                android:id="@+id/homePastMonthBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_hero_month_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/homePastMonthText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="⏳ Bạn đang xem dữ liệu tháng trước"
+                    android:textColor="#FDE68A"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/homeReturnThisMonthBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/ibm_plex_sans_bold"
+                    android:text="Về tháng này ›"
+                    android:textColor="#FBBF24"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- Banner cảnh báo số dư nguy hiểm / số dư thấp -->
+            <LinearLayout
+                android:id="@+id/homeLowBalanceBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#33EF4444"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/homeLowBalanceText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/ibm_plex_sans_medium"
+                    android:text="⚠️ CẢNH BÁO SỐ DƯ: Số dư ví đang bị âm!"
+                    android:textColor="#FCA5A5"
+                    android:textSize="11.5sp" />
             </LinearLayout>
 
             <View
@@ -101,6 +264,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/heroIncomeLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/income_month"
@@ -109,14 +273,21 @@
 
                     <TextView
                         android:id="@+id/heroIncome"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/ibm_plex_sans_semibold"
                         android:letterSpacing="-0.01"
-                        android:text="28.500.000 ₫"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:text="0 ₫"
                         android:textColor="@color/white"
-                        android:textSize="15sp" />
+                        android:textSize="15sp"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="15sp"
+                        app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
 
                 <View
@@ -133,6 +304,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/heroExpenseLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/expense_month"
@@ -141,14 +313,21 @@
 
                     <TextView
                         android:id="@+id/heroExpense"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/ibm_plex_sans_semibold"
                         android:letterSpacing="-0.01"
-                        android:text="12.861.000 ₫"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:text="0 ₫"
                         android:textColor="@color/white"
-                        android:textSize="15sp" />
+                        android:textSize="15sp"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="10sp"
+                        app:autoSizeMaxTextSize="15sp"
+                        app:autoSizeStepGranularity="1sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -256,7 +435,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Đã chi 12.861.000 ₫"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="Đã chi 0 ₫"
                     android:textColor="@color/muted"
                     android:textSize="12sp" />
 
@@ -296,9 +478,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:fontFamily="@font/ibm_plex_sans_semibold"
-                    android:text="678.250 ₫"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="0 ₫"
                     android:textColor="@color/ink"
-                    android:textSize="12.5sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -500,7 +685,7 @@
                     android:layout_width="132dp"
                     android:layout_height="132dp">
 
-                    <vn.linhdo.qlct.nep.ui.charts.DonutChartView
+                    <vn.hoanglan.qlct.nep.ui.charts.DonutChartView
                         android:id="@+id/homeDonut"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
@@ -518,7 +703,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/ibm_plex_sans_bold"
                             android:letterSpacing="-0.03"
-                            android:text="12,9 tr"
+                            android:text="0 ₫"
                             android:textColor="@color/ink"
                             android:textSize="22sp" />
 
@@ -645,6 +830,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/homeRecentTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"

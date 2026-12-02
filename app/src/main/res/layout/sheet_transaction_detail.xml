@@ -48,6 +48,18 @@
         </LinearLayout>
 
         <ImageButton
+            android:id="@+id/detailEdit"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_icon_button_small"
+            android:contentDescription="Sửa giao dịch"
+            android:padding="11dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_edit"
+            app:tint="@color/ink_2" />
+
+        <ImageButton
             android:id="@+id/detailClose"
             android:layout_width="44dp"
             android:layout_height="44dp"
@@ -231,6 +243,92 @@
                     android:textSize="12.5sp" />
             </LinearLayout>
 
+            <!-- Địa điểm / Cửa hàng (nếu có) -->
+            <LinearLayout
+                android:id="@+id/detailLocationRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/line" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Địa điểm"
+                        android:textColor="@color/muted"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/detailLocationValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_route"
+                        android:drawablePadding="4dp"
+                        android:drawableTint="@color/jade"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="120 Cầu Giấy, Hà Nội"
+                        android:textColor="@color/jade_dark"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Sản phẩm thành phần (nếu giao dịch có dòng hàng) -->
+            <LinearLayout
+                android:id="@+id/detailItemsSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_insight_answer"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/detailItemsHeader"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/ibm_plex_sans_bold"
+                        android:text="Sản phẩm thành phần"
+                        android:textColor="@color/ink"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/detailItemsSubtotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:textColor="@color/jade_dark"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/detailItemsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/detailNote"
                 android:layout_width="match_parent"
@@ -245,12 +343,28 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/deleteTx"
-        style="@style/Widget.Nep.Button.DangerGhost"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="10dp"
-        android:text="@string/delete_transaction" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/editTx"
+            style="@style/Widget.Nep.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Sửa giao dịch" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/deleteTx"
+            style="@style/Widget.Nep.Button.DangerGhost"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:text="@string/delete_transaction" />
+    </LinearLayout>
 </LinearLayout>
 

@@ -24,16 +24,87 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <TextView
-                    android:id="@+id/aiKicker"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ibm_plex_sans_semibold"
-                android:letterSpacing="0.12"
-                android:text="@string/ai_kicker"
-                android:textAllCaps="true"
-                android:textColor="#9FCBBD"
-                android:textSize="10.5sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/aiKicker"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:letterSpacing="0.12"
+                    android:text="@string/ai_kicker"
+                    android:textAllCaps="true"
+                    android:textColor="#9FCBBD"
+                    android:textSize="10.5sp" />
+
+                <!-- Month Switcher: < Tháng 11/2026 v > -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_hero_month_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <ImageView
+                        android:id="@+id/aiPrevMonthBtn"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="5dp"
+                        android:contentDescription="Tháng trước"
+                        android:src="@drawable/ic_chevron_left"
+                        app:tint="@color/white" />
+
+                    <LinearLayout
+                        android:id="@+id/aiMonthSelectBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp">
+
+                        <TextView
+                            android:id="@+id/aiSelectedMonthText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
+                            android:text="Tháng 11/2026"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginStart="3dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_chevron_down"
+                            app:tint="@color/hero_label" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/aiNextMonthBtn"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="5dp"
+                        android:contentDescription="Tháng sau"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/white" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/aiHeadline"
@@ -75,6 +146,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/aiBudgetGapLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/ai_budget_left"
@@ -100,6 +172,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/aiForecastLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/ai_forecast"
@@ -138,6 +211,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/aiWeekKicker"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/ai_week_kicker"
@@ -177,7 +251,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <vn.linhdo.qlct.nep.ui.charts.ColumnChartView
+            <vn.hoanglan.qlct.nep.ui.charts.ColumnChartView
                 android:id="@+id/rhythmChart"
                 android:layout_width="match_parent"
                 android:layout_height="132dp"
@@ -534,6 +608,56 @@
                     android:minHeight="36dp"
                     android:text="@string/ask_anomaly"
                     android:textSize="11.5sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/askShopping"
+                    style="@style/Widget.Nep.Button.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="36dp"
+                    android:text="Tối ưu đi chợ"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- Ô nhập câu hỏi chat với Nếp AI -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/aiCustomQuestionInput"
+                    style="@style/Widget.Nep.Input"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field"
+                    android:hint="Hỏi Nếp AI về tài chính, đi chợ..."
+                    android:imeOptions="actionSend"
+                    android:inputType="textCapSentences"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textSize="12.5sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/aiSendQuestionBtn"
+                    style="@style/Widget.Nep.Button.Primary"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:padding="0dp"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_spark"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="20dp"
+                    app:iconTint="@color/white" />
             </LinearLayout>
 
             <LinearLayout

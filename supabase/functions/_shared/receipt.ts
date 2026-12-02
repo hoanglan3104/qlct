@@ -7,10 +7,12 @@ export type ReceiptKind = 'receipt' | 'transfer_slip';
 export interface RawExtraction {
   readable: boolean;
   kind: ReceiptKind;
+  transaction_type?: 'expense' | 'income';
   amount: number | null;
   occurred_on: string | null;
   occurred_time: string | null;
   merchant_name: string | null;
+  address?: string | null;
   counterparty: string | null;
   account_number: string | null;
   note: string | null;
@@ -27,10 +29,12 @@ export interface DraftItem {
 
 /** Bản nháp giao dịch trả về app — contract ở DESIGN 5.3. */
 export interface Draft {
+  type?: 'expense' | 'income';
   amount: number | null;
   occurredOn: string | null;
   occurredAt: string | null;
   merchantName: string | null;
+  address: string | null;
   counterparty: string | null;
   accountLast4: string | null;
   note: string | null;
@@ -123,11 +127,14 @@ export function validateExtraction(raw: RawExtraction, today: string): { draft: 
     occurredAt = `${occurredOn}T${raw.occurred_time}:00+07:00`;
   }
 
+  const type: 'expense' | 'income' = raw.transaction_type === 'income' ? 'income' : 'expense';
   const draft: Draft = {
+    type,
     amount,
     occurredOn,
     occurredAt,
     merchantName: cleanText(raw.merchant_name, 200),
+    address: cleanText(raw.address ?? null, 300),
     counterparty: maskAccountNumbers(cleanText(raw.counterparty, 200)),
     accountLast4: raw.kind === 'transfer_slip' ? last4(raw.account_number) : null,
     note: maskAccountNumbers(cleanText(raw.note, 500)),

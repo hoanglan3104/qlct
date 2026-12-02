@@ -120,6 +120,208 @@
                     android:textSize="12.5sp" />
             </LinearLayout>
 
+            <!-- 1. Vị trí xuất phát -->
+            <LinearLayout
+                style="@style/Widget.Nep.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_icon_soft_jade">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_route"
+                            app:tint="@color/jade" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ĐIỂM XUẤT PHÁT"
+                            android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                        <TextView
+                            android:id="@+id/shoppingLocationName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
+                            android:text="Cầu Giấy, Hà Nội"
+                            android:textColor="@color/ink"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/changeLocationBtn"
+                        style="@style/Widget.Nep.Button.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minHeight="36dp"
+                        android:text="Đổi vị trí"
+                        android:textSize="12sp"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/shoppingLocationCoord"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/ibm_plex_sans_regular"
+                    android:text="Tọa độ: 21.0298, 105.7948 · Dùng để tính khoảng cách &amp; lộ trình tối ưu"
+                    android:textColor="@color/muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- 2. Danh sách món cần mua -->
+            <LinearLayout
+                style="@style/Widget.Nep.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_icon_soft_amber">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_food"
+                            app:tint="@color/gold" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="GIỎ HÀNG CẦN MUA"
+                            android:textAppearance="@style/TextAppearance.Nep.CardKicker" />
+
+                        <TextView
+                            android:id="@+id/cartCountTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
+                            android:text="6 món trong giỏ"
+                            android:textColor="@color/ink"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/cartResetBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="Mặc định"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Input thêm món mới -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/addItemInput"
+                        style="@style/Widget.Nep.Input"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_field"
+                        android:hint="Thêm món (vd: thịt bò, rau cải...)"
+                        android:imeOptions="actionDone"
+                        android:inputType="textCapSentences"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/addItemBtn"
+                        style="@style/Widget.Nep.Button.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="+ Thêm"
+                        android:textSize="12.5sp"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+
+                <!-- Container chứa chip các món đã thêm -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/cartChipsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="4dp" />
+
+                <!-- Gợi ý nhanh các món thông dụng -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/ibm_plex_sans_semibold"
+                    android:text="Gợi ý món phổ biến (chạm để thêm nhanh):"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/presetChipsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="4dp" />
+            </LinearLayout>
+
             <LinearLayout
                 style="@style/Widget.Nep.Card"
                 android:layout_width="match_parent"
@@ -376,6 +578,306 @@
                     android:layout_height="44dp"
                     android:layout_marginTop="16dp"
                     android:text="@string/shopping_use_route" />
+            </LinearLayout>
+
+            <!-- 5. Phân Tích Thông Minh Nếp AI Theo Món & Địa Điểm -->
+            <LinearLayout
+                android:id="@+id/aiAnalysisCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_insight"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_icon_soft_jade">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_spark"
+                            app:tint="@color/jade" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NẾP AI · PHÂN TÍCH ĐI CHỢ"
+                            android:textAppearance="@style/TextAppearance.Nep.CardKicker"
+                            android:textColor="@color/jade_dark" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
+                            android:text="Đánh giá chi tiết lộ trình &amp; món ăn"
+                            android:textColor="@color/ink"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/aiScorePill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_count_pill"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:gravity="center"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="Tối ưu 9.8/10"
+                        android:textColor="@color/jade_dark"
+                        android:textSize="10.5sp" />
+                </LinearLayout>
+
+                <!-- Section 1: Phân tích theo Địa điểm & Cung đường -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_insight_answer"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="📍 Phân tích điểm xuất phát &amp; cung đường"
+                        android:textColor="@color/ink"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/aiLocationAnalysisText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingMultiplier="1.3"
+                        android:text="Đang phân tích cung đường..."
+                        android:textColor="@color/ink_2"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Section 2: Phân tích chi tiết theo từng món -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_insight_answer"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="🛒 Chi tiết món mua &amp; giữ độ tươi ngon"
+                        android:textColor="@color/ink"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/aiItemsAnalysisText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingMultiplier="1.3"
+                        android:text="Đang phân tích danh sách món..."
+                        android:textColor="@color/ink_2"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Section 3: Cân đối Chi phí xăng vs Tiền tiết kiệm -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_insight_answer"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="💰 Cân đối chi phí di chuyển &amp; tiền tiết kiệm"
+                        android:textColor="@color/ink"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/aiCostBenefitText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingMultiplier="1.3"
+                        android:text="Đang tính toán hiệu quả..."
+                        android:textColor="@color/ink_2"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Section 4: Mẹo thông minh AI -->
+                <TextView
+                    android:id="@+id/aiSmartTipText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/ibm_plex_sans_medium"
+                    android:lineSpacingMultiplier="1.35"
+                    android:text="💡 Mẹo AI: Nên đi chợ trước 17h hoặc sau 19h để tránh giờ cao điểm."
+                    android:textColor="@color/insight_body"
+                    android:textSize="11.5sp" />
+
+                <!-- Section 5: Tương tác hỏi Nếp AI trực tiếp -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ibm_plex_sans_semibold"
+                        android:text="💬 Hỏi Trợ lý Nếp AI về giỏ hàng:"
+                        android:textColor="@color/jade_dark"
+                        android:textSize="12sp" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/aiAskWhatWhere"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_period_tab_item"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/ibm_plex_sans_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="💡 Mua gì ở Chợ vs Siêu thị?"
+                                android:textColor="@color/ink"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/aiAskFastest"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_period_tab_item"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/ibm_plex_sans_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="⚡ Đi nhanh cho người bận rộn"
+                                android:textColor="@color/ink"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/aiAskSaveMax"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_period_tab_item"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/ibm_plex_sans_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="💰 Cách tiết kiệm tối đa"
+                                android:textColor="@color/ink"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/aiAskFreshness"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_period_tab_item"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/ibm_plex_sans_medium"
+                                android:gravity="center"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="🥩 Bí quyết chọn đồ tươi ngon"
+                                android:textColor="@color/ink"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <LinearLayout
+                        android:id="@+id/aiCustomAnswerBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_insight_answer"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/aiCustomAnswerTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/ibm_plex_sans_bold"
+                            android:text="Trợ lý Nếp AI phản hồi:"
+                            android:textColor="@color/gold"
+                            android:textSize="12.5sp" />
+
+                        <TextView
+                            android:id="@+id/aiCustomAnswerContent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:lineSpacingMultiplier="1.35"
+                            android:textColor="@color/ink"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Nút Hỏi AI phân tích lại -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/aiRefreshAnalysisBtn"
+                    style="@style/Widget.Nep.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="12dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="✨ Cập nhật phân tích AI"
+                    android:textSize="12sp"
+                    app:cornerRadius="10dp" />
+
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

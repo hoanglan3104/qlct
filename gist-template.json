@@ -1,0 +1,15 @@
+{
+  "status": "online",
+  "maintenance": false,
+  "notice": "Hệ thống hoạt động bình thường",
+  "title": "Thông báo hệ thống",
+  "supabase_url": "https://wxemiabmltbukguysdxf.supabase.co",
+  "supabase_anon_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4ZW1pYWJtbHRidWtndXlzZHhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0NjI5MjgsImV4cCI6MjEwODAzODkyOH0.F_QCkbg4n2ba7-exXTL-SFQv-kTZ8ElVDaT-ibo1B1o",
+  "supabase_service_role_key": "",
+  "ai_api_key": "AQ.Ab8RN6K9GpP-3_QAm2mTmJHeZSzrO4IfJpQ6zTNN-DyGgTxoEg",
+  "gemini_api_key": "AQ.Ab8RN6K9GpP-3_QAm2mTmJHeZSzrO4IfJpQ6zTNN-DyGgTxoEg",
+  "admin_email": "dqlgamer@gmail.com",
+  "admin_password": "123456",
+  "updated_at": "2026-11-06T12:00:00Z"
+}
+

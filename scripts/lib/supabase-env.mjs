@@ -1,17 +1,45 @@
-// Đọc URL và key của Supabase từ biến môi trường, nếu thiếu thì lấy từ `supabase status` (local).
+// Đọc URL và key của Supabase từ local.properties hoặc biến môi trường, nếu thiếu thì lấy từ `supabase status` (local).
 import { execSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+function readLocalProperties() {
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const localPropsPath = path.join(rootDir, 'local.properties');
+  const props = {};
+  if (existsSync(localPropsPath)) {
+    const lines = readFileSync(localPropsPath, 'utf8').split('\n');
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (trimmed && !trimmed.startsWith('#')) {
+        const idx = trimmed.indexOf('=');
+        if (idx !== -1) {
+          props[trimmed.slice(0, idx).trim()] = trimmed.slice(idx + 1).trim();
+        }
+      }
+    }
+  }
+  return props;
+}
 
 export function loadEnv() {
-  let url = process.env.SUPABASE_URL;
-  let anonKey = process.env.SUPABASE_ANON_KEY;
-  let serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const localProps = readLocalProperties();
+  let url = process.env.SUPABASE_URL || localProps.SUPABASE_URL;
+  let anonKey = process.env.SUPABASE_ANON_KEY || localProps.SUPABASE_ANON_KEY;
+  let serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || localProps.SUPABASE_SERVICE_ROLE_KEY;
+
   if (!url || !anonKey || !serviceKey) {
-    const status = JSON.parse(execSync('npx supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
-    url ??= status.API_URL;
-    anonKey ??= status.ANON_KEY;
-    serviceKey ??= status.SERVICE_ROLE_KEY;
+    try {
+      const status = JSON.parse(execSync('npx supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+      url ??= status.API_URL;
+      anonKey ??= status.ANON_KEY;
+      serviceKey ??= status.SERVICE_ROLE_KEY;
+    } catch (_) {
+      // Bỏ qua nếu không chạy Supabase local
+    }
   }
-  return { url: url.replace(/\/$/, ''), anonKey, serviceKey };
+  return { url: (url || '').replace(/\/$/, ''), anonKey, serviceKey };
 }
 
 /** Client REST tối giản, giống cách app Android gọi (DESIGN D11). */

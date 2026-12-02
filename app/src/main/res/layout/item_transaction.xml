@@ -87,6 +87,17 @@
                 android:text="Ăn uống · 12:15"
                 android:textColor="@color/muted"
                 android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/txExcludedNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Không tính vào tổng chi tiêu"
+                android:textColor="@color/muted"
+                android:textSize="10.5sp"
+                android:textStyle="italic"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView
@@ -96,9 +107,11 @@
             android:layout_marginStart="12dp"
             android:fontFamily="@font/ibm_plex_sans_semibold"
             android:letterSpacing="-0.01"
+            android:maxLines="1"
+            android:singleLine="true"
             android:text="−65.000 ₫"
             android:textColor="@color/ink"
-            android:textSize="13.5sp" />
+            android:textSize="14.5sp" />
     </LinearLayout>
 
     <View

@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     client.from('categories').select('id, name, type').or(`ledger_id.is.null,ledger_id.eq.${attachment.ledger_id}`),
     client.from('category_rules').select('match_type, pattern, category_id'),
   ]);
-  const expenseNames = (categories ?? []).filter((c) => c.type === 'expense').map((c) => c.name);
+  const allCategoryNames = (categories ?? []).map((c) => c.name);
 
   let ai;
   try {
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
   try {
     const bytes = new Uint8Array(await file.arrayBuffer());
     // kindHint null = người dùng chọn "để AI tự nhận" (F1.2 AC1): không đoán theo loại ảnh đã lưu.
-    raw = await ai.extractReceipt(base64FromBytes(bytes), kindHint, expenseNames, today);
+    raw = await ai.extractReceipt(base64FromBytes(bytes), kindHint, allCategoryNames, today);
   } catch (e) {
     const status = e instanceof AiError ? e.status : 502;
     await admin.from('extractions').insert({ ...extractionBase, status: 'error', error: String((e as Error).message).slice(0, 500), latency_ms: Date.now() - started });
@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
 
   const { draft, lowConfidence } = validateExtraction(raw, today);
   const classified = classify(
-    { type: 'expense', merchantName: draft.merchantName ?? draft.counterparty, note: draft.note, itemNames: draft.items.map((i) => i.name), aiCategoryName: raw.category },
+    { type: draft.type ?? 'expense', merchantName: draft.merchantName ?? draft.counterparty, note: draft.note, itemNames: draft.items.map((i) => i.name), aiCategoryName: raw.category },
     (categories ?? []) as Category[],
     (rules ?? []) as CategoryRule[],
   );
